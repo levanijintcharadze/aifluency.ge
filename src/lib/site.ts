@@ -12,7 +12,7 @@ export const SITE = {
     { name: 'Facebook', url: 'https://www.facebook.com/aifluency.ge' },
     { name: 'LinkedIn', url: 'https://www.linkedin.com/company/aifluency-ge' },
     { name: 'TikTok', url: 'https://www.tiktok.com/@ai.fluency' },
-  ],
+  ] as const,
   description:
     'ხელოვნური ინტელექტის გონივრული, უსაფრთხო და პასუხისმგებლიანი გამოყენება: მარტივად, მაგალითებით, ყველასთვის.',
 };

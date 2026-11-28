@@ -3,6 +3,7 @@ import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
 import Toc, { type TocItem } from '../components/Toc.astro';
+import SocialLinks from '../components/SocialLinks.astro';
 import { GOOGLE_TAG_ID, SITE } from '../lib/site';
 
 interface Props {
@@ -118,15 +119,13 @@ const structuredData = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') 
           <a href="/privacy/">კონფიდენციალურობა</a>
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
           <a href={SITE.repo}>საიტის კოდი GitHub-ზე</a>
-          {SITE.social.map((item) => (
-            <a href={item.url} rel="me">{item.name}</a>
-          ))}
           {GOOGLE_TAG_ID && (
             <button type="button" class="link-button" data-consent-open>
               ქუქი-ფაილების პარამეტრები
             </button>
           )}
         </nav>
+        <SocialLinks />
         <p>
           შიგთავსი ვრცელდება <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a> ლიცენზიით, კოდი კი MIT ლიცენზიით.
         </p>
