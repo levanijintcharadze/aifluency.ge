@@ -22,9 +22,9 @@ const themes = [
 const nav = [
   { href: '/', label: 'მთავარი' },
   { href: '/articles/', label: 'სტატიები' },
-  { href: '/4d-framework/', label: '4D ჩარჩო' },
   { href: '/glossary/', label: 'ლექსიკონი' },
-  { href: '/about/', label: 'პროექტის შესახებ' },];
+  { href: '/about/', label: 'პროექტის შესახებ' },
+];
 
 const current = Astro.url.pathname;
 const isActive = (href: string) => (href === '/' ? current === '/' : current.startsWith(href));

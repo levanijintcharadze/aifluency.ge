@@ -1,0 +1,540 @@
+---
+/**
+ * AI-ის უსაფრთხოების გვერდი: /safety/
+ * შიგთავსი src/lib/safety.ts-შია. იქიდან იხატება HTML-იც და Schema.org-იც.
+ * აგებულება 4D ჩარჩოს გვერდს მიჰყვება: მოკლე პასუხი, ცხრილი, სექციები, FAQ, წყაროები.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatDate } from '../lib/labels';
+import { PAGES, SITE } from '../lib/site';
+import {
+  PERSONAL_DATA_SERVICE,
+  SAFETY_LICENSE as LICENSE,
+  SAFETY_PATH,
+  SAFETY_PUBLISHED,
+  SAFETY_UPDATED,
+  faq,
+  familyPlan,
+  recoverySteps,
+  risks,
+  sources,
+} from '../lib/safety';
+
+const page = PAGES.safety;
+const site = Astro.site ?? new URL(SITE.url);
+const pageUrl = new URL(SAFETY_PATH, site).href;
+const termSetId = `${pageUrl}#risks`;
+const sourceList = Object.values(sources);
+const sourceIndex: Record<string, number> = Object.fromEntries(
+  Object.keys(sources).map((id, i) => [id, i + 1]),
+);
+
+const toc = [
+  { href: '#why', label: 'რატომ სჭირდება AI-ს სიფრთხილე?' },
+  { href: '#overview', label: 'ოთხი საფრთხე მოკლედ' },
+  ...risks.map((r) => ({ href: `#${r.id}`, label: r.name })),
+  { href: '#family-plan', label: 'მაგალითი: ოჯახის შეთანხმება' },
+  { href: '#if-scammed', label: 'რა ვქნა, თუ მომატყუეს?' },
+  { href: '#faq', label: 'ხშირი კითხვები' },
+  { href: '#summary', label: 'შეჯამება' },
+  { href: '#sources', label: 'წყაროები და ლიცენზია' },
+];
+// გვერდითი „ამ გვერდზე“ სია (BaseLayout) იმავე ჩამონათვალს იყენებს.
+const tocItems = toc.map((item) => ({ depth: 2, slug: item.href.slice(1), text: item.label }));
+
+const organization = {
+  '@type': 'Organization',
+  '@id': `${SITE.url}/#organization`,
+  name: SITE.name,
+  url: SITE.url,
+  logo: { '@type': 'ImageObject', url: new URL('/apple-touch-icon.png', site).href },
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': ['Article', 'LearningResource'],
+      '@id': `${pageUrl}#article`,
+      headline: page.ogTitle,
+      name: page.title,
+      description: page.description,
+      inLanguage: 'ka',
+      url: pageUrl,
+      mainEntityOfPage: pageUrl,
+      image: new URL('/og/safety.png', site).href,
+      datePublished: SAFETY_PUBLISHED.toISOString(),
+      dateModified: SAFETY_UPDATED.toISOString(),
+      author: { '@id': organization['@id'] },
+      publisher: organization,
+      license: LICENSE.url,
+      learningResourceType: 'სახელმძღვანელო სტატია',
+      keywords: [
+        'AI უსაფრთხოება',
+        'ხელოვნური ინტელექტი',
+        'თაღლითობა',
+        ...risks.flatMap((r) => [r.name, r.en]),
+      ].join(', '),
+      about: { '@id': termSetId },
+      teaches: risks.map((r) => ({ '@id': `${pageUrl}#${r.id}` })),
+      citation: sourceList.map((s) => ({
+        '@type': 'CreativeWork',
+        name: s.title,
+        datePublished: s.date,
+        url: s.url,
+        publisher: { '@type': 'Organization', name: s.publisher },
+      })),
+    },
+    {
+      '@type': 'DefinedTermSet',
+      '@id': termSetId,
+      name: 'ხელოვნური ინტელექტის ოთხი საფრთხე',
+      inLanguage: 'ka',
+      url: pageUrl,
+      hasDefinedTerm: risks.map((r) => ({
+        '@type': 'DefinedTerm',
+        '@id': `${pageUrl}#${r.id}`,
+        name: r.name,
+        alternateName: r.en,
+        description: r.definition,
+        url: `${pageUrl}#${r.id}`,
+        inDefinedTermSet: termSetId,
+      })),
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
+      inLanguage: 'ka',
+      mainEntity: faq.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'მთავარი', item: new URL('/', site).href },
+        { '@type': 'ListItem', position: 2, name: 'უსაფრთხოება', item: pageUrl },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  ogKey="safety"
+  type="article"
+  modified={SAFETY_UPDATED}
+  jsonLd={jsonLd}
+  toc={tocItems}
+>
+  <article class="framework">
+    <nav class="breadcrumbs meta" aria-label="ნავიგაციის ბილიკი">
+      <a href="/">მთავარი</a> <span aria-hidden="true">/</span> <span aria-current="page">უსაფრთხოება</span>
+    </nav>
+
+    <header class="prose">
+      <p class="kicker">უსაფრთხოება</p>
+      <h1>{page.ogTitle}</h1>
+      <p class="meta">
+        ბოლო განახლება: <time datetime={SAFETY_UPDATED.toISOString()}>{formatDate(SAFETY_UPDATED)}</time>
+        · კითხვის დრო: დაახლოებით 7 წუთი
+      </p>
+    </header>
+
+    <section class="summary card" aria-labelledby="summary-short">
+      <h2 id="summary-short">მოკლედ</h2>
+      <p>
+        ხელოვნური ინტელექტი თაღლითებსაც ეხმარება: ყალბ ვიდეოს, ახლობლის ხმას და უშეცდომო თაღლითურ
+        წერილს წუთებში ქმნიან. ამ გვერდზე ოთხი მთავარი საფრთხეა:
+        <a href="#personal-data">პირადი მონაცემები ჩატბოტში</a>, <a href="#deepfakes">დიპფეიკები</a>,
+        <a href="#voice-cloning">ხმის კლონირებით თაღლითობა</a> და <a href="#phishing">AI-ით დაწერილი ფიშინგი</a>.
+      </p>
+      <p>
+        სამი წესი უმეტეს შემთხვევაში გიცავს: <strong>ნუ იჩქარებ</strong>, <strong>გადაამოწმე სხვა
+        გზით</strong> და <strong>არავის გაუმხილო პაროლი ან კოდი</strong>.
+      </p>
+    </section>
+
+    <!-- ვიწრო ეკრანზე: ჩაკეცილი სია. ფართოზე იგივე სია მარცხნივ, გვერდით ჩანს. -->
+    <details class="toc-inline">
+      <summary>ამ გვერდზე</summary>
+      <nav aria-label="ამ გვერდზე">
+        <ol>
+          {toc.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        </ol>
+      </nav>
+    </details>
+
+    <section class="prose" aria-labelledby="why">
+      <h2 id="why">რატომ სჭირდება AI-ს სიფრთხილე?</h2>
+      <p>
+        ხელოვნური ინტელექტი ახალ საფრთხეებს კი არ იგონებს, არამედ ძველ ხრიკებს აიაფებს და
+        უფრო დამაჯერებელს ხდის. ადრე თაღლითურ წერილს შეცდომებით ვცნობდით, ყალბ ფოტოს უხეში მონტაჟით,
+        ახლობლის ხმას კი ვერავინ გააყალბებდა. დღეს ამისთვის ხშირად საკმარისია ხელმისაწვდომი ხელსაწყო
+        და რამდენიმე წუთი.
+      </p>
+      <p>
+        აშშ-ის ფედერალური გამოძიების ბიურო (FBI) 2024 წლის დეკემბრის გაფრთხილებაში წერს, რომ
+        დამნაშავეები გენერაციულ AI-ს იყენებენ დამაჯერებელი ტექსტების, ყალბი ფოტოების, ვიდეოებისა და
+        ხმის შესაქმნელად, რომ ადამიანებს ფული გამოსტყუონ.<a href="#source-2" class="ref">[2]</a>
+        კარგი ამბავი ის არის, რომ თავის დაცვის მარტივი წესები კვლავ მუშაობს.
+      </p>
+    </section>
+
+    <section class="prose" aria-labelledby="overview">
+      <h2 id="overview">ოთხი საფრთხე მოკლედ</h2>
+      <p>ქვემოთ ცხრილში თითოეული საფრთხის არსი და მთავარი წესია, რომელიც მისგან გიცავს.</p>
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">ხელოვნური ინტელექტის ოთხი საფრთხე</caption>
+          <thead>
+            <tr>
+              <th scope="col">საფრთხე</th>
+              <th scope="col">რას ნიშნავს</th>
+              <th scope="col">მთავარი წესი</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              risks.map((r) => (
+                <tr>
+                  <th scope="row">
+                    <a href={`#${r.id}`}>{r.name}</a>
+                    <br />
+                    <span class="en">{r.en}</span>
+                  </th>
+                  <td>{r.definition}</td>
+                  <td>{r.rule}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    {
+      risks.map((r, i) => (
+        <section class="competency prose" aria-labelledby={r.id}>
+          <h2 id={r.id}>
+            <span class="badge" aria-hidden="true">{i + 1}</span>
+            {r.name} <span class="en">({r.en})</span>
+          </h2>
+          <p class="lead">{r.definition}</p>
+          <p class="question">მთავარი წესი: {r.rule}</p>
+
+          <h3>რას მივაქციო ყურადღება</h3>
+          <dl class="subs">
+            {r.signs.map((s) => (
+              <>
+                <dt>{s.name}</dt>
+                <dd>{s.text}</dd>
+              </>
+            ))}
+          </dl>
+
+          {r.glossary && (
+            <p class="meta">
+              ტერმინის განმარტება ნახეთ <a href={`/glossary/#${r.glossary}`}>ლექსიკონში</a>.
+            </p>
+          )}
+
+          <h3>მაგალითი</h3>
+          <p>{r.example}</p>
+
+          <h3>შეამოწმე თავი</h3>
+          <ul class="checklist">
+            {r.checklist.map((item) => <li>{item}</li>)}
+          </ul>
+
+          <p class="meta">
+            წყარო:{' '}
+            {r.sourceIds.map((id, j) => (
+              <>
+                {j > 0 && ', '}
+                <a href={`#source-${sourceIndex[id]}`}>[{sourceIndex[id]}]</a>
+              </>
+            ))}
+          </p>
+        </section>
+      ))
+    }
+
+    <section class="prose" aria-labelledby="family-plan">
+      <h2 id="family-plan">მაგალითი: ოჯახის შეთანხმება</h2>
+      <p>{familyPlan.intro}</p>
+      <ol class="steps">
+        {familyPlan.steps.map((step) => <li>{step}</li>)}
+      </ol>
+      <p class="meta">
+        საიდუმლო სიტყვას და ცნობილ ნომერზე გადარეკვას გვირჩევენ აშშ-ის ფედერალური ვაჭრობის კომისია
+        (FTC) და FBI.<a href="#source-1" class="ref">[1]</a><a href="#source-2" class="ref">[2]</a>
+      </p>
+    </section>
+
+    <section class="prose" aria-labelledby="if-scammed">
+      <h2 id="if-scammed">რა ვქნა, თუ მომატყუეს?</h2>
+      <p>იმოქმედე რაც შეიძლება სწრაფად: რაც უფრო ადრე შეატყობინებ ბანკს, მით მეტია ზარალის შემცირების შანსი.</p>
+      <ol class="steps">
+        {
+          recoverySteps.map((s) => (
+            <li>
+              <strong>{s.name}:</strong> {s.text}
+            </li>
+          ))
+        }
+      </ol>
+      <p class="meta">
+        <a href={PERSONAL_DATA_SERVICE.url} rel="noopener">{PERSONAL_DATA_SERVICE.name}</a> (personaldata.ge)
+      </p>
+    </section>
+
+    <section class="prose" aria-labelledby="faq">
+      <h2 id="faq">ხშირი კითხვები</h2>
+      {
+        faq.map((item) => (
+          <div class="faq-item">
+            <h3>{item.q}</h3>
+            <p>{item.a}</p>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="prose" aria-labelledby="summary">
+      <h2 id="summary">შეჯამება</h2>
+      <ul class="checklist">
+        <li><strong>პირადი მონაცემები:</strong> ჩატბოტს არ მისწერო პაროლი, ნომერი, კოდი და სხვისი ინფორმაცია.</li>
+        <li><strong>დიპფეიკები:</strong> შთამბეჭდავი ვიდეოს გაზიარებამდე წყარო გადაამოწმე.</li>
+        <li><strong>ხმის კლონირება:</strong> გათიშე და ცნობილ ნომერზე გადარეკე. შეთანხმდით საიდუმლო სიტყვაზე.</li>
+        <li><strong>ფიშინგი:</strong> ბმულს ნუ გახსნი, ორგანიზაციის საიტზე ან აპში თავად შედი.</li>
+      </ul>
+    </section>
+
+    <section class="prose sources" aria-labelledby="sources">
+      <h2 id="sources">წყაროები და ლიცენზია</h2>
+      <ol>
+        {
+          sourceList.map((s, i) => (
+            <li id={`source-${i + 1}`}>
+              {s.publisher}. <a href={s.url} rel="noopener"><cite>{s.title}</cite></a>.{' '}
+              <time datetime={s.date}>{formatDate(new Date(s.date))}</time> (ინგლისურად).
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="attribution card">
+        <h3>ლიცენზია</h3>
+        <p>
+          ტექსტი AI Fluency-მ დაწერა ზემოთ ჩამოთვლილი უწყებების საჯარო რჩევებზე დაყრდნობით. მაგალითები
+          და პერსონაჟები გამოგონილია. ეს გვერდი <a href={LICENSE.url} rel="license">{LICENSE.name}</a>
+          ლიცენზიით ვრცელდება. ციტირების ფორმა:
+        </p>
+        <p class="cite-as">
+          AI Fluency. „{page.ogTitle}“. {pageUrl}, განახლდა {formatDate(SAFETY_UPDATED)}. {LICENSE.name}.
+        </p>
+      </div>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .framework {
+    display: grid;
+    /* minmax(0, 1fr): ფართო ცხრილი სვეტს არ გაწელავს, ის თავის შიგნით გადაიხვევა */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .breadcrumbs {
+    margin: 0;
+  }
+
+  .kicker {
+    margin: 0;
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+
+  header h1 {
+    margin-top: 0.25rem;
+  }
+
+  .en {
+    font-weight: 400;
+    color: var(--color-muted);
+  }
+
+  .summary {
+    padding: 1rem 1.5rem;
+    border-radius: var(--radius);
+  }
+
+  .summary h2 {
+    margin-top: 0.25rem;
+    font-size: 1.2rem;
+  }
+
+  .summary p {
+    max-width: none;
+  }
+
+  .toc-inline {
+    padding: 0.75rem 1.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+
+  .toc-inline summary {
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .toc-inline ol {
+    margin: 0.75rem 0 0.25rem;
+    padding-left: 1.25rem;
+  }
+
+  .toc-inline li {
+    margin-block: 0.3rem;
+  }
+
+  @media (min-width: 64rem) {
+    .toc-inline {
+      display: none;
+    }
+  }
+
+  .competency {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .competency h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.6rem;
+    height: 2.6rem;
+    padding-inline: 0.5rem;
+    font-size: 1.05rem;
+    color: var(--color-on-highlight);
+    background: var(--color-highlight);
+    border-radius: 0.75rem;
+  }
+
+  .competency h3 {
+    margin-bottom: 0.25rem;
+    font-size: 1.05rem;
+  }
+
+  .lead {
+    font-size: 1.1rem;
+  }
+
+  .question {
+    padding: 0.6rem 1rem;
+    font-weight: 700;
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+  }
+
+  .subs dt {
+    margin-top: 0.75rem;
+    font-weight: 700;
+  }
+
+  .subs dd {
+    margin: 0.15rem 0 0;
+  }
+
+  .checklist {
+    padding: 0;
+    list-style: none;
+  }
+
+  .checklist li {
+    position: relative;
+    margin-block: 0.4rem;
+    padding-left: 2rem;
+  }
+
+  .checklist li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.35em;
+    width: 1.1rem;
+    height: 1.1rem;
+    border: 2px solid var(--color-accent);
+    border-radius: 0.3rem;
+  }
+
+  .steps li {
+    margin-block: 0.5rem;
+  }
+
+  .faq-item h3 {
+    margin-bottom: 0.25rem;
+    font-size: 1.05rem;
+  }
+
+  .faq-item p {
+    margin-top: 0;
+  }
+
+  .attribution {
+    margin-block: 1rem;
+    padding: 1rem 1.5rem;
+    border-radius: var(--radius);
+  }
+
+  .attribution h3 {
+    margin-top: 0.25rem;
+  }
+
+  .cite-as {
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    border-radius: 0.5rem;
+  }
+
+  .ref {
+    margin-left: 0.1em;
+    font-size: 0.8em;
+    vertical-align: super;
+    text-decoration: none;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* ბეჭდვისას: ლამაზად დაიბეჭდოს გაკვეთილისთვის */
+  @media print {
+    .toc-inline,
+    .breadcrumbs {
+      display: none;
+    }
+  }
+</style>
