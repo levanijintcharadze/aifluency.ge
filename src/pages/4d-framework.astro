@@ -164,7 +164,7 @@ const jsonLd = {
       <p class="kicker">AI Fluency Framework</p>
       <h1>4D ჩარჩო: ხელოვნურ ინტელექტთან მუშაობის ოთხი უნარი</h1>
       <p class="meta">
-        ბოლო განახლება: <time datetime={FRAMEWORK_UPDATED.toISOString()}>{formatDate(FRAMEWORK_UPDATED)}</time>
+        ბოლო განახლება: <time datetime={FRAMEWORK_UPDATED.toISOString()}>{formatDate(FRAMEWORK_UPDATED)}</time>{' '}
         · კითხვის დრო: დაახლოებით 8 წუთი
       </p>
     </header>
@@ -173,8 +173,8 @@ const jsonLd = {
       <h2 id="summary-short">მოკლედ</h2>
       <p>
         <strong>4D ჩარჩო (AI Fluency Framework)</strong> აღწერს ოთხ უნარს, რომლებიც ხელოვნურ ინტელექტთან
-        შედეგიან, ეფექტურ, ეთიკურ და უსაფრთხო მუშაობას სჭირდება:
-        <a href="#delegation">დელეგირება</a> (Delegation), <a href="#description">აღწერა</a> (Description),
+        შედეგიან, ეფექტურ, ეთიკურ და უსაფრთხო მუშაობას სჭირდება:{' '}
+        <a href="#delegation">დელეგირება</a> (Delegation), <a href="#description">აღწერა</a> (Description),{' '}
         <a href="#discernment">განსჯა</a> (Discernment) და <a href="#diligence">პასუხისმგებლობა</a> (Diligence).
       </p>
       <p>
@@ -374,7 +374,7 @@ const jsonLd = {
       <h2 id="sources">წყაროები და ლიცენზია</h2>
       <ol>
         <li>
-          {SRC.authors[0].name}, {SRC.authors[1].name}.
+          {SRC.authors[0].name}, {SRC.authors[1].name}.{' '}
           <a href={SRC.pdf} rel="noopener"><cite>{SRC.title}</cite></a>. Version {SRC.version}, {SRC.publisher},
           December 2025. <a href={SRC.license.url} rel="license noopener">{SRC.license.name}</a>.
         </li>
@@ -391,7 +391,7 @@ const jsonLd = {
         <h3>ლიცენზია და ადაპტაცია</h3>
         <p>
           ეს გვერდი არის {SRC.authors[0].name}-ისა და {SRC.authors[1].name}-ის ნაშრომის „The AI Fluency
-          Framework“ (ვერსია {SRC.version}) ქართული ადაპტაცია. ორიგინალი ვრცელდება
+          Framework“ (ვერსია {SRC.version}) ქართული ადაპტაცია. ორიგინალი ვრცელდება{' '}
           <a href={SRC.license.url} rel="license">{SRC.license.name}</a> ლიცენზიით. AI Fluency-მ ტექსტი
           თარგმნა, შეამოკლა და დაამატა ქართული მაგალითები და კითხვები. ადაპტაცია ავტორებს არ
           შეუმოწმებიათ.

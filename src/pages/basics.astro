@@ -141,7 +141,7 @@ const jsonLd = {
       <p class="kicker">საფუძვლები</p>
       <h1>{page.ogTitle}</h1>
       <p class="meta">
-        ბოლო განახლება: <time datetime={BASICS_UPDATED.toISOString()}>{formatDate(BASICS_UPDATED)}</time>
+        ბოლო განახლება: <time datetime={BASICS_UPDATED.toISOString()}>{formatDate(BASICS_UPDATED)}</time>{' '}
         · კითხვის დრო: დაახლოებით 7 წუთი
       </p>
     </header>
@@ -149,9 +149,9 @@ const jsonLd = {
     <section class="summary card" aria-labelledby="summary-short">
       <h2 id="summary-short">მოკლედ</h2>
       <p>
-        <a href="#artificial-intelligence">ხელოვნური ინტელექტი</a> კომპიუტერული სისტემებია, რომლებიც
-        <a href="#machine-learning">მაგალითებზე სწავლობენ</a>. ჩატბოტი
-        <a href="#large-language-model">დიდი ენობრივი მოდელია</a>: შენს <a href="#prompt">პრომპტზე</a>
+        <a href="#artificial-intelligence">ხელოვნური ინტელექტი</a> კომპიუტერული სისტემებია, რომლებიც{' '}
+        <a href="#machine-learning">მაგალითებზე სწავლობენ</a>. ჩატბოტი{' '}
+        <a href="#large-language-model">დიდი ენობრივი მოდელია</a>: შენს <a href="#prompt">პრომპტზე</a>{' '}
         პასუხს სიტყვა სიტყვაზე აგებს და წინასწარ ამბობს, რა უნდა მოჰყვეს. ამიტომ ის ზოგჯერ დამაჯერებლად
         ცდება, ანუ <a href="#hallucination">ჰალუცინაციას</a> განიცდის.
       </p>
@@ -178,7 +178,7 @@ const jsonLd = {
         მუშაობს, უკეთ გაიგებ, სად გამოგადგება, სად შეცდება და რატომ.
       </p>
       <p>
-        ამ გვერდზე ხუთი ცნებაა, რომლებზეც დანარჩენი ყველაფერი დგას. ისინი გამოგადგება
+        ამ გვერდზე ხუთი ცნებაა, რომლებზეც დანარჩენი ყველაფერი დგას. ისინი გამოგადგება{' '}
         <a href={SAFETY_PATH}>უსაფრთხოების</a> და <a href={FRAMEWORK_PATH}>4D ჩარჩოს</a> გვერდების
         უკეთ გასაგებადაც.
       </p>
@@ -330,7 +330,7 @@ const jsonLd = {
         <h3>ლიცენზია</h3>
         <p>
           ტექსტი AI Fluency-მ დაწერა ზემოთ ჩამოთვლილი დოკუმენტების საჯარო განმარტებებზე დაყრდნობით.
-          მაგალითები და პერსონაჟები გამოგონილია. ეს გვერდი <a href={LICENSE.url} rel="license">{LICENSE.name}</a>
+          მაგალითები და პერსონაჟები გამოგონილია. ეს გვერდი <a href={LICENSE.url} rel="license">{LICENSE.name}</a>{' '}
           ლიცენზიით ვრცელდება. ციტირების ფორმა:
         </p>
         <p class="cite-as">

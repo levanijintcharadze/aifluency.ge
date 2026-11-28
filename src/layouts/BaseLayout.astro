@@ -120,7 +120,7 @@ const structuredData = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') 
       <div class="container">
         <div class="footer-row">
           <nav class="footer-links" aria-label="დამატებითი ბმულები">
-            <a href={`mailto:${SITE.email}`}>კონტაქტი</a>
+            <a href={`mailto:${SITE.email}`}>კონტაქტი</a>{' '}
             <a href="/privacy/">კონფიდენციალურობა</a>
             {GOOGLE_TAG_ID && (
               <button type="button" class="link-button" data-consent-open>
