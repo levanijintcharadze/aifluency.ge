@@ -1,0 +1,63 @@
+---
+// ხატულები: Font Awesome Free 7.3.1 (CC BY 4.0), https://fontawesome.com
+import Facebook from '../icons/facebook.svg';
+import LinkedIn from '../icons/linkedin.svg';
+import TikTok from '../icons/tiktok.svg';
+import { SITE } from '../lib/site';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+
+const icons = { Facebook, LinkedIn, TikTok } as const;
+---
+
+<ul class:list={['social-links', className]}>
+  {
+    SITE.social.map((item) => {
+      const Icon = icons[item.name];
+      return (
+        <li>
+          <a
+            href={item.url}
+            target="_blank"
+            rel="me noopener noreferrer"
+            aria-label={`${item.name} (ახალ ჩანართში)`}
+            title={item.name}
+          >
+            <Icon class="icon" aria-hidden="true" />
+          </a>
+        </li>
+      );
+    })
+  }
+</ul>
+
+<style>
+  .social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
+  }
+
+  .social-links a:hover {
+    color: var(--color-accent);
+  }
+
+  .social-links .icon {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+</style>

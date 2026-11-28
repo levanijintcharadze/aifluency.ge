@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SocialLinks from '../components/SocialLinks.astro';
 import { PAGES, SITE } from '../lib/site';
 
 const page = PAGES.about;
@@ -43,11 +44,7 @@ const toc = [
       შეკითხვები, შენიშვნები, შეცდომის შეტყობინება ან თანამშრომლობის შეთავაზება მოგვწერეთ:
       <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
     </p>
-    <p>
-      გამოგვყევით სოციალურ ქსელებში:
-      {SITE.social.map((item, i) => (
-        <>{i > 0 && ', '}<a href={item.url} rel="me">{item.name}</a></>
-      ))}.
-    </p>
+    <p>გამოგვყევით სოციალურ ქსელებში:</p>
+    <SocialLinks />
   </article>
 </BaseLayout>
