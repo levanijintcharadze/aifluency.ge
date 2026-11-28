@@ -3,35 +3,35 @@
 import Facebook from '../icons/facebook.svg';
 import LinkedIn from '../icons/linkedin.svg';
 import TikTok from '../icons/tiktok.svg';
+// GitHub-ის ნიშანი: Simple Icons (CC0 1.0), https://simpleicons.org
+import GitHub from '../icons/github.svg';
 import { SITE } from '../lib/site';
 
 interface Props {
   class?: string;
+  /** პირველ ადგილზე საიტის კოდის ბმული GitHub-ზე */
+  withRepo?: boolean;
 }
 
-const { class: className } = Astro.props;
+const { class: className, withRepo = false } = Astro.props;
 
 const icons = { Facebook, LinkedIn, TikTok } as const;
+
+const links = [
+  ...(withRepo ? [{ url: SITE.repo, label: 'საიტის კოდი GitHub-ზე', Icon: GitHub }] : []),
+  ...SITE.social.map((item) => ({ url: item.url, label: item.name, Icon: icons[item.name] })),
+];
 ---
 
 <ul class:list={['social-links', className]}>
   {
-    SITE.social.map((item) => {
-      const Icon = icons[item.name];
-      return (
-        <li>
-          <a
-            href={item.url}
-            target="_blank"
-            rel="me noopener noreferrer"
-            aria-label={`${item.name} (ახალ ჩანართში)`}
-            title={item.name}
-          >
-            <Icon class="icon" aria-hidden="true" />
-          </a>
-        </li>
-      );
-    })
+    links.map(({ url, label, Icon }) => (
+      <li>
+        <a href={url} target="_blank" rel="me noopener noreferrer" aria-label={`${label} (ახალ ჩანართში)`} title={label}>
+          <Icon class="icon" aria-hidden="true" />
+        </a>
+      </li>
+    ))
   }
 </ul>
 

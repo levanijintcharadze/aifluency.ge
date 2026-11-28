@@ -7,15 +7,24 @@ import Sun from '../icons/sun.svg';
 import Moon from '../icons/moon.svg';
 // GitHub-ის ნიშანი: Simple Icons (CC0 1.0), https://simpleicons.org
 import GitHub from '../icons/github.svg';
+// ნახევარწრე, ისარი და მონიშვნა: პროექტისთვის დახატული მარტივი ხატულები.
+import CircleHalf from '../icons/circle-half.svg';
+import ChevronUpDown from '../icons/chevron-up-down.svg';
+import Check from '../icons/check.svg';
 import { SITE } from '../lib/site';
+
+const themes = [
+  { value: 'light', label: 'ღია', Icon: Sun },
+  { value: 'dark', label: 'მუქი', Icon: Moon },
+  { value: 'auto', label: 'ავტომატური', Icon: CircleHalf },
+];
 
 const nav = [
   { href: '/', label: 'მთავარი' },
   { href: '/articles/', label: 'სტატიები' },
   { href: '/4d-framework/', label: '4D ჩარჩო' },
   { href: '/glossary/', label: 'ლექსიკონი' },
-  { href: '/about/', label: 'პროექტის შესახებ' },
-];
+  { href: '/about/', label: 'პროექტის შესახებ' },];
 
 const current = Astro.url.pathname;
 const isActive = (href: string) => (href === '/' ? current === '/' : current.startsWith(href));
@@ -51,17 +60,42 @@ const isActive = (href: string) => (href === '/' ? current === '/' : current.sta
       >
         <GitHub class="icon" aria-hidden="true" />
       </a>
-      <button
-        type="button"
-        class="icon-button theme-toggle"
-        data-theme-toggle
-        aria-pressed="false"
-        aria-label="მუქი თემა"
-        title="მუქი თემა"
-      >
-        <Moon class="icon icon-moon" aria-hidden="true" />
-        <Sun class="icon icon-sun" aria-hidden="true" />
-      </button>
+      <div class="theme-picker" data-theme-picker>
+        <button
+          type="button"
+          class="icon-button theme-trigger"
+          data-theme-trigger
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="theme-menu"
+          aria-label="თემის არჩევა"
+          title="თემის არჩევა"
+        >
+          <Sun class="icon theme-icon" data-for="light" aria-hidden="true" />
+          <Moon class="icon theme-icon" data-for="dark" aria-hidden="true" />
+          <CircleHalf class="icon theme-icon" data-for="auto" aria-hidden="true" />
+          <ChevronUpDown class="chevron" aria-hidden="true" />
+        </button>
+        <ul id="theme-menu" class="theme-menu" role="menu" aria-label="თემა" hidden>
+          {
+            themes.map(({ value, label, Icon }) => (
+              <li role="none">
+                <button
+                  type="button"
+                  role="menuitemradio"
+                  aria-checked="false"
+                  tabindex="-1"
+                  data-theme-option={value}
+                >
+                  <Icon class="icon" aria-hidden="true" />
+                  <span>{label}</span>
+                  <Check class="check" aria-hidden="true" />
+                </button>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
       <button
         type="button"
         class="icon-button menu-toggle"
@@ -80,39 +114,112 @@ const isActive = (href: string) => (href === '/' ? current === '/' : current.sta
 <script>
   const root = document.documentElement;
   const header = document.querySelector<HTMLElement>('[data-site-header]');
-  const themeButton = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
   const menuButton = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const picker = document.querySelector<HTMLElement>('[data-theme-picker]');
+  const trigger = picker?.querySelector<HTMLButtonElement>('[data-theme-trigger]');
+  const themeMenu = picker?.querySelector<HTMLElement>('[role="menu"]');
+  const options = Array.from(
+    picker?.querySelectorAll<HTMLButtonElement>('[data-theme-option]') ?? [],
+  );
   const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
   const wide = window.matchMedia('(min-width: 48rem)');
 
-  function storedTheme(): string | null {
+  type Pref = 'light' | 'dark' | 'auto';
+
+  function storedPref(): Pref {
     try {
-      return localStorage.getItem('theme');
+      const value = localStorage.getItem('theme');
+      return value === 'light' || value === 'dark' ? value : 'auto';
     } catch {
-      return null;
+      return 'auto';
     }
   }
 
-  function applyTheme(theme: 'light' | 'dark') {
-    root.dataset.theme = theme;
-    themeButton?.setAttribute('aria-pressed', String(theme === 'dark'));
+  // „ავტომატური“ ნიშნავს, რომ თემა სისტემის პარამეტრს მიჰყვება.
+  function applyPref(pref: Pref) {
+    root.dataset.themePref = pref;
+    root.dataset.theme = pref === 'auto' ? (systemDark.matches ? 'dark' : 'light') : pref;
+    options.forEach((option) => {
+      option.setAttribute('aria-checked', String(option.dataset.themeOption === pref));
+    });
   }
 
-  applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
-
-  themeButton?.addEventListener('click', () => {
-    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    applyTheme(next);
+  function savePref(pref: Pref) {
     try {
-      localStorage.setItem('theme', next);
+      if (pref === 'auto') localStorage.removeItem('theme');
+      else localStorage.setItem('theme', pref);
     } catch {
       // შენახვა ვერ მოხერხდა (მაგ. პირადი რეჟიმი): თემა მხოლოდ ამ გვერდზე იცვლება.
     }
+  }
+
+  applyPref(storedPref());
+
+  systemDark.addEventListener('change', () => {
+    if (root.dataset.themePref === 'auto') applyPref('auto');
   });
 
-  // სანამ მომხმარებელს თავად არ აურჩევია, თემა სისტემას მიჰყვება.
-  systemDark.addEventListener('change', (event) => {
-    if (!storedTheme()) applyTheme(event.matches ? 'dark' : 'light');
+  function isOpen() {
+    return trigger?.getAttribute('aria-expanded') === 'true';
+  }
+
+  function setThemeMenu(open: boolean, focus: 'selected' | 'first' | 'last' | 'trigger' | null = null) {
+    if (!trigger || !themeMenu) return;
+    trigger.setAttribute('aria-expanded', String(open));
+    themeMenu.hidden = !open;
+    if (open) {
+      const selected = options.find((o) => o.getAttribute('aria-checked') === 'true');
+      const target =
+        focus === 'first' ? options[0] : focus === 'last' ? options.at(-1) : selected ?? options[0];
+      target?.focus();
+    } else if (focus === 'trigger') {
+      trigger.focus();
+    }
+  }
+
+  trigger?.addEventListener('click', () => setThemeMenu(!isOpen(), 'selected'));
+
+  trigger?.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      setThemeMenu(true, 'first');
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      setThemeMenu(true, 'last');
+    }
+  });
+
+  options.forEach((option, index) => {
+    option.addEventListener('click', () => {
+      const pref = option.dataset.themeOption as Pref;
+      applyPref(pref);
+      savePref(pref);
+      setThemeMenu(false, 'trigger');
+    });
+
+    option.addEventListener('keydown', (event) => {
+      const last = options.length - 1;
+      const move: Record<string, number> = {
+        ArrowDown: index === last ? 0 : index + 1,
+        ArrowUp: index === 0 ? last : index - 1,
+        Home: 0,
+        End: last,
+      };
+      if (event.key in move) {
+        event.preventDefault();
+        options[move[event.key]].focus();
+      } else if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopPropagation();
+        setThemeMenu(false, 'trigger');
+      } else if (event.key === 'Tab') {
+        setThemeMenu(false);
+      }
+    });
+  });
+
+  document.addEventListener('click', (event) => {
+    if (isOpen() && !picker?.contains(event.target as Node)) setThemeMenu(false);
   });
 
   function setMenu(open: boolean) {
