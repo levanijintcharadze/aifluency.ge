@@ -218,7 +218,7 @@ On pages with two or more sections (articles, about, privacy), a contents list s
 ## Do's and Don'ts
 
 ### Do:
-- **Do** use the CSS custom properties (`--color-*`, `--glass-*`, `--radius`, `--space`, `--measure`) rather than literal values, so both themes follow automatically.
+- **Do** style with Tailwind classes built on the theme tokens in `src/styles/global.css` (`bg-surface`, `text-muted`, `border-border`, `text-accent`, `rounded-card`, `max-w-measure`, the `glass` utility) rather than literal colors, so both themes follow automatically. Shared class sets live in `src/lib/ui.ts`.
 - **Do** keep reading text on the plain ground at a 70ch measure, line-height 1.7.
 - **Do** give every glass surface a solid fallback for reduced transparency and for browsers without backdrop-filter.
 - **Do** keep touch targets at least 2.75rem and keep the global 3px focus outline visible.

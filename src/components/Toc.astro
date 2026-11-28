@@ -18,12 +18,20 @@ const items = Astro.props.items.filter((item) => item.depth === 2 || item.depth 
 
 {
   items.length > 1 && (
-    <nav class="toc" aria-labelledby="toc-title" data-toc>
-      <h2 id="toc-title">ამ გვერდზე</h2>
-      <ul>
+    <nav aria-labelledby="toc-title" data-toc>
+      <h2 id="toc-title" class="mt-0 mb-[0.6rem] text-[0.95rem]">ამ გვერდზე</h2>
+      <ul class="m-0 list-none border-l border-border p-0">
         {items.map((item) => (
-          <li class={item.depth === 3 ? 'toc-sub' : undefined}>
-            <a href={`#${item.slug}`}>{item.text}</a>
+          <li>
+            <a
+              class:list={[
+                '-ml-px block border-l-2 border-transparent py-[0.3rem] pr-0 text-[0.9rem] leading-[1.45] text-muted no-underline hover:text-text aria-[current=location]:border-accent aria-[current=location]:font-bold aria-[current=location]:text-accent',
+                item.depth === 3 ? 'pl-7' : 'pl-[0.9rem]',
+              ]}
+              href={`#${item.slug}`}
+            >
+              {item.text}
+            </a>
           </li>
         ))}
       </ul>

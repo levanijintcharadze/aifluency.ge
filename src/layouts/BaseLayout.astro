@@ -95,18 +95,20 @@ const structuredData = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') 
     <meta name="generator" content={Astro.generator} />
   </head>
   <body>
-    <a class="skip-link" href="#main">მთავარ შიგთავსზე გადასვლა</a>
+    <a class="absolute -left-[9999px] focus:top-4 focus:left-4 focus:z-10 focus:bg-bg focus:px-4 focus:py-2" href="#main">
+      მთავარ შიგთავსზე გადასვლა
+    </a>
 
     <SiteHeader />
 
-    <main id="main" class:list={['container', { 'has-toc': hasToc }]}>
+    <main id="main" class:list={['mx-auto w-full max-w-5xl px-4 pt-8 pb-12', { 'lg:max-w-[78rem]': hasToc }]}>
       {
         hasToc ? (
-          <div class="with-toc">
-            <aside class="page-toc">
+          <div class="lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-14">
+            <aside class="hidden lg:sticky lg:top-24 lg:block lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-y-auto lg:overscroll-contain lg:[scrollbar-width:thin]">
               <Toc items={toc} />
             </aside>
-            <div class="with-toc-content">
+            <div>
               <slot />
             </div>
           </div>
@@ -116,21 +118,25 @@ const structuredData = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') 
       }
     </main>
 
-    <footer class="site-footer">
-      <div class="container">
-        <div class="footer-row">
-          <nav class="footer-links" aria-label="დამატებითი ბმულები">
+    <footer class="border-t border-border py-6 text-[0.95rem] text-muted">
+      <div class="mx-auto w-full max-w-5xl px-4">
+        <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+          <nav class="flex flex-wrap items-center gap-x-6 gap-y-2" aria-label="დამატებითი ბმულები">
             <a href={`mailto:${SITE.email}`}>კონტაქტი</a>
             <a href="/privacy/">კონფიდენციალურობა</a>
             {GOOGLE_TAG_ID && (
-              <button type="button" class="link-button" data-consent-open>
+              <button
+                type="button"
+                class="cursor-pointer border-0 bg-transparent p-0 [font:inherit] text-accent underline underline-offset-[0.2em]"
+                data-consent-open
+              >
                 ქუქი-ფაილების პარამეტრები
               </button>
             )}
           </nav>
-          <SocialLinks withRepo class="footer-social" />
+          <SocialLinks withRepo />
         </div>
-        <p class="footer-license">
+        <p class="mt-4 mb-0 text-[0.85rem]">
           შიგთავსი ვრცელდება <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a> ლიცენზიით, კოდი კი MIT ლიცენზიით.
         </p>
       </div>

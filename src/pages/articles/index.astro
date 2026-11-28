@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ui } from '../../lib/ui';
 import { formatDate, pillarLabels } from '../../lib/labels';
 import { PAGES } from '../../lib/site';
 
@@ -18,17 +19,17 @@ const articles = (
     articles.length === 0 ? (
       <p>სტატიები მალე დაემატება.</p>
     ) : (
-      <ul class="cards">
+      <ul class={ui.cards}>
         {articles.map((article) => (
-          <li class="card">
-            <h2>
+          <li class:list={[ui.card, 'p-5']}>
+            <h2 class={ui.cardTitle}>
               <a href={`/articles/${article.id}/`}>{article.data.title}</a>
             </h2>
             <p>{article.data.description}</p>
-            <p class="meta">
-              <span class="tag">{pillarLabels[article.data.pillar]}</span>
+            <p class={ui.meta}>
+              <span class:list={[ui.tag, 'mr-[0.4rem]']}>{pillarLabels[article.data.pillar]}</span>
             </p>
-            <p class="meta">
+            <p class={ui.meta}>
               განახლდა: <time datetime={article.data.updated.toISOString()}>{formatDate(article.data.updated)}</time>
               {article.data.draft && ' · მონახაზი'}
             </p>

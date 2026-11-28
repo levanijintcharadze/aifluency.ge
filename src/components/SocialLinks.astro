@@ -23,41 +23,14 @@ const links = [
 ];
 ---
 
-<ul class:list={['social-links', className]}>
+<ul class:list={['m-0 flex list-none flex-wrap gap-3 p-0', className]}>
   {
     links.map(({ url, label, Icon }) => (
       <li>
-        <a href={url} target="_blank" rel="me noopener noreferrer" aria-label={`${label} (ახალ ჩანართში)`} title={label}>
-          <Icon class="icon" aria-hidden="true" />
+        <a class="inline-flex items-center justify-center text-inherit hover:text-accent" href={url} target="_blank" rel="me noopener noreferrer" aria-label={`${label} (ახალ ჩანართში)`} title={label}>
+          <Icon class="size-[1.35rem]" aria-hidden="true" />
         </a>
       </li>
     ))
   }
 </ul>
-
-<style>
-  .social-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .social-links a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: inherit;
-  }
-
-  .social-links a:hover {
-    color: var(--color-accent);
-  }
-
-  .social-links .icon {
-    width: 1.35rem;
-    height: 1.35rem;
-  }
-</style>

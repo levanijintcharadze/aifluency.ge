@@ -26,23 +26,43 @@ const nav = [
   { href: '/glossary/', label: 'ლექსიკონი' },
   { href: '/about/', label: 'პროექტის შესახებ' },];
 
+// მრგვალი ხატულა-ღილაკი (GitHub, თემა, მენიუ). display და სიგანე თითოეულს ცალკე აქვს.
+const iconButton =
+  'h-11 cursor-pointer items-center justify-center rounded-full border border-(--glass-border) bg-(--glass-bg) p-0 text-text [box-shadow:inset_0_1px_0_var(--glass-highlight)] hover:border-accent hover:text-accent';
+
 const current = Astro.url.pathname;
 const isActive = (href: string) => (href === '/' ? current === '/' : current.startsWith(href));
 ---
 
-<header class="site-header" data-site-header>
-  <div class="container header-inner">
-    <a class="logo" href="/" aria-label="AI Fluency, მთავარი გვერდი">
+<header
+  class="group/header glass glass-shadow sticky top-0 z-20 border-b border-(--glass-border)"
+  data-site-header
+>
+  <div class="mx-auto flex w-full max-w-5xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-[0.6rem]">
+    <a
+      class="mr-auto inline-flex items-center gap-[0.6rem] text-[1.2rem] font-bold text-text no-underline"
+      href="/"
+      aria-label="AI Fluency, მთავარი გვერდი"
+    >
       <LogoMark size={36} />
       <span>AI Fluency</span>
     </a>
 
-    <nav id="site-nav" class="site-nav" aria-label="მთავარი ნავიგაცია">
-      <ul>
+    <!-- ვიწრო ეკრანზე მენიუ იმალება და ღილაკით იხსნება (JavaScript-ის გარეშე ყოველთვის ჩანს) -->
+    <nav
+      id="site-nav"
+      class="order-2 max-md:order-3 max-md:basis-full max-md:js:hidden max-md:js:group-[.menu-open]/header:block"
+      aria-label="მთავარი ნავიგაცია"
+    >
+      <ul class="m-0 flex list-none flex-wrap gap-x-5 gap-y-1 p-0 max-md:js:flex-col max-md:js:gap-0 max-md:js:pb-2">
         {
           nav.map((item) => (
             <li>
-              <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+              <a
+                class="text-muted no-underline hover:text-text aria-[current=page]:font-bold aria-[current=page]:text-text max-md:js:block max-md:js:border-t max-md:js:border-border max-md:js:px-1 max-md:js:py-[0.7rem] max-md:js:text-[1.05rem]"
+                href={item.href}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+              >
                 {item.label}
               </a>
             </li>
@@ -51,19 +71,20 @@ const isActive = (href: string) => (href === '/' ? current === '/' : current.sta
       </ul>
     </nav>
 
-    <div class="header-actions">
+    <div class="order-3 flex gap-[0.4rem] max-md:order-2">
       <a
-        class="icon-button"
+        class:list={[iconButton, 'inline-flex w-11']}
         href={SITE.repo}
         aria-label="საიტის კოდი GitHub-ზე"
         title="საიტის კოდი GitHub-ზე"
       >
-        <GitHub class="icon" aria-hidden="true" />
+        <GitHub class="size-[1.1rem]" aria-hidden="true" />
       </a>
-      <div class="theme-picker" data-theme-picker>
+      <!-- ღილაკები JavaScript-ს საჭიროებს, ამიტომ მის გარეშე არ ჩანს (ბმულები რჩება) -->
+      <div class="relative nojs:hidden" data-theme-picker>
         <button
           type="button"
-          class="icon-button theme-trigger"
+          class:list={[iconButton, 'inline-flex w-auto gap-[0.3rem] pr-[0.65rem] pl-[0.85rem] aria-expanded:border-accent']}
           data-theme-trigger
           aria-haspopup="menu"
           aria-expanded="false"
@@ -71,25 +92,32 @@ const isActive = (href: string) => (href === '/' ? current === '/' : current.sta
           aria-label="თემის არჩევა"
           title="თემის არჩევა"
         >
-          <Sun class="icon theme-icon" data-for="light" aria-hidden="true" />
-          <Moon class="icon theme-icon" data-for="dark" aria-hidden="true" />
-          <CircleHalf class="icon theme-icon" data-for="auto" aria-hidden="true" />
-          <ChevronUpDown class="chevron" aria-hidden="true" />
+          <Sun class="hidden size-[1.1rem] pref-light:block" aria-hidden="true" />
+          <Moon class="hidden size-[1.1rem] pref-dark:block" aria-hidden="true" />
+          <CircleHalf class="hidden size-[1.1rem] pref-auto:block" aria-hidden="true" />
+          <ChevronUpDown class="size-[0.8rem] text-muted" aria-hidden="true" />
         </button>
-        <ul id="theme-menu" class="theme-menu" role="menu" aria-label="თემა" hidden>
+        <ul
+          id="theme-menu"
+          class="absolute top-[calc(100%+0.5rem)] right-0 z-30 m-0 min-w-[11.5rem] list-none rounded-2xl border border-border bg-surface p-[0.35rem] [box-shadow:var(--glass-shadow)]"
+          role="menu"
+          aria-label="თემა"
+          hidden
+        >
           {
             themes.map(({ value, label, Icon }) => (
               <li role="none">
                 <button
                   type="button"
+                  class="group/item flex w-full cursor-pointer items-center gap-[0.7rem] rounded-[0.7rem] border-0 bg-transparent px-3 py-[0.55rem] text-left [font-family:inherit] text-[0.95rem] leading-[1.3] text-text not-aria-checked:hover:bg-accent/12 not-aria-checked:focus-visible:bg-accent/12 not-aria-checked:focus-visible:outline-none aria-checked:bg-brand aria-checked:font-bold aria-checked:text-white aria-checked:focus-visible:outline-2 aria-checked:focus-visible:outline-offset-2 aria-checked:focus-visible:outline-accent"
                   role="menuitemradio"
                   aria-checked="false"
                   tabindex="-1"
                   data-theme-option={value}
                 >
-                  <Icon class="icon" aria-hidden="true" />
-                  <span>{label}</span>
-                  <Check class="check" aria-hidden="true" />
+                  <Icon class="size-[1.1rem] flex-none text-muted group-aria-checked/item:text-inherit" aria-hidden="true" />
+                  <span class="flex-1">{label}</span>
+                  <Check class="invisible size-4 flex-none group-aria-checked/item:visible" aria-hidden="true" />
                 </button>
               </li>
             ))
@@ -98,14 +126,14 @@ const isActive = (href: string) => (href === '/' ? current === '/' : current.sta
       </div>
       <button
         type="button"
-        class="icon-button menu-toggle"
+        class:list={[iconButton, 'hidden w-11 max-md:js:inline-flex']}
         data-menu-toggle
         aria-controls="site-nav"
         aria-expanded="false"
         aria-label="მენიუს გახსნა"
       >
-        <Bars class="icon icon-open" aria-hidden="true" />
-        <Xmark class="icon icon-close" aria-hidden="true" />
+        <Bars class="size-[1.1rem] group-[.menu-open]/header:hidden" aria-hidden="true" />
+        <Xmark class="hidden size-[1.1rem] group-[.menu-open]/header:block" aria-hidden="true" />
       </button>
     </div>
   </div>
@@ -239,7 +267,7 @@ const isActive = (href: string) => (href === '/' ? current === '/' : current.sta
     }
   });
 
-  header?.querySelectorAll('.site-nav a').forEach((link) => {
+  header?.querySelectorAll('#site-nav a').forEach((link) => {
     link.addEventListener('click', () => setMenu(false));
   });
 

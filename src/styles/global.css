@@ -1,4 +1,25 @@
 /*
+ * სტილები: Tailwind CSS v4. გვერდები და კომპონენტები Tailwind-ის კლასებს იყენებს.
+ * აქ მხოლოდ ისაა, რაც კლასებით არ იწერება: ფონტები, ფერები (ღია და მუქი თემა),
+ * HTML ელემენტების საბაზო სტილი და „მინის“ ეფექტი.
+ *
+ * Tailwind-ის Preflight (ბრაუზერის სტილების განულება) ჩართული არ არის: სტატიების ტექსტი
+ * Markdown-იდან იხატება და სათაურების, აბზაცების და სიების ჩვეულებრივ დაშორებებს ეყრდნობა.
+ */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+/* JavaScript-ის მქონე გვერდი: <html class="js"> (BaseLayout-ის თავში ემატება) */
+@custom-variant js (:root.js &);
+@custom-variant nojs (:root:not(.js) &);
+
+/* თემის ამრჩევის ხატულა: რომელი თემაა არჩეული (BaseLayout-ის თავში დგინდება) */
+@custom-variant pref-light (:root[data-theme-pref='light'] &);
+@custom-variant pref-dark (:root[data-theme-pref='dark'] &);
+@custom-variant pref-auto (:root[data-theme-pref='auto'] &);
+
+/*
  * ფონტი: FiraGO (SIL Open Font License 1.1), ქართული და ლათინური სიმბოლოებით შემცირებული ვერსია.
  * ფაილები: public/fonts/. ლიცენზია: public/fonts/OFL.txt.
  */
@@ -18,92 +39,62 @@
   font-display: swap;
 }
 
-:root {
+/*
+ * დიზაინის ტოკენები. თითოეული Tailwind-ის კლასად იქცევა, მაგ. --color-muted → text-muted,
+ * --color-border → border-border, --radius-card → rounded-card, --container-measure → max-w-measure.
+ * ფერები ცვლადებია, ამიტომ მუქ თემაში (ქვემოთ) კლასები თავისით იცვლება.
+ */
+@theme {
   --font-sans: 'FiraGO', 'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', system-ui, sans-serif;
 
   /* ბრენდის ფერები (პალიტრა „ცისფერი და ქარვა“) */
-  --brand-primary: #1f5fbf; /* მთავარი: ბმულები, ღილაკები. თეთრზე 6.1:1 */
-  --brand-ink: #0f2a4d; /* მელანი: სათაურები და ტექსტი. 14.4:1 */
-  --brand-amber: #f2a93b; /* აქცენტი: მხოლოდ ფონად/დეტალად, ტექსტად არა (თეთრზე 2.0:1) */
-  --brand-ground: #f5f8fc; /* ფონი */
-  --brand-muted: #5a6578; /* მეორადი ტექსტი. 5.5:1 */
+  --color-brand: #1f5fbf; /* მთავარი: ბმულები, ღილაკები. თეთრზე 6.1:1 */
+  --color-brand-ink: #0f2a4d; /* მელანი: სათაურები და ტექსტი. 14.4:1 */
+  --color-brand-amber: #f2a93b; /* აქცენტი: მხოლოდ ფონად/დეტალად, ტექსტად არა (თეთრზე 2.0:1) */
 
-  --color-bg: var(--brand-ground);
+  /* თემაზე დამოკიდებული ფერები (ღია თემის მნიშვნელობები) */
+  --color-bg: #f5f8fc;
   --color-surface: #ffffff;
-  --color-text: var(--brand-ink);
-  --color-muted: var(--brand-muted);
-  --color-accent: var(--brand-primary);
-  --color-highlight: var(--brand-amber);
-  --color-on-highlight: var(--brand-ink);
+  --color-text: #0f2a4d;
+  --color-muted: #5a6578; /* მეორადი ტექსტი. 5.5:1 */
+  --color-accent: #1f5fbf;
+  --color-highlight: #f2a93b;
+  --color-on-highlight: #0f2a4d;
   --color-border: #dde3ec;
 
-  --radius: 1.25rem;
-  --space: 1rem;
-  --measure: 70ch;
+  --radius-card: 1.25rem;
+  --container-measure: 70ch;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+/* ძველი სახელები: ლოგო (LogoMark) და სხვა SVG-ები ამ ცვლადებს იყენებს */
+@layer base {
+  :root {
+    --brand-primary: var(--color-brand);
+    --brand-ink: var(--color-brand-ink);
+    --brand-amber: var(--color-brand-amber);
 
-html {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
+    /*
+     * „თხევადი მინა“ (liquid glass): მინას გამოსაჩენად ფონზე რბილი ბრენდის ლაქებია.
+     * მინის ზედაპირები: header, ბარათები, ქუქი-ფაილების ბანერი (კლასი glass).
+     */
+    --glass-bg: rgb(255 255 255 / 0.58);
+    --glass-border: rgb(255 255 255 / 0.75);
+    --glass-highlight: rgb(255 255 255 / 0.9);
+    --glass-shadow: 0 10px 30px rgb(15 42 77 / 0.08), 0 1px 2px rgb(15 42 77 / 0.06);
+    --glass-blur: 18px;
+    --blob-blue: rgb(31 95 191 / 0.2);
+    --blob-amber: rgb(242 169 59 / 0.18);
 
-body {
-  margin: 0;
-  font-family: var(--font-sans);
-  font-size: 1.0625rem;
-  line-height: 1.7;
-  color: var(--color-text);
-  background: var(--color-bg);
-}
-
-/*
- * „თხევადი მინა“ (liquid glass)
- * მინას გამოსაჩენად ფონზე რბილი ბრენდის ლაქებია. მინის ზედაპირები: header და ბარათები.
- * ვინც სისტემაში გამჭვირვალობა შეამცირა, ან ბრაუზერი backdrop-filter-ს არ უჭერს მხარს,
- * მას მყარი ფონი უჩანს. ტექსტის კონტრასტი ორივე შემთხვევაში იგივე რჩება.
- */
-:root {
-  --glass-bg: rgb(255 255 255 / 0.58);
-  --glass-border: rgb(255 255 255 / 0.75);
-  --glass-highlight: rgb(255 255 255 / 0.9);
-  --glass-shadow: 0 10px 30px rgb(15 42 77 / 0.08), 0 1px 2px rgb(15 42 77 / 0.06);
-  --glass-blur: 18px;
-  --blob-blue: rgb(31 95 191 / 0.2);
-  --blob-amber: rgb(242 169 59 / 0.18);
+    color-scheme: light;
+  }
 }
 
 /*
- * მუქი თემა: ირჩევა თემის გადამრთველით (data-theme) ან, JavaScript-ის გარეშე,
+ * მუქი თემა: ირჩევა თემის ამრჩევით (data-theme) ან, JavaScript-ის გარეშე,
  * სისტემის პარამეტრის მიხედვით.
  */
-:root {
-  color-scheme: light;
-}
-
-:root[data-theme='dark'] {
-  color-scheme: dark;
-  --color-bg: #0b1a2e;
-  --color-surface: #12243b;
-  --color-text: #e8eef6;
-  --color-muted: #a7b3c4;
-  --color-accent: #82b1ff;
-  --color-border: #24395a;
-  --glass-bg: rgb(18 36 59 / 0.55);
-  --glass-border: rgb(255 255 255 / 0.12);
-  --glass-highlight: rgb(255 255 255 / 0.14);
-  --glass-shadow: 0 10px 30px rgb(0 0 0 / 0.35);
-  --blob-blue: rgb(31 95 191 / 0.35);
-  --blob-amber: rgb(242 169 59 / 0.14);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
+@layer base {
+  :root[data-theme='dark'] {
     color-scheme: dark;
     --color-bg: #0b1a2e;
     --color-surface: #12243b;
@@ -118,677 +109,138 @@ body {
     --blob-blue: rgb(31 95 191 / 0.35);
     --blob-amber: rgb(242 169 59 / 0.14);
   }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      color-scheme: dark;
+      --color-bg: #0b1a2e;
+      --color-surface: #12243b;
+      --color-text: #e8eef6;
+      --color-muted: #a7b3c4;
+      --color-accent: #82b1ff;
+      --color-border: #24395a;
+      --glass-bg: rgb(18 36 59 / 0.55);
+      --glass-border: rgb(255 255 255 / 0.12);
+      --glass-highlight: rgb(255 255 255 / 0.14);
+      --glass-shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+      --blob-blue: rgb(31 95 191 / 0.35);
+      --blob-amber: rgb(242 169 59 / 0.14);
+    }
+  }
 }
 
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(40rem 30rem at 8% 0%, var(--blob-blue), transparent 70%),
-    radial-gradient(32rem 26rem at 95% 35%, var(--blob-amber), transparent 70%),
-    radial-gradient(36rem 28rem at 30% 100%, var(--blob-blue), transparent 70%);
+/* HTML ელემენტების საბაზო სტილი */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--color-text);
+    background: var(--color-bg);
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(40rem 30rem at 8% 0%, var(--blob-blue), transparent 70%),
+      radial-gradient(32rem 26rem at 95% 35%, var(--blob-amber), transparent 70%),
+      radial-gradient(36rem 28rem at 30% 100%, var(--blob-blue), transparent 70%);
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    body::before {
+      display: none;
+    }
+  }
+
+  img,
+  svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  a {
+    color: var(--color-accent);
+    text-underline-offset: 0.2em;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1.3;
+  }
+
+  h1 {
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+
+  th,
+  td {
+    padding: 0.6rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
 
-.site-header,
-.card {
+/*
+ * მინის ზედაპირი. ვინც სისტემაში გამჭვირვალობა შეამცირა, ან ბრაუზერი backdrop-filter-ს
+ * არ უჭერს მხარს, მას მყარი ფონი უჩანს. ტექსტის კონტრასტი ორივე შემთხვევაში იგივე რჩება.
+ * ჩარჩო და ჩრდილი ცალკე კლასებია (border-(--glass-border), glass-shadow).
+ */
+@utility glass {
   background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    background: var(--color-surface);
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    background: var(--color-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@utility glass-shadow {
   box-shadow:
     inset 0 1px 0 var(--glass-highlight),
     var(--glass-shadow);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%);
-  backdrop-filter: blur(var(--glass-blur)) saturate(180%);
-}
-
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .site-header,
-  .card {
-    background: var(--color-surface);
-  }
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  body::before {
-    display: none;
-  }
-
-  .site-header,
-  .card {
-    background: var(--color-surface);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-}
-
-img,
-svg {
-  max-width: 100%;
-  height: auto;
-}
-
-a {
-  color: var(--color-accent);
-  text-underline-offset: 0.2em;
-}
-
-:focus-visible {
-  outline: 3px solid var(--color-accent);
-  outline-offset: 2px;
-}
-
-h1,
-h2,
-h3 {
-  line-height: 1.3;
-}
-
-h1 {
-  font-size: clamp(1.6rem, 5vw, 2.4rem);
-}
-
-.container {
-  width: 100%;
-  max-width: 64rem;
-  margin-inline: auto;
-  padding-inline: var(--space);
-}
-
-.prose {
-  max-width: var(--measure);
-}
-
-.skip-link {
-  position: absolute;
-  left: -9999px;
-}
-
-.skip-link:focus {
-  left: var(--space);
-  top: var(--space);
-  padding: 0.5rem 1rem;
-  background: var(--color-bg);
-  z-index: 10;
-}
-
-/* Header */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  border-width: 0 0 1px;
-}
-
-.header-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1.5rem;
-  padding-block: 0.6rem;
-}
-
-.logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-right: auto;
-  font-weight: 700;
-  font-size: 1.2rem;
-  color: var(--color-text);
-  text-decoration: none;
-}
-
-.site-nav {
-  order: 2;
-}
-
-.site-nav ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.site-nav a {
-  color: var(--color-muted);
-  text-decoration: none;
-}
-
-.site-nav a:hover {
-  color: var(--color-text);
-}
-
-.site-nav a[aria-current='page'] {
-  color: var(--color-text);
-  font-weight: 700;
-}
-
-.header-actions {
-  order: 3;
-  display: flex;
-  gap: 0.4rem;
-}
-
-/* ღილაკები JavaScript-ს საჭიროებს, ამიტომ მის გარეშე არ ჩანს (ბმულები რჩება) */
-:root:not(.js) .header-actions button {
-  display: none;
-}
-
-.icon-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0;
-  color: var(--color-text);
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: 999px;
-  box-shadow: inset 0 1px 0 var(--glass-highlight);
-  cursor: pointer;
-}
-
-.icon-button:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
-}
-
-.icon {
-  width: 1.1rem;
-  height: 1.1rem;
-}
-
-/* თემის არჩევა: ღია / მუქი / ავტომატური */
-.theme-picker {
-  position: relative;
-}
-
-.theme-trigger {
-  width: auto;
-  gap: 0.3rem;
-  padding-inline: 0.85rem 0.65rem;
-}
-
-.theme-trigger .chevron {
-  width: 0.8rem;
-  height: 0.8rem;
-  color: var(--color-muted);
-}
-
-.theme-trigger[aria-expanded='true'] {
-  border-color: var(--color-accent);
-}
-
-.theme-icon {
-  display: none;
-}
-
-:root[data-theme-pref='light'] .theme-icon[data-for='light'],
-:root[data-theme-pref='dark'] .theme-icon[data-for='dark'],
-:root[data-theme-pref='auto'] .theme-icon[data-for='auto'],
-:root:not([data-theme-pref]) .theme-icon[data-for='auto'] {
-  display: block;
-}
-
-.theme-menu {
-  position: absolute;
-  top: calc(100% + 0.5rem);
-  right: 0;
-  z-index: 30;
-  min-width: 11.5rem;
-  margin: 0;
-  padding: 0.35rem;
-  list-style: none;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 1rem;
-  box-shadow: var(--glass-shadow);
-}
-
-.theme-menu[hidden] {
-  display: none;
-}
-
-.theme-menu button {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  width: 100%;
-  padding: 0.55rem 0.75rem;
-  font: inherit;
-  font-size: 0.95rem;
-  line-height: 1.3;
-  text-align: left;
-  color: var(--color-text);
-  background: none;
-  border: 0;
-  border-radius: 0.7rem;
-  cursor: pointer;
-}
-
-.theme-menu button .icon {
-  flex: none;
-  color: var(--color-muted);
-}
-
-.theme-menu button span {
-  flex: 1;
-}
-
-.theme-menu .check {
-  flex: none;
-  width: 1rem;
-  height: 1rem;
-  visibility: hidden;
-}
-
-.theme-menu button:hover,
-.theme-menu button:focus-visible {
-  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
-  outline: none;
-}
-
-.theme-menu button[aria-checked='true'] {
-  font-weight: 700;
-  color: #fff;
-  background: var(--brand-primary);
-}
-
-.theme-menu button[aria-checked='true'] .icon {
-  color: inherit;
-}
-
-.theme-menu button[aria-checked='true'] .check {
-  visibility: visible;
-}
-
-.theme-menu button[aria-checked='true']:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-}
-
-.menu-toggle {
-  display: none;
-}
-
-.site-header.menu-open .icon-open,
-.site-header:not(.menu-open) .icon-close {
-  display: none;
-}
-
-/* ვიწრო ეკრანები: მენიუ იმალება და ღილაკით იხსნება */
-@media (max-width: 47.99rem) {
-  .header-actions {
-    order: 2;
-  }
-
-  .site-nav {
-    order: 3;
-    flex-basis: 100%;
-  }
-
-  .js .menu-toggle {
-    display: inline-flex;
-  }
-
-  .js .site-nav {
-    display: none;
-  }
-
-  .js .site-header.menu-open .site-nav {
-    display: block;
-  }
-
-  .js .site-nav ul {
-    flex-direction: column;
-    gap: 0;
-    padding-bottom: 0.5rem;
-  }
-
-  .js .site-nav a {
-    display: block;
-    padding: 0.7rem 0.25rem;
-    font-size: 1.05rem;
-    border-top: 1px solid var(--color-border);
-  }
-}
-
-main {
-  padding-block: 2rem 3rem;
-}
-
-/* Cards */
-.cards {
-  display: grid;
-  gap: var(--space);
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-  padding: 0;
-  list-style: none;
-}
-
-.card {
-  padding: 1.25rem;
-  border-radius: var(--radius);
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.card:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    inset 0 1px 0 var(--glass-highlight),
-    0 16px 40px rgb(15 42 77 / 0.12);
-}
-
-.card h2,
-.card h3 {
-  margin-top: 0;
-  font-size: 1.15rem;
-}
-
-.meta {
-  color: var(--color-muted);
-  font-size: 0.95rem;
-}
-
-.tag {
-  display: inline-block;
-  margin-right: 0.4rem;
-  padding: 0.1rem 0.6rem;
-  font-size: 0.85rem;
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-}
-
-/* Glossary */
-.glossary dt {
-  margin-top: 1.5rem;
-  font-weight: 700;
-}
-
-.glossary dt span {
-  font-weight: 400;
-  color: var(--color-muted);
-}
-
-.glossary dd {
-  margin: 0.25rem 0 0;
-}
-
-/* Footer */
-.site-footer {
-  padding-block: 1.5rem;
-  border-top: 1px solid var(--color-border);
-  color: var(--color-muted);
-  font-size: 0.95rem;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* ღილაკები */
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 2.75rem;
-  padding: 0.5rem 1.25rem;
-  font: inherit;
-  font-weight: 700;
-  border-radius: 0.75rem;
-  cursor: pointer;
-}
-
-.button-primary {
-  color: #ffffff;
-  background: var(--brand-primary);
-  border: 2px solid var(--brand-primary);
-}
-
-.button-secondary {
-  color: var(--color-text);
-  background: transparent;
-  border: 2px solid var(--color-border);
-}
-
-.button:hover {
-  filter: brightness(1.08);
-}
-
-.link-button {
-  padding: 0;
-  font: inherit;
-  color: var(--color-accent);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  background: none;
-  border: 0;
-  cursor: pointer;
-}
-
-/* ფუტერი: მარცხნივ ბმულები, მარჯვნივ სოციალური ქსელები */
-.footer-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem 2rem;
-}
-
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1.5rem;
-}
-
-.footer-social {
-  margin-left: auto;
-}
-
-.footer-license {
-  margin: 1rem 0 0;
-  font-size: 0.85rem;
-}
-
-@media (max-width: 30rem) {
-  .footer-social {
-    margin-left: 0;
-  }
-}
-
-/* ცხრილები */
-.table-wrap {
-  overflow-x: auto;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.95rem;
-}
-
-th,
-td {
-  padding: 0.6rem 0.75rem;
-  text-align: left;
-  border-bottom: 1px solid var(--color-border);
-}
-
-/* ქუქი-ფაილების ბანერი */
-.consent-banner {
-  position: fixed;
-  inset: auto 1rem 1rem;
-  z-index: 30;
-  max-width: 38rem;
-  margin-inline: auto;
-  padding: 1.25rem 1.25rem 1rem;
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius);
-  box-shadow:
-    inset 0 1px 0 var(--glass-highlight),
-    0 18px 50px rgb(15 42 77 / 0.18);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%);
-  backdrop-filter: blur(var(--glass-blur)) saturate(180%);
-}
-
-.consent-banner[hidden] {
-  display: none;
-}
-
-.consent-title {
-  margin: 0 0 0.25rem;
-  font-size: 1.1rem;
-}
-
-.consent-banner p {
-  margin: 0 0 0.9rem;
-  font-size: 0.95rem;
-  line-height: 1.6;
-}
-
-.consent-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .consent-banner {
-    background: var(--color-surface);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-}
-
-html {
-  scroll-padding-top: 5rem;
-}
-
-/* „ამ გვერდზე“: ფართო ეკრანზე შიგთავსის მარცხნივ, გადახვევისას ადგილზე რჩება */
-.page-toc {
-  display: none;
-}
-
-@media (min-width: 64rem) {
-  /* გვერდითი სიისთვის კონტეინერი ფართოვდება, რომ ტექსტის სვეტი არ დავიწროვდეს */
-  main.has-toc {
-    max-width: 78rem;
-  }
-
-  .with-toc {
-    display: grid;
-    grid-template-columns: 14rem minmax(0, 1fr);
-    gap: 3.5rem;
-  }
-
-  .page-toc {
-    display: block;
-    position: sticky;
-    top: 6rem;
-    align-self: start;
-    max-height: calc(100vh - 7rem);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-width: thin;
-  }
-}
-
-.toc h2 {
-  margin: 0 0 0.6rem;
-  font-size: 0.95rem;
-}
-
-.toc ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-left: 1px solid var(--color-border);
-}
-
-.toc a {
-  display: block;
-  margin-left: -1px;
-  padding: 0.3rem 0 0.3rem 0.9rem;
-  font-size: 0.9rem;
-  line-height: 1.45;
-  color: var(--color-muted);
-  text-decoration: none;
-  border-left: 2px solid transparent;
-}
-
-.toc .toc-sub a {
-  padding-left: 1.75rem;
-}
-
-.toc a:hover {
-  color: var(--color-text);
-}
-
-.toc a[aria-current='location'] {
-  color: var(--color-accent);
-  font-weight: 700;
-  border-left-color: var(--color-accent);
-}
-
-/* სტატიის გზა: სტატიები / თემა */
-.breadcrumb {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem;
-  margin-bottom: 0.25rem;
-  color: var(--color-muted);
-  font-size: 0.95rem;
-}
-
-.breadcrumb .tag {
-  margin: 0;
-}
-
-/* ლექსიკონი: ასოების მიხედვით */
-.letter-index {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 1.5rem 0 0.5rem;
-}
-
-.letter-index a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 2.75rem;
-  height: 2.75rem;
-  font-weight: 700;
-  color: var(--color-text);
-  text-decoration: none;
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: 999px;
-  box-shadow: inset 0 1px 0 var(--glass-highlight);
-}
-
-.letter-index a:hover {
-  color: var(--color-accent);
-  border-color: var(--color-accent);
-}
-
-.glossary-letter {
-  margin: 2.5rem 0 0;
-  padding-bottom: 0.4rem;
-  font-size: 1.3rem;
-  border-bottom: 1px solid var(--color-border);
 }

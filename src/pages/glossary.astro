@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { ui } from '../lib/ui';
 
 import { PAGES, SITE } from '../lib/site';
 
@@ -39,30 +40,37 @@ const jsonLd = {
 ---
 
 <BaseLayout title={page.title} description={page.description} ogKey="glossary" jsonLd={jsonLd}>
-  <div class="prose">
+  <div class={ui.prose}>
     <h1>ტერმინთა ლექსიკონი</h1>
     <p>
       ხელოვნური ინტელექტის ძირითადი ცნებები მარტივი ახსნით. ყოველ ტერმინს ფრჩხილებში ინგლისური
       შესატყვისიც ახლავს.
     </p>
 
-    <nav class="letter-index" aria-label="ანბანი">
-      {groups.map((g) => <a href={`#${g.slug}`}>{g.letter}</a>)}
+    <nav class="mt-6 mb-2 flex flex-wrap gap-[0.4rem]" aria-label="ანბანი">
+      {groups.map((g) => (
+        <a
+          class="inline-flex h-11 min-w-11 items-center justify-center rounded-full border border-(--glass-border) bg-(--glass-bg) font-bold text-text no-underline [box-shadow:inset_0_1px_0_var(--glass-highlight)] hover:border-accent hover:text-accent"
+          href={`#${g.slug}`}
+        >
+          {g.letter}
+        </a>
+      ))}
     </nav>
 
     {
       groups.map((group) => (
         <section aria-labelledby={group.slug}>
-          <h2 id={group.slug} class="glossary-letter">{group.letter}</h2>
-          <dl class="glossary">
+          <h2 id={group.slug} class="mt-10 mb-0 border-b border-border pb-[0.4rem] text-[1.3rem]">{group.letter}</h2>
+          <dl>
             {group.entries.map((entry) => (
               <>
-                <dt id={entry.id}>
-                  {entry.data.term} <span>({entry.data.en})</span>
+                <dt id={entry.id} class="mt-6 font-bold">
+                  {entry.data.term} <span class="font-normal text-muted">({entry.data.en})</span>
                 </dt>
-                <dd>
+                <dd class="mt-1 mb-0 ml-0">
                   <p>{entry.data.definition}</p>
-                  {entry.data.note && <p class="meta">{entry.data.note}</p>}
+                  {entry.data.note && <p class={ui.meta}>{entry.data.note}</p>}
                 </dd>
               </>
             ))}
