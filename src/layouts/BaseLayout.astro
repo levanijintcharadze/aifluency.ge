@@ -54,7 +54,10 @@ const structuredData = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') 
         try {
           theme = localStorage.getItem('theme');
         } catch (e) {}
-        if (theme !== 'light' && theme !== 'dark') {
+        if (theme === 'light' || theme === 'dark') {
+          root.dataset.themePref = theme;
+        } else {
+          root.dataset.themePref = 'auto';
           theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         }
         root.dataset.theme = theme;
