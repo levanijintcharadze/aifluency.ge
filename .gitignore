@@ -27,3 +27,7 @@ Thumbs.db
 
 # Cloudflare
 .wrangler/
+
+# Claude Code: local server settings and session worktrees
+.claude/launch.json
+.claude/worktrees/
