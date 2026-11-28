@@ -6,6 +6,7 @@ const page = PAGES.about;
 const toc = [
   { depth: 2, slug: 'principles', text: 'ჩვენი პრინციპები' },
   { depth: 2, slug: 'license', text: 'ლიცენზია' },
+  { depth: 2, slug: 'contact', text: 'კონტაქტი' },
 ];
 ---
 
@@ -35,6 +36,18 @@ const toc = [
     <p>
       საიტის კოდი ღიაა და ვრცელდება MIT ლიცენზიით. ის ხელმისაწვდომია
       <a href={SITE.repo}>GitHub-ზე</a>.
+    </p>
+
+    <h2 id="contact">კონტაქტი</h2>
+    <p>
+      შეკითხვები, შენიშვნები, შეცდომის შეტყობინება ან თანამშრომლობის შეთავაზება მოგვწერეთ:
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+    </p>
+    <p>
+      გამოგვყევით სოციალურ ქსელებში:
+      {SITE.social.map((item, i) => (
+        <>{i > 0 && ', '}<a href={item.url} rel="me">{item.name}</a></>
+      ))}.
     </p>
   </article>
 </BaseLayout>

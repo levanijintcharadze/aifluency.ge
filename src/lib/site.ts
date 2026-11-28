@@ -5,6 +5,14 @@ export const SITE = {
   url: 'https://aifluency.ge',
   /** საიტის საწყისი კოდი */
   repo: 'https://github.com/levanijintcharadze/aifluency.ge',
+  /** საკონტაქტო ელფოსტა */
+  email: 'info@aifluency.ge',
+  /** სოციალური ქსელების გვერდები */
+  social: [
+    { name: 'Facebook', url: 'https://www.facebook.com/aifluency.ge' },
+    { name: 'LinkedIn', url: 'https://www.linkedin.com/company/aifluency-ge' },
+    { name: 'TikTok', url: 'https://www.tiktok.com/@ai.fluency' },
+  ],
   description:
     'ხელოვნური ინტელექტის გონივრული, უსაფრთხო და პასუხისმგებლიანი გამოყენება: მარტივად, მაგალითებით, ყველასთვის.',
 };

@@ -10,6 +10,12 @@ const jsonLd = {
   url: SITE.url,
   description: page.description,
   inLanguage: 'ka',
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.url,
+    sameAs: SITE.social.map((item) => item.url),
+  },
 };
 
 const topics: { title: string; text: string; href?: string }[] = [
