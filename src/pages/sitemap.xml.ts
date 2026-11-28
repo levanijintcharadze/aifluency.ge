@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { FRAMEWORK_PATH, FRAMEWORK_UPDATED } from '../lib/framework-4d';
+import { BASICS_PATH, BASICS_UPDATED } from '../lib/basics';
 import { RESPONSIBLE_PATH, RESPONSIBLE_UPDATED } from '../lib/responsible-use';
 import { SAFETY_PATH, SAFETY_UPDATED } from '../lib/safety';
 
@@ -12,6 +13,7 @@ export const GET: APIRoute = async ({ site }) => {
 
   const entries = [
     ...staticPaths.map((path) => ({ loc: new URL(path, base).href, lastmod: undefined as string | undefined })),
+    { loc: new URL(BASICS_PATH, base).href, lastmod: BASICS_UPDATED.toISOString().slice(0, 10) },
     { loc: new URL(FRAMEWORK_PATH, base).href, lastmod: FRAMEWORK_UPDATED.toISOString().slice(0, 10) },
     { loc: new URL(SAFETY_PATH, base).href, lastmod: SAFETY_UPDATED.toISOString().slice(0, 10) },
     { loc: new URL(RESPONSIBLE_PATH, base).href, lastmod: RESPONSIBLE_UPDATED.toISOString().slice(0, 10) },

@@ -1,0 +1,549 @@
+---
+/**
+ * AI-ის საფუძვლების გვერდი: /basics/
+ * შიგთავსი src/lib/basics.ts-შია. იქიდან იხატება HTML-იც და Schema.org-იც.
+ * აგებულება უსაფრთხოების გვერდს მიჰყვება: მოკლე პასუხი, ცხრილი, სექციები, FAQ, წყაროები.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatDate } from '../lib/labels';
+import { PAGES, SITE } from '../lib/site';
+import {
+  BASICS_LICENSE as LICENSE,
+  BASICS_PATH,
+  BASICS_PUBLISHED,
+  BASICS_UPDATED,
+  concepts,
+  faq,
+  limits,
+  sources,
+  strengths,
+} from '../lib/basics';
+import { SAFETY_PATH } from '../lib/safety';
+import { FRAMEWORK_PATH } from '../lib/framework-4d';
+
+const page = PAGES.basics;
+const site = Astro.site ?? new URL(SITE.url);
+const pageUrl = new URL(BASICS_PATH, site).href;
+const termSetId = `${pageUrl}#concepts`;
+const sourceList = Object.values(sources);
+const sourceIndex: Record<string, number> = Object.fromEntries(
+  Object.keys(sources).map((id, i) => [id, i + 1]),
+);
+
+const toc = [
+  { href: '#why', label: 'რატომ ღირს საფუძვლების ცოდნა?' },
+  { href: '#overview', label: 'ხუთი ცნება მოკლედ' },
+  ...concepts.map((c) => ({ href: `#${c.id}`, label: c.name })),
+  { href: '#can-cannot', label: 'რა შეუძლია და რა არა' },
+  { href: '#faq', label: 'ხშირი კითხვები' },
+  { href: '#summary', label: 'შეჯამება' },
+  { href: '#sources', label: 'წყაროები და ლიცენზია' },
+];
+// გვერდითი „ამ გვერდზე“ სია (BaseLayout) იმავე ჩამონათვალს იყენებს.
+const tocItems = toc.map((item) => ({ depth: 2, slug: item.href.slice(1), text: item.label }));
+
+const organization = {
+  '@type': 'Organization',
+  '@id': `${SITE.url}/#organization`,
+  name: SITE.name,
+  url: SITE.url,
+  logo: { '@type': 'ImageObject', url: new URL('/apple-touch-icon.png', site).href },
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': ['Article', 'LearningResource'],
+      '@id': `${pageUrl}#article`,
+      headline: page.ogTitle,
+      name: page.title,
+      description: page.description,
+      inLanguage: 'ka',
+      url: pageUrl,
+      mainEntityOfPage: pageUrl,
+      image: new URL('/og/basics.png', site).href,
+      datePublished: BASICS_PUBLISHED.toISOString(),
+      dateModified: BASICS_UPDATED.toISOString(),
+      author: { '@id': organization['@id'] },
+      publisher: organization,
+      license: LICENSE.url,
+      learningResourceType: 'სახელმძღვანელო სტატია',
+      educationalLevel: 'დამწყები',
+      keywords: [
+        'ხელოვნური ინტელექტი',
+        'AI საფუძვლები',
+        'ჩატბოტი',
+        ...concepts.flatMap((c) => [c.name, c.en]),
+      ].join(', '),
+      about: { '@id': termSetId },
+      teaches: concepts.map((c) => ({ '@id': `${pageUrl}#${c.id}` })),
+      citation: sourceList.map((s) => ({
+        '@type': 'CreativeWork',
+        name: s.title,
+        datePublished: s.date,
+        url: s.url,
+        publisher: { '@type': 'Organization', name: s.publisher },
+      })),
+    },
+    {
+      '@type': 'DefinedTermSet',
+      '@id': termSetId,
+      name: 'ხელოვნური ინტელექტის ძირითადი ცნებები',
+      inLanguage: 'ka',
+      url: pageUrl,
+      hasDefinedTerm: concepts.map((c) => ({
+        '@type': 'DefinedTerm',
+        '@id': `${pageUrl}#${c.id}`,
+        name: c.name,
+        alternateName: c.en,
+        description: c.definition,
+        url: `${pageUrl}#${c.id}`,
+        inDefinedTermSet: termSetId,
+      })),
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
+      inLanguage: 'ka',
+      mainEntity: faq.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'მთავარი', item: new URL('/', site).href },
+        { '@type': 'ListItem', position: 2, name: 'საფუძვლები', item: pageUrl },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  ogKey="basics"
+  type="article"
+  modified={BASICS_UPDATED}
+  jsonLd={jsonLd}
+  toc={tocItems}
+>
+  <article class="framework">
+    <nav class="breadcrumbs meta" aria-label="ნავიგაციის ბილიკი">
+      <a href="/">მთავარი</a> <span aria-hidden="true">/</span> <span aria-current="page">საფუძვლები</span>
+    </nav>
+
+    <header class="prose">
+      <p class="kicker">საფუძვლები</p>
+      <h1>{page.ogTitle}</h1>
+      <p class="meta">
+        ბოლო განახლება: <time datetime={BASICS_UPDATED.toISOString()}>{formatDate(BASICS_UPDATED)}</time>
+        · კითხვის დრო: დაახლოებით 7 წუთი
+      </p>
+    </header>
+
+    <section class="summary card" aria-labelledby="summary-short">
+      <h2 id="summary-short">მოკლედ</h2>
+      <p>
+        <a href="#artificial-intelligence">ხელოვნური ინტელექტი</a> კომპიუტერული სისტემებია, რომლებიც
+        <a href="#machine-learning">მაგალითებზე სწავლობენ</a>. ჩატბოტი
+        <a href="#large-language-model">დიდი ენობრივი მოდელია</a>: შენს <a href="#prompt">პრომპტზე</a>
+        პასუხს სიტყვა სიტყვაზე აგებს და წინასწარ ამბობს, რა უნდა მოჰყვეს. ამიტომ ის ზოგჯერ დამაჯერებლად
+        ცდება, ანუ <a href="#hallucination">ჰალუცინაციას</a> განიცდის.
+      </p>
+      <p>
+        მთავარი წესი: <strong>AI კარგი დამხმარეა, მაგრამ მნიშვნელოვანი ფაქტი ყოველთვის გადაამოწმე</strong>.
+      </p>
+    </section>
+
+    <!-- ვიწრო ეკრანზე: ჩაკეცილი სია. ფართოზე იგივე სია მარცხნივ, გვერდით ჩანს. -->
+    <details class="toc-inline">
+      <summary>ამ გვერდზე</summary>
+      <nav aria-label="ამ გვერდზე">
+        <ol>
+          {toc.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        </ol>
+      </nav>
+    </details>
+
+    <section class="prose" aria-labelledby="why">
+      <h2 id="why">რატომ ღირს საფუძვლების ცოდნა?</h2>
+      <p>
+        მანქანის სატარებლად ძრავის აწყობა არ გჭირდება, მაგრამ უნდა იცოდე, რომ საწვავი სჭირდება და
+        მუხრუჭი ზოგჯერ ცვდება. AI-საც ასეა: პროგრამირება არ არის საჭირო, მაგრამ თუ იცი, როგორ
+        მუშაობს, უკეთ გაიგებ, სად გამოგადგება, სად შეცდება და რატომ.
+      </p>
+      <p>
+        ამ გვერდზე ხუთი ცნებაა, რომლებზეც დანარჩენი ყველაფერი დგას. ისინი გამოგადგება
+        <a href={SAFETY_PATH}>უსაფრთხოების</a> და <a href={FRAMEWORK_PATH}>4D ჩარჩოს</a> გვერდების
+        უკეთ გასაგებადაც.
+      </p>
+    </section>
+
+    <section class="prose" aria-labelledby="overview">
+      <h2 id="overview">ხუთი ცნება მოკლედ</h2>
+      <p>ქვემოთ ცხრილში თითოეული ცნების არსი და მთავარი აზრია, რომელიც უნდა დაგამახსოვრდეს.</p>
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">ხელოვნური ინტელექტის ხუთი ძირითადი ცნება</caption>
+          <thead>
+            <tr>
+              <th scope="col">ცნება</th>
+              <th scope="col">რას ნიშნავს</th>
+              <th scope="col">მთავარი აზრი</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              concepts.map((c) => (
+                <tr>
+                  <th scope="row">
+                    <a href={`#${c.id}`}>{c.name}</a>
+                    <br />
+                    <span class="en">{c.en}</span>
+                  </th>
+                  <td>{c.definition}</td>
+                  <td>{c.takeaway}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    {
+      concepts.map((c, i) => (
+        <section class="competency prose" aria-labelledby={c.id}>
+          <h2 id={c.id}>
+            <span class="badge" aria-hidden="true">{i + 1}</span>
+            {c.name} <span class="en">({c.en})</span>
+          </h2>
+          <p class="lead">{c.definition}</p>
+          <p class="question">მთავარი აზრი: {c.takeaway}</p>
+
+          <h3>რა უნდა იცოდე</h3>
+          <dl class="subs">
+            {c.points.map((p) => (
+              <>
+                <dt>{p.name}</dt>
+                <dd>{p.text}</dd>
+              </>
+            ))}
+          </dl>
+
+          {c.glossary && (
+            <p class="meta">
+              ტერმინის განმარტება ნახეთ <a href={`/glossary/#${c.glossary}`}>ლექსიკონში</a>.
+            </p>
+          )}
+
+          <h3>მაგალითი</h3>
+          <p>{c.example}</p>
+
+          <h3>შეამოწმე თავი</h3>
+          <ul class="checklist">
+            {c.checklist.map((item) => <li>{item}</li>)}
+          </ul>
+
+          <p class="meta">
+            წყარო:{' '}
+            {c.sourceIds.map((id, j) => (
+              <>
+                {j > 0 && ', '}
+                <a href={`#source-${sourceIndex[id]}`}>[{sourceIndex[id]}]</a>
+              </>
+            ))}
+          </p>
+        </section>
+      ))
+    }
+
+    <section class="prose" aria-labelledby="can-cannot">
+      <h2 id="can-cannot">რა შეუძლია და რა არა</h2>
+      <p>
+        AI-ს ბევრი რამ კარგად გამოსდის, მაგრამ არის საქმეები, სადაც მასზე მარტო დაყრდნობა არ შეიძლება.
+      </p>
+      <div class="two-col">
+        <div>
+          <h3>კარგად გამოსდის</h3>
+          <ul>
+            {strengths.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div>
+          <h3>შენი კონტროლი სჭირდება</h3>
+          <ul>
+            {limits.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      </div>
+      <p class="meta">
+        ორივე სია AI Fluency-ის შეჯამებაა წყაროებზე დაყრდნობით.<a href="#source-1" class="ref">[1]</a><a
+          href="#source-2"
+          class="ref">[2]</a
+        >
+      </p>
+    </section>
+
+    <section class="prose" aria-labelledby="faq">
+      <h2 id="faq">ხშირი კითხვები</h2>
+      {
+        faq.map((item) => (
+          <div class="faq-item">
+            <h3>{item.q}</h3>
+            <p>{item.a}</p>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="prose" aria-labelledby="summary">
+      <h2 id="summary">შეჯამება</h2>
+      <ul class="checklist">
+        <li><strong>ხელოვნური ინტელექტი:</strong> ბევრი სხვადასხვა ხელსაწყოა, თითოეული თავის საქმეში.</li>
+        <li><strong>მანქანური სწავლება:</strong> AI მაგალითებზე სწავლობს და მათ ხარვეზებსაც იღებს.</li>
+        <li><strong>ენობრივი მოდელი:</strong> პასუხს შემდეგი სიტყვის პროგნოზით აგებს, ცნობარიდან კი არ კითხულობს.</li>
+        <li><strong>პრომპტი:</strong> უთხარი, ვისთვის, რისთვის და რა ფორმით გჭირდება პასუხი.</li>
+        <li><strong>ჰალუცინაცია:</strong> დამაჯერებელი პასუხი შეიძლება მოგონილი იყოს: გადაამოწმე.</li>
+      </ul>
+    </section>
+
+    <section class="prose sources" aria-labelledby="sources">
+      <h2 id="sources">წყაროები და ლიცენზია</h2>
+      <ol>
+        {
+          sourceList.map((s, i) => (
+            <li id={`source-${i + 1}`}>
+              {s.publisher}. <a href={s.url} rel="noopener"><cite>{s.title}</cite></a>.{' '}
+              <time datetime={s.date}>{formatDate(new Date(s.date))}</time> (ინგლისურად).
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="attribution card">
+        <h3>ლიცენზია</h3>
+        <p>
+          ტექსტი AI Fluency-მ დაწერა ზემოთ ჩამოთვლილი დოკუმენტების საჯარო განმარტებებზე დაყრდნობით.
+          მაგალითები და პერსონაჟები გამოგონილია. ეს გვერდი <a href={LICENSE.url} rel="license">{LICENSE.name}</a>
+          ლიცენზიით ვრცელდება. ციტირების ფორმა:
+        </p>
+        <p class="cite-as">
+          AI Fluency. „{page.ogTitle}“. {pageUrl}, განახლდა {formatDate(BASICS_UPDATED)}. {LICENSE.name}.
+        </p>
+      </div>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .framework {
+    display: grid;
+    /* minmax(0, 1fr): ფართო ცხრილი სვეტს არ გაწელავს, ის თავის შიგნით გადაიხვევა */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .breadcrumbs {
+    margin: 0;
+  }
+
+  .kicker {
+    margin: 0;
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+
+  header h1 {
+    margin-top: 0.25rem;
+  }
+
+  .en {
+    font-weight: 400;
+    color: var(--color-muted);
+  }
+
+  .summary {
+    padding: 1rem 1.5rem;
+    border-radius: var(--radius);
+  }
+
+  .summary h2 {
+    margin-top: 0.25rem;
+    font-size: 1.2rem;
+  }
+
+  .summary p {
+    max-width: none;
+  }
+
+  .toc-inline {
+    padding: 0.75rem 1.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+
+  .toc-inline summary {
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .toc-inline ol {
+    margin: 0.75rem 0 0.25rem;
+    padding-left: 1.25rem;
+  }
+
+  .toc-inline li {
+    margin-block: 0.3rem;
+  }
+
+  @media (min-width: 64rem) {
+    .toc-inline {
+      display: none;
+    }
+  }
+
+  .competency {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .competency h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.6rem;
+    height: 2.6rem;
+    padding-inline: 0.5rem;
+    font-size: 1.05rem;
+    color: var(--color-on-highlight);
+    background: var(--color-highlight);
+    border-radius: 0.75rem;
+  }
+
+  .competency h3 {
+    margin-bottom: 0.25rem;
+    font-size: 1.05rem;
+  }
+
+  .lead {
+    font-size: 1.1rem;
+  }
+
+  .question {
+    padding: 0.6rem 1rem;
+    font-weight: 700;
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+  }
+
+  .subs dt {
+    margin-top: 0.75rem;
+    font-weight: 700;
+  }
+
+  .subs dd {
+    margin: 0.15rem 0 0;
+  }
+
+  .checklist {
+    padding: 0;
+    list-style: none;
+  }
+
+  .checklist li {
+    position: relative;
+    margin-block: 0.4rem;
+    padding-left: 2rem;
+  }
+
+  .checklist li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.35em;
+    width: 1.1rem;
+    height: 1.1rem;
+    border: 2px solid var(--color-accent);
+    border-radius: 0.3rem;
+  }
+
+  .steps li {
+    margin-block: 0.5rem;
+  }
+
+  .faq-item h3 {
+    margin-bottom: 0.25rem;
+    font-size: 1.05rem;
+  }
+
+  .faq-item p {
+    margin-top: 0;
+  }
+
+  .attribution {
+    margin-block: 1rem;
+    padding: 1rem 1.5rem;
+    border-radius: var(--radius);
+  }
+
+  .attribution h3 {
+    margin-top: 0.25rem;
+  }
+
+  .cite-as {
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    border-radius: 0.5rem;
+  }
+
+  .ref {
+    margin-left: 0.1em;
+    font-size: 0.8em;
+    vertical-align: super;
+    text-decoration: none;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* ბეჭდვისას: ლამაზად დაიბეჭდოს გაკვეთილისთვის */
+  @media print {
+    .toc-inline,
+    .breadcrumbs {
+      display: none;
+    }
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 0 2rem;
+  }
+
+  .two-col h3 {
+    margin-bottom: 0.25rem;
+    font-size: 1.05rem;
+  }
+</style>
