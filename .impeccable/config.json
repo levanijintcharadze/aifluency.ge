@@ -1,0 +1,20 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "inherit] [font-size:inherit] leading-[inherit] font-bold hover:brightness-[1.08]",
+        "createdAt": "2026-11-28T20:30:54.254Z",
+        "reason": "Claude: false positive, the hook parsed the Tailwind arbitrary property [font-family:inherit] as a font name; button inherits FiraGO from body"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "inherit] text-[0.95rem] leading-[1.3] text-text not-aria-checked:hover:bg-accent/12 not-aria-checked:focus-visible:bg-accent/12 not-aria-checked:focus-visible:outline-none aria-checked:bg-brand aria-checked:font-bold aria-checked:text-white aria-checked:focus-visible:outline-2 aria-checked:focus-visible:outline-offset-2 aria-checked:focus-visible:outline-accent",
+        "createdAt": "2026-11-28T20:30:54.431Z",
+        "reason": "Claude: false positive, the hook parsed the Tailwind arbitrary property [font-family:inherit] as a font name; menu items inherit FiraGO from body"
+      }
+    ]
+  }
+}

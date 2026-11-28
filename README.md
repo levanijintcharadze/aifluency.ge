@@ -31,7 +31,8 @@
   | ფონი | `#F5F8FC` | გვერდის ფონი |
   | მეორადი | `#5A6578` | მეორადი ტექსტი |
 
-  ფერები CSS ცვლადებადაა გაწერილი `src/styles/global.css`-ში (`--brand-*`).
+  სტილები Tailwind CSS v4-ით იწერება. ფერები და სხვა ტოკენები `src/styles/global.css`-ის
+  `@theme` ბლოკშია (მაგ. `--color-brand` → კლასი `bg-brand`, `--color-muted` → `text-muted`).
 - **თემა:** ღია და მუქი, გადამრთველით header-ში. არჩევანი ბრაუზერში ინახება, თავიდან კი
   სისტემის პარამეტრს მიჰყვება.
 - **ხატულები:** Font Awesome Free (CC BY 4.0), SVG-ებად `src/icons/`-ში. CDN-ს არ ვიყენებთ,
@@ -87,7 +88,8 @@ src/
   lib/labels.ts            ქართული წარწერები და თარიღის ფორმატი
   lib/framework-4d.ts      4D ჩარჩოს გვერდის შიგთავსი (რეჟიმები, უნარები, FAQ, წყარო)
   pages/                   გვერდები: მთავარი, სტატიები, 4D ჩარჩო, ლექსიკონი, შესახებ
-  styles/global.css        სტილები
+  lib/ui.ts                განმეორებადი Tailwind-ის კლასები (ბარათი, იარლიყი, მეორადი ტექსტი)
+  styles/global.css        Tailwind-ის თემა (ფერები, ღია და მუქი), ფონტები, საბაზო სტილები
 public/
   _headers                 Cloudflare-ის უსაფრთხოების ჰედერები
 wrangler.jsonc             Cloudflare Workers-ის კონფიგურაცია

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { ui } from '../lib/ui';
 import { formatDate } from '../lib/labels';
 import { GOOGLE_TAG_ID, PAGES, SITE } from '../lib/site';
 
@@ -15,9 +16,9 @@ const toc = [
 ---
 
 <BaseLayout title={page.title} description={page.description} ogKey="privacy" toc={toc}>
-  <article class="prose">
+  <article class={ui.prose}>
     <h1>კონფიდენციალურობა და ქუქი-ფაილები</h1>
-    <p class="meta">ბოლო განახლება: <time datetime={updated.toISOString()}>{formatDate(updated)}</time></p>
+    <p class={ui.meta}>ბოლო განახლება: <time datetime={updated.toISOString()}>{formatDate(updated)}</time></p>
 
     <h2 id="summary">მოკლედ</h2>
     <ul>
@@ -36,7 +37,7 @@ const toc = [
 
     <h2 id="cookies">ქუქი-ფაილები (cookies)</h2>
     <p>თანხმობის შემთხვევაში Google Analytics თქვენს ბრაუზერში ინახავს ამ ქუქი-ფაილებს:</p>
-    <div class="table-wrap">
+    <div class="overflow-x-auto">
       <table>
         <thead>
           <tr>
@@ -73,7 +74,7 @@ const toc = [
     </p>
     {
       !GOOGLE_TAG_ID && (
-        <p class="meta">ამ ეტაპზე Google Analytics საიტზე ჯერ ჩართული არ არის.</p>
+        <p class={ui.meta}>ამ ეტაპზე Google Analytics საიტზე ჯერ ჩართული არ არის.</p>
       )
     }
 

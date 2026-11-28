@@ -9,22 +9,25 @@ interface Props {
 }
 
 const { tagId } = Astro.props;
+
+const button =
+  'inline-flex min-h-11 cursor-pointer items-center justify-center rounded-xl border-2 px-5 py-2 [font-family:inherit] [font-size:inherit] leading-[inherit] font-bold hover:brightness-[1.08]';
 ---
 
 <section
-  class="consent-banner"
+  class="glass fixed inset-x-4 bottom-4 z-30 mx-auto max-w-[38rem] rounded-card border border-(--glass-border) px-5 pt-5 pb-4 [box-shadow:inset_0_1px_0_var(--glass-highlight),0_18px_50px_rgb(15_42_77/0.18)]"
   data-consent-banner
   data-tag-id={tagId}
   aria-labelledby="consent-title"
   hidden
 >
-  <h2 id="consent-title" class="consent-title">ქუქი-ფაილები</h2>
-  <p>
+  <h2 id="consent-title" class="mt-0 mb-1 text-[1.1rem]">ქუქი-ფაილები</h2>
+  <p class="mt-0 mb-[0.9rem] text-[0.95rem] leading-[1.6]">
     საიტის გასაუმჯობესებლად ვიყენებთ Google Analytics-ს, რომელიც ქუქი-ფაილებს (cookies) იყენებს. ის გვიჩვენებს, რომელი გვერდები იკითხება ყველაზე ხშირად. თქვენი თანხმობის გარეშე არაფერს ვაგროვებთ. <a href="/privacy/">დაწვრილებით</a>
   </p>
-  <div class="consent-actions">
-    <button type="button" class="button button-primary" data-consent-accept>ვეთანხმები</button>
-    <button type="button" class="button button-secondary" data-consent-decline>უარი</button>
+  <div class="flex flex-wrap gap-[0.6rem]">
+    <button type="button" class:list={[button, 'border-brand bg-brand text-white']} data-consent-accept>ვეთანხმები</button>
+    <button type="button" class:list={[button, 'border-border bg-transparent text-text']} data-consent-decline>უარი</button>
   </div>
 </section>
 

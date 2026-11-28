@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { ui } from '../lib/ui';
 import { PAGES, SITE } from '../lib/site';
 
 const page = PAGES.index;
@@ -44,7 +45,7 @@ const topics: { title: string; text: string; href?: string }[] = [
 ---
 
 <BaseLayout title={page.title} description={page.description} ogKey="index" jsonLd={jsonLd}>
-  <section class="prose">
+  <section class={ui.prose}>
     <h1>ხელოვნური ინტელექტი გონივრულად, უსაფრთხოდ და პასუხისმგებლობით</h1>
     <p>
       AI Fluency საგანმანათლებლო საიტია ყველასთვის. აქ მარტივად და მაგალითებით
@@ -55,11 +56,11 @@ const topics: { title: string; text: string; href?: string }[] = [
 
   <section aria-labelledby="topics-title">
     <h2 id="topics-title">რას ვისწავლით</h2>
-    <ul class="cards">
+    <ul class={ui.cards}>
       {
         topics.map((t) => (
-          <li class="card">
-            <h3>{t.href ? <a href={t.href}>{t.title}</a> : t.title}</h3>
+          <li class:list={[ui.card, 'p-5']}>
+            <h3 class={ui.cardTitle}>{t.href ? <a href={t.href}>{t.title}</a> : t.title}</h3>
             <p>{t.text}</p>
           </li>
         ))

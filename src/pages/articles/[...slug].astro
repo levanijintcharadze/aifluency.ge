@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ui } from '../../lib/ui';
 import { formatDate, pillarLabels } from '../../lib/labels';
 import { SITE, articleOgKey } from '../../lib/site';
 
@@ -56,16 +57,16 @@ const jsonLd = {
   jsonLd={jsonLd}
   toc={toc}
 >
-  <article class="prose">
+  <article class={ui.prose}>
     <header>
-      {draft && <p class="meta"><strong>მონახაზი: ჯერ არ გამოქვეყნებულა</strong></p>}
-      <p class="breadcrumb">
+      {draft && <p class={ui.meta}><strong>მონახაზი: ჯერ არ გამოქვეყნებულა</strong></p>}
+      <p class="mb-1 flex flex-wrap items-center gap-[0.4rem] text-[0.95rem] text-muted">
         <a href="/articles/">სტატიები</a>
         <span aria-hidden="true">/</span>
-        <span class="tag">{pillarLabels[pillar]}</span>
+        <span class={ui.tag}>{pillarLabels[pillar]}</span>
       </p>
       <h1>{title}</h1>
-      <p class="meta">
+      <p class={ui.meta}>
         ბოლო განახლება: <time datetime={updated.toISOString()}>{formatDate(updated)}</time>
         {sources.length > 0 && <> · <a href="#sources-title">წყაროები ({sources.length})</a></>}
       </p>
