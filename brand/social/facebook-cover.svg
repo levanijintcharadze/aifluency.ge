@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="624" viewBox="0 0 1640 624"><defs>
+<radialGradient id="b" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#1F5FBF" stop-opacity=".22"/><stop offset="1" stop-color="#1F5FBF" stop-opacity="0"/></radialGradient>
+<radialGradient id="a" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F2A93B" stop-opacity=".26"/><stop offset="1" stop-color="#F2A93B" stop-opacity="0"/></radialGradient></defs>
+<rect width="1640" height="624" fill="#F5F8FC"/>
+<ellipse cx="180" cy="80" rx="560" ry="420" fill="url(#b)"/>
+<ellipse cx="1500" cy="560" rx="520" ry="400" fill="url(#a)"/>
+<text x="820" y="150" text-anchor="middle" font-family="FiraGO" font-weight="700" font-size="112" fill="#0F2A4D">AI Fluency</text>
+<text x="820" y="220" text-anchor="middle" font-family="FiraGO" font-weight="700" font-size="44" fill="#0F2A4D">ხელოვნური ინტელექტი</text>
+<text x="820" y="276" text-anchor="middle" font-family="FiraGO" font-size="38" fill="#1F5FBF">გონივრულად, უსაფრთხოდ და პასუხისმგებლობით</text>
+<rect y="610" width="1640" height="14" fill="#1F5FBF"/></svg>
