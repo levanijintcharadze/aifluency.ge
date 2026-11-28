@@ -1,0 +1,68 @@
+# საიტის გამოქვეყნება aifluency.ge-ზე.
+#
+# ეშვება მხოლოდ მაშინ, როცა `v*` ტაგი (მაგ. v2026.12.01) აიტვირთება. `main`-ზე ჩამერჯვა
+# საიტს აღარ ცვლის. ტაგი `main`-ის commit-ზე უნდა იდოს, სხვა შემთხვევაში workflow ჩერდება.
+#
+# საჭირო repository secret-ები:
+#   CLOUDFLARE_API_TOKEN   "Edit Cloudflare Workers" შაბლონით, aifluency.ge-ის ანგარიშსა და ზონაზე
+#   CLOUDFLARE_ACCOUNT_ID  Cloudflare-ის ანგარიშის ID
+
+name: Deploy
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+# ერთდროულად მხოლოდ ერთი დანერგვა. ახალი ტაგი ძველის დასრულებას დაელოდება.
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: write # GitHub Release-ის შესაქმნელად
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: production
+      url: https://aifluency.ge
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Check that the tag is on main
+        run: |
+          git fetch origin main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::ტაგი $GITHUB_REF_NAME main ბრენჩზე არ არის. გამოქვეყნება მხოლოდ main-იდან შეიძლება."
+            exit 1
+          fi
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Deploy to Cloudflare Workers
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes --title "$GITHUB_REF_NAME"

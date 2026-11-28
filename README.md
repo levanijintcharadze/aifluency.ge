@@ -131,12 +131,29 @@ sources:
 ## გამოქვეყნება (Cloudflare Workers)
 
 საიტი Cloudflare Workers-ის სტატიკურ ასეტებზეა განთავსებული (Worker სახელით `aifluency-ge`,
-კონფიგურაცია `wrangler.jsonc`-ში). Workers Builds `main` ბრენჩზე ყოველ push-ზე ავტომატურად:
+კონფიგურაცია `wrangler.jsonc`-ში). დომენი `aifluency.ge` Worker-ზე Custom Domain-ადაა მიბმული.
 
-- Build command: `npm run build`
-- Deploy command: `npx wrangler deploy`
+**`main`-ზე ჩამერჯვა საიტს არ ცვლის.** საიტი მხოლოდ ტაგით ქვეყნდება:
 
-დომენი `aifluency.ge` Worker-ზე Custom Domain-ადაა მიბმული.
+```bash
+git switch main
+git pull
+git tag -a v2026.12.01 -m "v2026.12.01"
+git push origin v2026.12.01
+```
+
+- ტაგის სახელი თარიღია: `vYYYY.MM.DD`. ერთ დღეში მეორე გამოშვებისთვის: `v2026.12.01.2`.
+- ტაგის push-ზე GitHub Actions (`.github/workflows/deploy.yml`) ამოწმებს, რომ ტაგი `main`-ზეა,
+  ააწყობს საიტს, გაუშვებს `wrangler deploy`-ს და შექმნის GitHub Release-ს ცვლილებების სიით.
+- PR-ებისა და ბრენჩების preview-ებს ისევ Workers Builds აწყობს და ბმულს PR-ში აქვეყნებს.
+- **უკან დაბრუნება:** Cloudflare-ის dashboard-ში Worker → Deployments → წინა ვერსიაზე Rollback,
+  ან `npx wrangler rollback`. შემდეგ შეცდომა `main`-ზე გაასწორე და ახალი ტაგი გამოუშვი.
+
+საჭირო repository secret-ები (Settings → Secrets and variables → Actions):
+
+- `CLOUDFLARE_API_TOKEN`: Cloudflare-ის „Edit Cloudflare Workers“ შაბლონით შექმნილი token,
+  შეზღუდული ამ ანგარიშითა და `aifluency.ge` ზონით.
+- `CLOUDFLARE_ACCOUNT_ID`: Cloudflare-ის ანგარიშის ID.
 
 ## შემდეგი ნაბიჯები
 
