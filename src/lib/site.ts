@@ -69,12 +69,6 @@ export const PAGES = {
     ogTitle: 'პროექტის შესახებ',
     ogKicker: 'AI Fluency',
   },
-  contact: {
-    title: 'კონტაქტი',
-    description: 'დაგვიკავშირდით: მოგვწერეთ ელფოსტაზე ან გამოგვყევით სოციალურ ქსელებში.',
-    ogTitle: 'დაგვიკავშირდით',
-    ogKicker: 'AI Fluency',
-  },
   privacy: {
     title: 'კონფიდენციალურობა და ქუქი-ფაილები',
     description: 'რა მონაცემებს აგროვებს AI Fluency, რისთვის, და როგორ შეცვალოთ ქუქი-ფაილების (cookies) არჩევანი.',
