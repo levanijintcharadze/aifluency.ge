@@ -95,16 +95,16 @@ const structuredData = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') 
 
     <SiteHeader />
 
-    <main id="main" class="container">
+    <main id="main" class:list={['container', { 'has-toc': hasToc }]}>
       {
         hasToc ? (
           <div class="with-toc">
-            <div class="with-toc-content">
-              <slot />
-            </div>
             <aside class="page-toc">
               <Toc items={toc} />
             </aside>
+            <div class="with-toc-content">
+              <slot />
+            </div>
           </div>
         ) : (
           <slot />

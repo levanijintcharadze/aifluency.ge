@@ -38,6 +38,8 @@ const toc = [
   { href: '#summary', label: 'შეჯამება' },
   { href: '#sources', label: 'წყაროები და ლიცენზია' },
 ];
+// გვერდითი „ამ გვერდზე“ სია (BaseLayout) იმავე ჩამონათვალს იყენებს.
+const tocItems = toc.map((item) => ({ depth: 2, slug: item.href.slice(1), text: item.label }));
 
 const organization = {
   '@type': 'Organization',
@@ -151,6 +153,7 @@ const jsonLd = {
   type="article"
   modified={FRAMEWORK_UPDATED}
   jsonLd={jsonLd}
+  toc={tocItems}
 >
   <article class="framework">
     <nav class="breadcrumbs meta" aria-label="ნავიგაციის ბილიკი">
@@ -166,7 +169,7 @@ const jsonLd = {
       </p>
     </header>
 
-    <section class="summary card prose" aria-labelledby="summary-short">
+    <section class="summary card" aria-labelledby="summary-short">
       <h2 id="summary-short">მოკლედ</h2>
       <p>
         <strong>4D ჩარჩო (AI Fluency Framework)</strong> აღწერს ოთხ უნარს, რომლებიც ხელოვნურ ინტელექტთან
@@ -180,12 +183,15 @@ const jsonLd = {
       </p>
     </section>
 
-    <nav class="toc prose" aria-labelledby="toc-title">
-      <h2 id="toc-title">ამ გვერდზე</h2>
-      <ol>
-        {toc.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-      </ol>
-    </nav>
+    <!-- ვიწრო ეკრანზე: ჩაკეცილი სია. ფართოზე იგივე სია მარცხნივ, გვერდით ჩანს. -->
+    <details class="toc-inline">
+      <summary>ამ გვერდზე</summary>
+      <nav aria-label="ამ გვერდზე">
+        <ol>
+          {toc.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        </ol>
+      </nav>
+    </details>
 
     <section class="prose" aria-labelledby="what-is">
       <h2 id="what-is">რა არის 4D ჩარჩო?</h2>
@@ -414,6 +420,8 @@ const jsonLd = {
 <style>
   .framework {
     display: grid;
+    /* minmax(0, 1fr): ფართო ცხრილი სვეტს არ გაწელავს, ის თავის შიგნით გადაიხვევა */
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.5rem;
   }
 
@@ -447,14 +455,34 @@ const jsonLd = {
     font-size: 1.2rem;
   }
 
-  .toc ol {
-    columns: 2 16rem;
-    column-gap: 2rem;
+  .summary p {
+    max-width: none;
+  }
+
+  .toc-inline {
+    padding: 0.75rem 1.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+
+  .toc-inline summary {
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .toc-inline ol {
+    margin: 0.75rem 0 0.25rem;
     padding-left: 1.25rem;
   }
 
-  .toc h2 {
-    font-size: 1.2rem;
+  .toc-inline li {
+    margin-block: 0.3rem;
+  }
+
+  @media (min-width: 64rem) {
+    .toc-inline {
+      display: none;
+    }
   }
 
   .competency {
@@ -572,7 +600,7 @@ const jsonLd = {
 
   /* ბეჭდვისას: ლამაზად დაიბეჭდოს გაკვეთილისთვის */
   @media print {
-    .toc,
+    .toc-inline,
     .breadcrumbs {
       display: none;
     }
