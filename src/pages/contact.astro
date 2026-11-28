@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import { PAGES, SITE } from '../lib/site';
+
+const page = PAGES.contact;
+---
+
+<BaseLayout title={page.title} description={page.description} ogKey="contact">
+  <article class="prose contact">
+    <h1>კონტაქტი</h1>
+    <p>
+      შეკითხვები, შენიშვნები, შეცდომის შეტყობინება ან თანამშრომლობის შეთავაზება: მოგვწერეთ და
+      გიპასუხებთ.
+    </p>
+
+    <section class="contact-card" aria-labelledby="email-title">
+      <h2 id="email-title">ელფოსტა</h2>
+      <p class="contact-email">
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      </p>
+    </section>
+
+    <section aria-labelledby="form-title">
+      <h2 id="form-title">მოგვწერეთ აქედან</h2>
+      <p class="form-note">
+        „გაგზავნაზე“ დაჭერისას გაიხსნება თქვენი ელფოსტის პროგრამა, უკვე შევსებული წერილით. წერილი
+        თქვენი ელფოსტიდან გაიგზავნება, საიტი მას არ ინახავს.
+      </p>
+      <form class="contact-form" action={`mailto:${SITE.email}`} method="get" data-contact-form>
+        <div class="field">
+          <label for="contact-name">სახელი</label>
+          <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="100" />
+        </div>
+        <div class="field">
+          <label for="contact-subject">თემა</label>
+          <input id="contact-subject" name="subject" type="text" required maxlength="150" />
+        </div>
+        <div class="field">
+          <label for="contact-body">შეტყობინება</label>
+          <textarea id="contact-body" name="body" rows="7" required maxlength="5000"></textarea>
+        </div>
+        <button type="submit" class="button button-primary">გაგზავნა</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="social-title">
+      <h2 id="social-title">სოციალური ქსელები</h2>
+      <p>გამოგვყევით სიახლეებისთვის:</p>
+      <SocialLinks class="contact-social" />
+    </section>
+  </article>
+</BaseLayout>
+
+<script>
+  // ფორმა mailto-ბმულს აწყობს: სახელი წერილის ბოლოში ემატება.
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const name = String(data.get('name') ?? '').trim();
+    const subject = String(data.get('subject') ?? '').trim();
+    let body = String(data.get('body') ?? '').trim();
+    if (name) body += `\n\n${name}`;
+    const to = form.action.replace(/^mailto:/, '').split('?')[0];
+    const query = `subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:${to}?${query}`;
+  });
+</script>
+
+<style>
+  .contact-card {
+    margin-block: 1.5rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+
+  .contact-card h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1rem;
+    color: var(--color-muted);
+  }
+
+  .contact-email {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+
+  .form-note {
+    color: var(--color-muted);
+    font-size: 0.95rem;
+  }
+
+  .contact-form {
+    display: grid;
+    gap: 1rem;
+    margin-block: 1rem 2rem;
+  }
+
+  .field {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .field label {
+    font-weight: 700;
+  }
+
+  .field input,
+  .field textarea {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    font: inherit;
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+  }
+
+  .field textarea {
+    resize: vertical;
+    min-height: 9rem;
+  }
+
+  .field input:focus-visible,
+  .field textarea:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 1px;
+    border-color: var(--color-accent);
+  }
+
+  .contact-form .button {
+    justify-self: start;
+  }
+
+  .contact :global(.contact-social .icon) {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .contact :global(.contact-social) {
+    gap: 1.25rem;
+  }
+</style>

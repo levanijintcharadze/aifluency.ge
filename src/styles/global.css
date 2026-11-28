@@ -473,12 +473,35 @@ main {
   cursor: pointer;
 }
 
-/* ფუტერის ბმულები */
+/* ფუტერი: მარცხნივ ბმულები, მარჯვნივ სოციალური ქსელები */
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
 .footer-links {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.5rem 1.5rem;
-  margin-block: 1rem;
+}
+
+.footer-social {
+  margin-left: auto;
+}
+
+.footer-license {
+  margin: 1rem 0 0;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 30rem) {
+  .footer-social {
+    margin-left: 0;
+  }
 }
 
 /* ცხრილები */

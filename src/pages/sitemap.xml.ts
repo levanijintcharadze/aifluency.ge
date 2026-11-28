@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { FRAMEWORK_PATH, FRAMEWORK_UPDATED } from '../lib/framework-4d';
 
-const staticPaths = ['/', '/articles/', '/glossary/', '/about/', '/privacy/'];
+const staticPaths = ['/', '/articles/', '/glossary/', '/about/', '/contact/', '/privacy/'];
 
 export const GET: APIRoute = async ({ site }) => {
   const base = site ?? new URL('https://aifluency.ge');
