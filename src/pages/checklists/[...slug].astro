@@ -104,7 +104,8 @@ const jsonLd = {
 
 <script>
   // Markdown-ის ამოცანები (`- [ ]`) build-ისას გამორთული მოსანიშნებია.
-  // აქ ვრთავთ და ტექსტს label-ში ვსვამთ, რომ მთელ სტრიქონზე დაჭერით მოინიშნოს.
+  // აქ ვრთავთ და პუნქტს label-ში ვსვამთ, რომ მთელ სტრიქონზე დაჭერით მოინიშნოს.
+  // ტექსტი ბმულებითა და სასვენი ნიშნებით ერთ span-შია, რომ flex-ის ცალკე სვეტებად არ დაიშალოს.
   // მონიშვნები არსად ინახება: გვერდის განახლებისას ქრება.
   const page = document.querySelector('.checklist-page');
   const items = page?.querySelectorAll<HTMLLIElement>('li.task-list-item') ?? [];
@@ -114,8 +115,11 @@ const jsonLd = {
     if (!box) return;
     box.disabled = false;
     box.removeAttribute('disabled');
+    box.remove();
+    const text = document.createElement('span');
+    while (item.firstChild) text.append(item.firstChild);
     const label = document.createElement('label');
-    while (item.firstChild) label.append(item.firstChild);
+    label.append(box, text);
     item.append(label);
   });
 
