@@ -10,6 +10,7 @@ export const SITE = {
   /** სოციალური ქსელების გვერდები */
   social: [
     { name: 'Facebook', url: 'https://www.facebook.com/aifluency.ge' },
+    { name: 'Instagram', url: 'https://www.instagram.com/aifluency.ge/' },
     { name: 'LinkedIn', url: 'https://www.linkedin.com/company/aifluency-ge' },
     { name: 'TikTok', url: 'https://www.tiktok.com/@ai.fluency' },
   ] as const,
