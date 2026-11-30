@@ -3,32 +3,46 @@ import { glob, file } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 /**
- * სტატიები: src/content/articles/*.md
- * ყოველ გამოქვეყნებულ (draft: false) სტატიას სჭირდება მინიმუმ ერთი წყარო
- * და „ბოლო განახლების" თარიღი, პროექტის სტანდარტის მიხედვით.
+ * სტატიისა და ჩეკლისტის საერთო ველები. ყოველ გამოქვეყნებულ (draft: false) ჩანაწერს
+ * სჭირდება მინიმუმ ერთი წყარო და „ბოლო განახლების" თარიღი, პროექტის სტანდარტის მიხედვით.
  */
+const publishableFields = {
+  title: z.string(),
+  description: z.string(),
+  pillar: z.enum(['basics', 'safety', 'responsible-use', 'practice', 'framework']),
+  updated: z.coerce.date(),
+  sources: z
+    .array(
+      z.object({
+        title: z.string(),
+        url: z.url(),
+      }),
+    )
+    .default([]),
+  draft: z.boolean().default(true),
+};
+
+const hasSource = (data: { draft: boolean; sources: unknown[] }) => data.draft || data.sources.length > 0;
+
+/** შეცდომის ტექსტი, თუ გამოქვეყნებულ ჩანაწერს წყარო არ აქვს. `noun` მიცემით ბრუნვაშია: „სტატიას“. */
+const sourceRequired = (noun: string) => ({
+  message: `გამოქვეყნებულ ${noun} მინიმუმ ერთი წყარო სჭირდება`,
+  path: ['sources'],
+});
+
+/** სტატიები: src/content/articles/*.md */
 const articles = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/articles' }),
-  schema: z
-    .object({
-      title: z.string(),
-      description: z.string(),
-      pillar: z.enum(['basics', 'safety', 'responsible-use', 'practice', 'framework']),
-      updated: z.coerce.date(),
-      sources: z
-        .array(
-          z.object({
-            title: z.string(),
-            url: z.url(),
-          }),
-        )
-        .default([]),
-      draft: z.boolean().default(true),
-    })
-    .refine((data) => data.draft || data.sources.length > 0, {
-      message: 'გამოქვეყნებულ სტატიას მინიმუმ ერთი წყარო სჭირდება',
-      path: ['sources'],
-    }),
+  schema: z.object(publishableFields).refine(hasSource, sourceRequired('სტატიას')),
+});
+
+/**
+ * ჩეკლისტები: src/content/checklists/*.md
+ * ტექსტში ყოველი შესამოწმებელი პუნქტი Markdown-ის ამოცანაა (`- [ ] ...`).
+ */
+const checklists = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/checklists' }),
+  schema: z.object(publishableFields).refine(hasSource, sourceRequired('ჩეკლისტს')),
 });
 
 /**
@@ -45,4 +59,4 @@ const glossary = defineCollection({
   }),
 });
 
-export const collections = { articles, glossary };
+export const collections = { articles, checklists, glossary };

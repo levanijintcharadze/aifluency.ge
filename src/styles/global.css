@@ -809,3 +809,109 @@ html {
   font-size: 1.3rem;
   border-bottom: 1px solid var(--color-border);
 }
+
+/* ამობეჭდვისა და გასუფთავების ღილაკები (საჭიროებს JavaScript-ს) */
+.print-actions {
+  display: none;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.js .print-actions {
+  display: flex;
+}
+
+/* ჩეკლისტები: Markdown-ის ამოცანები (`- [ ]`) მოსანიშნ სიად */
+
+.checklist-page .contains-task-list {
+  padding: 0;
+  list-style: none;
+}
+
+.checklist-page .task-list-item {
+  margin-block: 0.25rem;
+}
+
+.checklist-page .task-list-item label {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.4rem 0;
+  cursor: pointer;
+}
+
+.checklist-page .task-list-item input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.2em 0 0;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.checklist-page .task-list-item:has(input:checked) label {
+  color: var(--color-muted);
+}
+
+.print-only {
+  display: none;
+}
+
+/* ამობეჭდვა: მხოლოდ შიგთავსი, თეთრ ფონზე */
+@media print {
+  .site-header,
+  .site-footer,
+  .page-toc,
+  .consent-banner,
+  .skip-link,
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block;
+  }
+
+  /* მუქი თემის დროსაც ქაღალდზე ღია ფერები */
+  :root,
+  :root[data-theme='dark'],
+  :root:not([data-theme]) {
+    color-scheme: light;
+    --color-bg: #ffffff;
+    --color-surface: #ffffff;
+    --color-text: #000000;
+    --color-muted: #444444;
+    --color-accent: #000000;
+    --color-border: #999999;
+  }
+
+  body::before {
+    display: none;
+  }
+
+  main,
+  main.has-toc {
+    max-width: none;
+    padding: 0;
+  }
+
+  .with-toc {
+    display: block;
+  }
+
+  .prose {
+    max-width: none;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  .checklist-page .task-list-item {
+    break-inside: avoid;
+  }
+
+  .checklist-page h2 {
+    break-after: avoid;
+  }
+}

@@ -49,6 +49,13 @@ export const PAGES = {
     ogTitle: 'სტატიები ხელოვნურ ინტელექტზე',
     ogKicker: 'სტატიები',
   },
+  checklists: {
+    title: 'ჩეკლისტები',
+    description:
+      'მოკლე, ამოსაბეჭდი ჩეკლისტები: პირადი მონაცემები ჩატბოტში, AI-ის პასუხის შემოწმება, თაღლითობის ამოცნობა და AI-ის დახმარებით შექმნილი ნამუშევარი.',
+    ogTitle: 'ჩეკლისტები AI-ის უსაფრთხო და პასუხისმგებლიანი გამოყენებისთვის',
+    ogKicker: 'ჩეკლისტები',
+  },
   glossary: {
     title: 'ტერმინთა ლექსიკონი',
     description:
@@ -103,4 +110,9 @@ export type PageKey = keyof typeof PAGES;
 /** სტატიის გაზიარების სურათის სახელი (`/og/<key>.png`) */
 export function articleOgKey(id: string): string {
   return `article-${id.replace(/\//g, '--')}`;
+}
+
+/** ჩეკლისტის გაზიარების სურათის სახელი (`/og/<key>.png`) */
+export function checklistOgKey(id: string): string {
+  return `checklist-${id.replace(/\//g, '--')}`;
 }

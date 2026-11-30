@@ -1,0 +1,46 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, pillarLabels } from '../../lib/labels';
+import { PAGES } from '../../lib/site';
+
+const page = PAGES.checklists;
+
+const checklists = (
+  await getCollection('checklists', ({ data }) => (import.meta.env.PROD ? !data.draft : true))
+).sort((a, b) => a.data.title.localeCompare(b.data.title, 'ka'));
+---
+
+<BaseLayout title={page.title} description={page.description} ogKey="checklists">
+  <section class="prose">
+    <h1>ჩეკლისტები</h1>
+    <p>
+      მოკლე სიები, რომლებსაც ეკრანზე მონიშნავ ან ამობეჭდავ. გამოიყენე ისინი, სანამ ჩატბოტს რამეს მისწერ,
+      მის პასუხს ენდობი, საეჭვო შეტყობინებას უპასუხებ ან AI-ის დახმარებით შექმნილ ნამუშევარს ჩააბარებ.
+    </p>
+  </section>
+
+  {
+    checklists.length === 0 ? (
+      <p>ჩეკლისტები მალე დაემატება.</p>
+    ) : (
+      <ul class="cards">
+        {checklists.map((checklist) => (
+          <li class="card">
+            <h2>
+              <a href={`/checklists/${checklist.id}/`}>{checklist.data.title}</a>
+            </h2>
+            <p>{checklist.data.description}</p>
+            <p class="meta">
+              <span class="tag">{pillarLabels[checklist.data.pillar]}</span>
+            </p>
+            <p class="meta">
+              განახლდა: <time datetime={checklist.data.updated.toISOString()}>{formatDate(checklist.data.updated)}</time>
+              {checklist.data.draft && ' · მონახაზი'}
+            </p>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</BaseLayout>
