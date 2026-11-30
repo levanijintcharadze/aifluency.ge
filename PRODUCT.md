@@ -46,7 +46,7 @@ An independent, Georgian-first, vendor-neutral explainer. Every published articl
 ## Evidence on Hand
 
 - Run by one person. There are no testimonials, partner organizations, school adopters, usage statistics or press. Never invent any of these.
-- Content so far: one draft article skeleton (`src/content/articles/ra-aris-xelovnuri-inteleqti.md`) and the glossary. No published articles yet.
+- Content so far: the articles in `src/content/articles/` and the glossary. The first published article is `ra-aris-xelovnuri-inteleqti.md`.
 - Public source repository: https://github.com/levanijintcharadze/aifluency.ge.
 
 ## Product Principles
