@@ -3,7 +3,7 @@ import { glob, file } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 /**
- * სტატიისა და ჩეკლისტის საერთო ველები. ყოველ გამოქვეყნებულ (draft: false) ჩანაწერს
+ * სტატიის, ჩეკლისტისა და გაკვეთილის გეგმის საერთო ველები. ყოველ გამოქვეყნებულ (draft: false) ჩანაწერს
  * სჭირდება მინიმუმ ერთი წყარო და „ბოლო განახლების" თარიღი, პროექტის სტანდარტის მიხედვით.
  */
 const publishableFields = {
@@ -54,9 +54,7 @@ const lessons = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/lessons' }),
   schema: z
     .object({
-      title: z.string(),
-      description: z.string(),
-      pillar,
+      ...publishableFields,
       /** ვისთვის არის გაკვეთილი */
       audience: z.string(),
       /** ხანგრძლივობა წუთებში */
@@ -64,14 +62,8 @@ const lessons = defineCollection({
       /** რას შეძლებენ მონაწილეები გაკვეთილის შემდეგ */
       goals: z.array(z.string()).min(1),
       materials: z.array(z.string()).default([]),
-      updated: z.coerce.date(),
-      sources,
-      draft: z.boolean().default(true),
     })
-    .refine((data) => data.draft || data.sources.length > 0, {
-      message: 'გამოქვეყნებულ გაკვეთილის გეგმას მინიმუმ ერთი წყარო სჭირდება',
-      path: ['sources'],
-    }),
+    .refine(hasSource, sourceRequired('გაკვეთილის გეგმას')),
 });
 
 /**
