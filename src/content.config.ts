@@ -3,7 +3,7 @@ import { glob, file } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 /**
- * სტატიისა და ჩეკლისტის საერთო ველები. ყოველ გამოქვეყნებულ (draft: false) ჩანაწერს
+ * სტატიის, ჩეკლისტისა და გაკვეთილის გეგმის საერთო ველები. ყოველ გამოქვეყნებულ (draft: false) ჩანაწერს
  * სჭირდება მინიმუმ ერთი წყარო და „ბოლო განახლების" თარიღი, პროექტის სტანდარტის მიხედვით.
  */
 const publishableFields = {
@@ -46,6 +46,27 @@ const checklists = defineCollection({
 });
 
 /**
+ * გაკვეთილის გეგმები: src/content/lessons/*.md
+ * frontmatter-ში მიმოხილვაა (აუდიტორია, ხანგრძლივობა, მიზნები, მასალები),
+ * ტექსტში კი მომზადება და გაკვეთილის ნაბიჯები. გამოქვეყნებულ გეგმას წყარო სჭირდება.
+ */
+const lessons = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/lessons' }),
+  schema: z
+    .object({
+      ...publishableFields,
+      /** ვისთვის არის გაკვეთილი */
+      audience: z.string(),
+      /** ხანგრძლივობა წუთებში */
+      duration: z.number().int().positive(),
+      /** რას შეძლებენ მონაწილეები გაკვეთილის შემდეგ */
+      goals: z.array(z.string()).min(1),
+      materials: z.array(z.string()).default([]),
+    })
+    .refine(hasSource, sourceRequired('გაკვეთილის გეგმას')),
+});
+
+/**
  * ტერმინთა ლექსიკონი: src/content/glossary.json
  * ყოველ ჩანაწერს სჭირდება უნიკალური `id` (ინგლისური, kebab-case).
  */
@@ -59,4 +80,4 @@ const glossary = defineCollection({
   }),
 });
 
-export const collections = { articles, checklists, glossary };
+export const collections = { articles, checklists, lessons, glossary };

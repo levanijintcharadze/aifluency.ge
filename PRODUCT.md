@@ -28,14 +28,14 @@ An independent, Georgian-first, vendor-neutral explainer. Every published articl
 ## Capabilities and Constraints
 
 - Static Astro 7 site, hosted on Cloudflare Workers static assets.
-- Collections: articles and checklists (Markdown with frontmatter: title, description, pillar, updated, sources, draft) and glossary entries. Drafts appear only in `npm run dev`. A published article or checklist must have at least one source.
+- Collections: articles, checklists and lesson plans (Markdown with frontmatter: title, description, pillar, updated, sources, draft; lesson plans add audience, duration, goals and materials) and glossary entries. Drafts appear only in `npm run dev`. A published article, checklist or lesson plan must have at least one source.
 - Checklists are Markdown task lists (`- [ ]`). On the page the boxes can be ticked (nothing is stored), and a print button plus print styles give a clean paper copy.
-- Pages: home, articles index and article pages, checklists index and checklist pages, glossary, about, privacy, 404, sitemap, generated OG images.
+- Lesson plans are for whoever teaches others (teachers, librarians, trainers, parents). Each has goals, materials, timed steps, an assessment section and a variant without devices, and can be printed.
+- Pages: home, articles, checklists and lesson plans (index and detail pages for each), glossary, about, privacy, 404, sitemap, generated OG images.
 - Privacy: no third-party CDNs (fonts and icons are self-hosted). Google Analytics (GA4) loads only after the visitor consents. Ad-related consent is always denied. The consent choice is asked again yearly and can be changed from the footer.
 - All UI copy and labels are in Georgian (`src/lib/labels.ts`); dates use the `ka-GE` format.
 - Code is MIT-licensed; content is CC BY-SA 4.0 (`LICENSE-CONTENT.md`).
 - The 4D framework (Delegation, Description, Discernment, Diligence) is taught as an independent adaptation of the AI Fluency framework. The project is not affiliated with or endorsed by the framework's authors. Credit the framework and never imply a partnership.
-- Lesson plans are named in the content license but don't exist yet.
 
 ## Brand Commitments
 
@@ -47,7 +47,7 @@ An independent, Georgian-first, vendor-neutral explainer. Every published articl
 ## Evidence on Hand
 
 - Run by one person. There are no testimonials, partner organizations, school adopters, usage statistics or press. Never invent any of these.
-- Content so far: the articles in `src/content/articles/`, the checklists in `src/content/checklists/` and the glossary. The first published article is `ra-aris-xelovnuri-inteleqti.md`.
+- Content so far: the articles in `src/content/articles/`, the checklists in `src/content/checklists/`, the lesson plans in `src/content/lessons/` and the glossary. The first published article is `ra-aris-xelovnuri-inteleqti.md`.
 - Public source repository: https://github.com/levanijintcharadze/aifluency.ge.
 
 ## Product Principles

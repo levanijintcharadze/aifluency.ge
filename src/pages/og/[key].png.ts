@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import { pillarLabels } from '../../lib/labels';
 import { renderOgPng } from '../../lib/og';
 import type { OgContent } from '../../lib/og-svg';
-import { PAGES, articleOgKey, checklistOgKey } from '../../lib/site';
+import { PAGES, articleOgKey, checklistOgKey, lessonOgKey } from '../../lib/site';
 
 // თითოეული გვერდის გაზიარების სურათი build-ის დროს იქმნება: /og/<key>.png
 export const getStaticPaths = (async () => {
@@ -32,7 +32,17 @@ export const getStaticPaths = (async () => {
     } satisfies OgContent,
   }));
 
-  return [...pages, ...articlePages, ...checklistPages];
+  const lessons = await getCollection('lessons', ({ data }) => (import.meta.env.PROD ? !data.draft : true));
+  const lessonPages = lessons.map((lesson) => ({
+    params: { key: lessonOgKey(lesson.id) },
+    props: {
+      title: lesson.data.title,
+      kicker: `გაკვეთილის გეგმა · ${pillarLabels[lesson.data.pillar]}`,
+      description: lesson.data.description,
+    } satisfies OgContent,
+  }));
+
+  return [...pages, ...articlePages, ...checklistPages, ...lessonPages];
 }) satisfies GetStaticPaths;
 
 export const GET: APIRoute = ({ props }) => {
