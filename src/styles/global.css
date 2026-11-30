@@ -810,16 +810,18 @@ html {
   border-bottom: 1px solid var(--color-border);
 }
 
-/* ჩეკლისტები: Markdown-ის ამოცანები (`- [ ]`) მოსანიშნ სიად */
-.checklist-actions {
+/* ამობეჭდვისა და გასუფთავების ღილაკები (საჭიროებს JavaScript-ს) */
+.print-actions {
   display: none;
   flex-wrap: wrap;
   gap: 0.5rem;
 }
 
-.js .checklist-actions {
+.js .print-actions {
   display: flex;
 }
+
+/* ჩეკლისტები: Markdown-ის ამოცანები (`- [ ]`) მოსანიშნ სიად */
 
 .checklist-page .contains-task-list {
   padding: 0;
