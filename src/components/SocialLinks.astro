@@ -1,6 +1,7 @@
 ---
 // ხატულები: Font Awesome Free 7.3.1 (CC BY 4.0), https://fontawesome.com
 import Facebook from '../icons/facebook.svg';
+import Instagram from '../icons/instagram.svg';
 import LinkedIn from '../icons/linkedin.svg';
 import TikTok from '../icons/tiktok.svg';
 // GitHub-ის ნიშანი: Simple Icons (CC0 1.0), https://simpleicons.org
@@ -15,7 +16,7 @@ interface Props {
 
 const { class: className, withRepo = false } = Astro.props;
 
-const icons = { Facebook, LinkedIn, TikTok } as const;
+const icons = { Facebook, Instagram, LinkedIn, TikTok } as const;
 
 const links = [
   ...(withRepo ? [{ url: SITE.repo, label: 'საიტის კოდი GitHub-ზე', Icon: GitHub }] : []),
