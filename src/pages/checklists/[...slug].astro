@@ -1,0 +1,128 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, pillarLabels } from '../../lib/labels';
+import { SITE, checklistOgKey } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const checklists = await getCollection('checklists', ({ data }) =>
+    import.meta.env.PROD ? !data.draft : true,
+  );
+  return checklists.map((checklist) => ({
+    params: { slug: checklist.id },
+    props: { checklist },
+  }));
+}
+
+const { checklist } = Astro.props;
+const { Content, headings } = await render(checklist);
+const { title, description, pillar, updated, sources, draft } = checklist.data;
+
+const toc = [
+  ...headings,
+  ...(sources.length > 0 ? [{ depth: 2, slug: 'sources-title', text: 'წყაროები' }] : []),
+];
+
+const site = Astro.site ?? new URL(SITE.url);
+const ogKey = checklistOgKey(checklist.id);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  inLanguage: 'ka',
+  dateModified: updated.toISOString(),
+  mainEntityOfPage: new URL(Astro.url.pathname, site).href,
+  image: new URL(`/og/${ogKey}.png`, site).href,
+  articleSection: pillarLabels[pillar],
+  genre: 'ჩეკლისტი',
+  license: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.url,
+    sameAs: SITE.social.map((item) => item.url),
+    logo: { '@type': 'ImageObject', url: new URL('/apple-touch-icon.png', site).href },
+  },
+  citation: sources.map((source) => source.url),
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  ogKey={ogKey}
+  type="article"
+  modified={updated}
+  noindex={draft}
+  jsonLd={jsonLd}
+  toc={toc}
+>
+  <article class="prose checklist-page">
+    <header>
+      {draft && <p class="meta"><strong>მონახაზი: ჯერ არ გამოქვეყნებულა</strong></p>}
+      <p class="breadcrumb">
+        <a href="/checklists/">ჩეკლისტები</a>{' '}
+        <span aria-hidden="true">/</span>{' '}
+        <span class="tag">{pillarLabels[pillar]}</span>
+      </p>
+      <h1>{title}</h1>
+      <p class="meta">
+        ბოლო განახლება: <time datetime={updated.toISOString()}>{formatDate(updated)}</time>
+        {sources.length > 0 && <> · <a href="#sources-title">წყაროები ({sources.length})</a></>}
+      </p>
+      <p class="checklist-actions no-print">
+        <button type="button" class="button button-secondary" data-print>ამობეჭდვა</button>
+        <button type="button" class="button button-secondary" data-reset>მონიშვნების გასუფთავება</button>
+      </p>
+    </header>
+
+    <Content />
+
+    {
+      sources.length > 0 && (
+        <section aria-labelledby="sources-title">
+          <h2 id="sources-title">წყაროები</h2>
+          <ol>
+            {sources.map((source) => (
+              <li>
+                <a href={source.url} rel="noopener">
+                  {source.title}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )
+    }
+
+    <p class="meta print-only">
+      {SITE.name} · {new URL(Astro.url.pathname, site).href} · CC BY-SA 4.0
+    </p>
+  </article>
+</BaseLayout>
+
+<script>
+  // Markdown-ის ამოცანები (`- [ ]`) build-ისას გამორთული მოსანიშნებია.
+  // აქ ვრთავთ და ტექსტს label-ში ვსვამთ, რომ მთელ სტრიქონზე დაჭერით მოინიშნოს.
+  // მონიშვნები არსად ინახება: გვერდის განახლებისას ქრება.
+  const page = document.querySelector('.checklist-page');
+  const items = page?.querySelectorAll<HTMLLIElement>('li.task-list-item') ?? [];
+
+  items.forEach((item) => {
+    const box = item.querySelector<HTMLInputElement>('input[type="checkbox"]');
+    if (!box) return;
+    box.disabled = false;
+    box.removeAttribute('disabled');
+    const label = document.createElement('label');
+    while (item.firstChild) label.append(item.firstChild);
+    item.append(label);
+  });
+
+  page?.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+  page?.querySelector('[data-reset]')?.addEventListener('click', () => {
+    page.querySelectorAll<HTMLInputElement>('li.task-list-item input').forEach((box) => {
+      box.checked = false;
+    });
+  });
+</script>
