@@ -131,7 +131,7 @@ const jsonLd = {
 >
   <article class="framework">
     <nav class="breadcrumbs meta" aria-label="ნავიგაციის ბილიკი">
-      <a href="/">მთავარი</a> <span aria-hidden="true">/</span>
+      <a href="/">მთავარი</a> <span aria-hidden="true">/</span>{' '}
       <span aria-current="page">პასუხისმგებლიანი გამოყენება</span>
     </nav>
 
@@ -139,7 +139,7 @@ const jsonLd = {
       <p class="kicker">პასუხისმგებლიანი გამოყენება</p>
       <h1>{page.ogTitle}</h1>
       <p class="meta">
-        ბოლო განახლება: <time datetime={RESPONSIBLE_UPDATED.toISOString()}>{formatDate(RESPONSIBLE_UPDATED)}</time>
+        ბოლო განახლება: <time datetime={RESPONSIBLE_UPDATED.toISOString()}>{formatDate(RESPONSIBLE_UPDATED)}</time>{' '}
         · კითხვის დრო: დაახლოებით 7 წუთი
       </p>
     </header>
@@ -148,8 +148,8 @@ const jsonLd = {
       <h2 id="summary-short">მოკლედ</h2>
       <p>
         AI სწრაფად წერს, თარგმნის და ხატავს, მაგრამ შედეგზე პასუხს შენ აგებ. ამ გვერდზე ოთხი
-        პრინციპია: <a href="#fact-checking">ფაქტების გადამოწმება</a>,
-        <a href="#honesty">კეთილსინდისიერება</a>, <a href="#bias">მიკერძოება</a> და
+        პრინციპია: <a href="#fact-checking">ფაქტების გადამოწმება</a>,{' '}
+        <a href="#honesty">კეთილსინდისიერება</a>, <a href="#bias">მიკერძოება</a> და{' '}
         <a href="#copyright">საავტორო უფლებები</a>.
       </p>
       <p>
@@ -177,7 +177,7 @@ const jsonLd = {
       </p>
       <p>
         აშშ-ის სტანდარტებისა და ტექნოლოგიების ეროვნული ინსტიტუტი (NIST) გენერაციული AI-ის რისკებს
-        შორის ასახელებს მცდარი ინფორმაციის დამაჯერებლად შექმნას და მავნე მიკერძოებას.<a href="#source-1" class="ref">[1]</a>
+        შორის ასახელებს მცდარი ინფორმაციის დამაჯერებლად შექმნას და მავნე მიკერძოებას.<a href="#source-1" class="ref">[1]</a>{' '}
         იუნესკო კი განათლებაში AI-ის ისეთ გამოყენებას გვირჩევს, სადაც ადამიანი რჩება მთავარ
         მოქმედ პირად.<a href="#source-2" class="ref">[2]</a> ეს გვერდი ამ იდეებს ყოველდღიურ
         წესებად თარგმნის.
@@ -331,7 +331,7 @@ const jsonLd = {
         <h3>ლიცენზია</h3>
         <p>
           ტექსტი AI Fluency-მ დაწერა ზემოთ ჩამოთვლილი დოკუმენტების საფუძველზე. ეს იურიდიული რჩევა
-          არ არის. მაგალითები და პერსონაჟები გამოგონილია. ეს გვერდი
+          არ არის. მაგალითები და პერსონაჟები გამოგონილია. ეს გვერდი{' '}
           <a href={LICENSE.url} rel="license">{LICENSE.name}</a> ლიცენზიით ვრცელდება. ციტირების ფორმა:
         </p>
         <p class="cite-as">
