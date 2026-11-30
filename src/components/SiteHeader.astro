@@ -23,8 +23,9 @@ const nav = [
   { href: '/', label: 'მთავარი' },
   { href: '/articles/', label: 'სტატიები' },
   { href: '/checklists/', label: 'ჩეკლისტები' },
+  { href: '/lessons/', label: 'გაკვეთილები' },
   { href: '/glossary/', label: 'ლექსიკონი' },
-  { href: '/about/', label: 'პროექტის შესახებ' },
+  { href: '/about/', label: 'შესახებ' },
 ];
 
 const current = Astro.url.pathname;
@@ -123,7 +124,7 @@ const isActive = (href: string) => (href === '/' ? current === '/' : current.sta
     picker?.querySelectorAll<HTMLButtonElement>('[data-theme-option]') ?? [],
   );
   const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
-  const wide = window.matchMedia('(min-width: 48rem)');
+  const wide = window.matchMedia('(min-width: 62rem)');
 
   type Pref = 'light' | 'dark' | 'auto';
 

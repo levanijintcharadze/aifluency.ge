@@ -56,6 +56,13 @@ export const PAGES = {
     ogTitle: 'ჩეკლისტები AI-ის უსაფრთხო და პასუხისმგებლიანი გამოყენებისთვის',
     ogKicker: 'ჩეკლისტები',
   },
+  lessons: {
+    title: 'გაკვეთილის გეგმები',
+    description:
+      'მზა გაკვეთილის გეგმები ხელოვნურ ინტელექტზე მასწავლებლებისთვის, ბიბლიოთეკარებისა და ტრენერებისთვის: მიზნები, მასალები და ნაბიჯ-ნაბიჯ მსვლელობა.',
+    ogTitle: 'გაკვეთილის გეგმები ხელოვნურ ინტელექტზე',
+    ogKicker: 'გაკვეთილის გეგმები',
+  },
   glossary: {
     title: 'ტერმინთა ლექსიკონი',
     description:
@@ -110,6 +117,11 @@ export type PageKey = keyof typeof PAGES;
 /** სტატიის გაზიარების სურათის სახელი (`/og/<key>.png`) */
 export function articleOgKey(id: string): string {
   return `article-${id.replace(/\//g, '--')}`;
+}
+
+/** გაკვეთილის გეგმის გაზიარების სურათის სახელი (`/og/<key>.png`) */
+export function lessonOgKey(id: string): string {
+  return `lesson-${id.replace(/\//g, '--')}`;
 }
 
 /** ჩეკლისტის გაზიარების სურათის სახელი (`/og/<key>.png`) */

@@ -1,0 +1,209 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, pillarLabels } from '../../lib/labels';
+import { SITE, lessonOgKey } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const lessons = await getCollection('lessons', ({ data }) => (import.meta.env.PROD ? !data.draft : true));
+  return lessons.map((lesson) => ({
+    params: { slug: lesson.id },
+    props: { lesson },
+  }));
+}
+
+const { lesson } = Astro.props;
+const { Content, headings } = await render(lesson);
+const { title, description, pillar, audience, duration, goals, materials, updated, sources, draft } = lesson.data;
+
+const toc = [
+  { depth: 2, slug: 'overview-title', text: 'მიმოხილვა' },
+  ...headings,
+  ...(sources.length > 0 ? [{ depth: 2, slug: 'sources-title', text: 'წყაროები' }] : []),
+];
+
+const site = Astro.site ?? new URL(SITE.url);
+const pageUrl = new URL(Astro.url.pathname, site).href;
+const ogKey = lessonOgKey(lesson.id);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LearningResource',
+  name: title,
+  description,
+  inLanguage: 'ka',
+  learningResourceType: 'lesson plan',
+  educationalUse: 'instruction',
+  audience: { '@type': 'Audience', audienceType: audience },
+  timeRequired: `PT${duration}M`,
+  teaches: goals,
+  about: pillarLabels[pillar],
+  dateModified: updated.toISOString(),
+  url: pageUrl,
+  image: new URL(`/og/${ogKey}.png`, site).href,
+  license: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  isAccessibleForFree: true,
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.url,
+    sameAs: SITE.social.map((item) => item.url),
+    logo: { '@type': 'ImageObject', url: new URL('/apple-touch-icon.png', site).href },
+  },
+  citation: sources.map((source) => source.url),
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  ogKey={ogKey}
+  type="article"
+  modified={updated}
+  noindex={draft}
+  jsonLd={jsonLd}
+  toc={toc}
+>
+  <article class="prose lesson-page">
+    <header>
+      {draft && <p class="meta"><strong>მონახაზი: ჯერ არ გამოქვეყნებულა</strong></p>}
+      <p class="breadcrumb">
+        <a href="/lessons/">გაკვეთილის გეგმები</a>{' '}
+        <span aria-hidden="true">/</span>{' '}
+        <span class="tag">{pillarLabels[pillar]}</span>
+      </p>
+      <h1>{title}</h1>
+      <p class="meta">
+        ბოლო განახლება: <time datetime={updated.toISOString()}>{formatDate(updated)}</time>
+        {sources.length > 0 && <> · <a href="#sources-title">წყაროები ({sources.length})</a></>}
+      </p>
+      <p class="print-actions no-print">
+        <button type="button" class="button button-secondary" data-print>ამობეჭდვა</button>
+      </p>
+    </header>
+
+    <section class="lesson-overview card" aria-labelledby="overview-title">
+      <h2 id="overview-title">მიმოხილვა</h2>
+      <dl>
+        <dt>ვისთვის</dt>
+        <dd>{audience}</dd>
+        <dt>ხანგრძლივობა</dt>
+        <dd>{duration} წუთი</dd>
+        <dt>მიზნები: გაკვეთილის შემდეგ მონაწილეები შეძლებენ</dt>
+        <dd>
+          <ul>
+            {goals.map((goal) => <li>{goal}</li>)}
+          </ul>
+        </dd>
+        {
+          materials.length > 0 && (
+            <>
+              <dt>მასალები</dt>
+              <dd>
+                <ul>
+                  {materials.map((item) => <li>{item}</li>)}
+                </ul>
+              </dd>
+            </>
+          )
+        }
+      </dl>
+    </section>
+
+    <Content />
+
+    {
+      sources.length > 0 && (
+        <section aria-labelledby="sources-title">
+          <h2 id="sources-title">წყაროები</h2>
+          <ol>
+            {sources.map((source) => (
+              <li>
+                <a href={source.url} rel="noopener">
+                  {source.title}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )
+    }
+
+    <section class="lesson-license" aria-label="ლიცენზია">
+      <p class="meta">
+        გეგმა თავისუფლად გამოიყენე, შეცვალე და გააზიარე{' '}
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a> ლიცენზიით.
+        მიუთითე: „AI Fluency, aifluency.ge, CC BY-SA 4.0“. შეცვლილი ვერსიაც იმავე ლიცენზიით გაავრცელე.
+      </p>
+      <p class="meta print-only">{pageUrl}</p>
+    </section>
+  </article>
+</BaseLayout>
+
+<script>
+  document.querySelector('.lesson-page [data-print]')?.addEventListener('click', () => window.print());
+</script>
+
+<style>
+  .lesson-overview {
+    margin-block: 1.5rem;
+    padding: 1rem 1.5rem;
+  }
+
+  .lesson-overview h2 {
+    margin-top: 0.25rem;
+    font-size: 1.2rem;
+  }
+
+  .lesson-overview dt {
+    margin-top: 0.75rem;
+    font-weight: 700;
+  }
+
+  .lesson-overview dd {
+    margin: 0.15rem 0 0;
+  }
+
+  .lesson-overview ul {
+    margin: 0.25rem 0 0;
+    padding-left: 1.25rem;
+  }
+
+  .lesson-license {
+    margin-top: 2rem;
+  }
+
+  /* სამუშაო ფურცლის ცარიელი სვეტი („ჩვენი პასუხი“) ქაღალდზე შესავსებადაა: ვიწრო ეკრანზე ვმალავთ */
+  @media screen and (max-width: 40rem) {
+    .lesson-page :global(table th:nth-child(3)),
+    .lesson-page :global(table td:nth-child(3)) {
+      display: none;
+    }
+  }
+
+  @media print {
+    .lesson-overview {
+      border: 1px solid #999999;
+      box-shadow: none;
+    }
+
+    .lesson-page :global(table) {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .lesson-page :global(th),
+    .lesson-page :global(td) {
+      border: 1px solid #999999;
+      vertical-align: top;
+    }
+
+    .lesson-page :global(td:nth-child(3)) {
+      width: 45%;
+      height: 7rem;
+    }
+
+    .lesson-page :global(tr) {
+      break-inside: avoid;
+    }
+  }
+</style>

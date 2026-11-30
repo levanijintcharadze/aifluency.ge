@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, pillarLabels } from '../../lib/labels';
+import { PAGES } from '../../lib/site';
+
+const page = PAGES.lessons;
+
+const pillarOrder = ['basics', 'safety', 'responsible-use', 'practice', 'framework'];
+const lessons = (
+  await getCollection('lessons', ({ data }) => (import.meta.env.PROD ? !data.draft : true))
+).sort((a, b) => pillarOrder.indexOf(a.data.pillar) - pillarOrder.indexOf(b.data.pillar));
+---
+
+<BaseLayout title={page.title} description={page.description} ogKey="lessons">
+  <section class="prose">
+    <h1>გაკვეთილის გეგმები</h1>
+    <p>
+      მზა გეგმები მათთვის, ვინც სხვებს ასწავლის: მასწავლებლებისთვის, ბიბლიოთეკარებისთვის, ტრენერებისა და
+      მშობლებისთვის. თითოეულ გეგმაში ნახავ მიზნებს, საჭირო მასალებს, ნაბიჯ-ნაბიჯ მსვლელობას და ვარიანტს
+      კომპიუტერის ან ინტერნეტის გარეშე.
+    </p>
+    <p>
+      გეგმები ვრცელდება <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>{' '}
+      ლიცენზიით: შეგიძლია გამოიყენო, შეცვალო და გააზიარო, თუ წყაროს მიუთითებ.
+    </p>
+  </section>
+
+  {
+    lessons.length === 0 ? (
+      <p>გაკვეთილის გეგმები მალე დაემატება.</p>
+    ) : (
+      <ul class="cards">
+        {lessons.map((lesson) => (
+          <li class="card">
+            <h2>
+              <a href={`/lessons/${lesson.id}/`}>{lesson.data.title}</a>
+            </h2>
+            <p>{lesson.data.description}</p>
+            <p class="meta">
+              <span class="tag">{pillarLabels[lesson.data.pillar]}</span>
+              <span class="tag">{lesson.data.duration} წუთი</span>
+            </p>
+            <p class="meta">
+              განახლდა: <time datetime={lesson.data.updated.toISOString()}>{formatDate(lesson.data.updated)}</time>
+              {lesson.data.draft && ' · მონახაზი'}
+            </p>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</BaseLayout>

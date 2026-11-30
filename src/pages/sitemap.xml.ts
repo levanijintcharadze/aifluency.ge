@@ -5,12 +5,13 @@ import { BASICS_PATH, BASICS_UPDATED } from '../lib/basics';
 import { RESPONSIBLE_PATH, RESPONSIBLE_UPDATED } from '../lib/responsible-use';
 import { SAFETY_PATH, SAFETY_UPDATED } from '../lib/safety';
 
-const staticPaths = ['/', '/articles/', '/checklists/', '/glossary/', '/about/', '/privacy/'];
+const staticPaths = ['/', '/articles/', '/checklists/', '/lessons/', '/glossary/', '/about/', '/privacy/'];
 
 export const GET: APIRoute = async ({ site }) => {
   const base = site ?? new URL('https://aifluency.ge');
   const articles = await getCollection('articles', ({ data }) => !data.draft);
   const checklists = await getCollection('checklists', ({ data }) => !data.draft);
+  const lessons = await getCollection('lessons', ({ data }) => !data.draft);
 
   const entries = [
     ...staticPaths.map((path) => ({ loc: new URL(path, base).href, lastmod: undefined as string | undefined })),
@@ -25,6 +26,10 @@ export const GET: APIRoute = async ({ site }) => {
     ...checklists.map((checklist) => ({
       loc: new URL(`/checklists/${checklist.id}/`, base).href,
       lastmod: checklist.data.updated.toISOString().slice(0, 10),
+    })),
+    ...lessons.map((lesson) => ({
+      loc: new URL(`/lessons/${lesson.id}/`, base).href,
+      lastmod: lesson.data.updated.toISOString().slice(0, 10),
     })),
   ];
 
