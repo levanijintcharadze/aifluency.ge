@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- AI Fluency social profile picture: full-bleed square, mark centred for the circular crop -->
-  <rect width="64" height="64" fill="#1F5FBF"/>
-  <g transform="translate(-4.2 2)">
-    <path transform="matrix(0.02709 0 0 -0.02709 14.639 49.214)" fill="#FFFFFF" d="M1034 444Q1034 -29 566 -29Q100 -29 100 456L133 674H447L413 451Q415 195 569 195Q717 195 717 444Q717 628 534.5 798.0Q352 968 352 1226H676Q677 1038 855.5 868.5Q1034 699 1034 444Z"/>
-    <circle cx="50" cy="15" r="5" fill="#F2A93B"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1080" viewBox="0 0 1080 1080"><defs><radialGradient id="gB" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#1F5FBF" stop-opacity=".42"/><stop offset="1" stop-color="#1F5FBF" stop-opacity="0"/></radialGradient>
+<radialGradient id="gA" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F2A93B" stop-opacity=".5"/><stop offset="1" stop-color="#F2A93B" stop-opacity="0"/></radialGradient>
+<radialGradient id="gL" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#82B1FF" stop-opacity=".5"/><stop offset="1" stop-color="#82B1FF" stop-opacity="0"/></radialGradient></defs><g id="bg"><rect width="1080" height="1080" fill="#EEF3FA"/><ellipse cx="200" cy="220" rx="620" ry="560" fill="url(#gB)"/><ellipse cx="900" cy="900" rx="560" ry="520" fill="url(#gA)"/><ellipse cx="820" cy="180" rx="380" ry="340" fill="url(#gL)"/></g><defs><clipPath id="p2c"><rect x="190" y="190" width="700" height="700" rx="176"/></clipPath>
+<filter id="p2b" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="40"/></filter>
+<filter id="p2s" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="50"/></filter></defs>
+<rect x="190" y="221.8181818181818" width="700" height="700" rx="176" fill="#0F2A4D" opacity=".10" filter="url(#p2s)"/>
+<g clip-path="url(#p2c)"><use href="#bg" filter="url(#p2b)"/><rect x="190" y="190" width="700" height="700" fill="#FFFFFF" opacity="0.55"/></g>
+<rect x="191" y="191" width="698" height="698" rx="175" fill="none" stroke="#FFFFFF" stroke-opacity=".85" stroke-width="2"/><g transform="translate(208 230) scale(10.390625)"><g transform="translate(-4.2 2)"><path transform="matrix(0.02709 0 0 -0.02709 14.639 49.214)" fill="#1F5FBF" d="M1034 444Q1034 -29 566 -29Q100 -29 100 456L133 674H447L413 451Q415 195 569 195Q717 195 717 444Q717 628 534.5 798.0Q352 968 352 1226H676Q677 1038 855.5 868.5Q1034 699 1034 444Z"/><circle cx="50" cy="15" r="5" fill="#F2A93B"/></g></g></svg>
