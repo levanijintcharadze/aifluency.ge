@@ -86,6 +86,8 @@ body {
   --frost-highlight: inset 0 1px 0 rgb(255 255 255 / 0.6);
   /* header-ის ქვედა ხაზი: ღია ფონზე თეთრი კიდე არ ჩანს, ამიტომ მელნის ფერისაა */
   --header-line: rgb(15 42 77 / 0.1);
+  /* header-ის ზოლი უფრო მკვრივია, რომ ქვეშ გამავალი ტექსტი ნავიგაციას არ ეჯიბრებოდეს */
+  --header-fill: rgb(255 255 255 / 0.72);
   --frost-shadow: 0 10px 30px rgb(15 42 77 / 0.08), 0 1px 2px rgb(15 42 77 / 0.06);
   --frost-shadow-small: 0 4px 14px rgb(15 42 77 / 0.08), 0 1px 2px rgb(15 42 77 / 0.05);
   --frost-shadow-overlay: 0 18px 50px rgb(15 42 77 / 0.18), 0 2px 6px rgb(15 42 77 / 0.06);
@@ -126,6 +128,7 @@ body {
   --frost-border: rgb(255 255 255 / 0.1);
   --frost-highlight: inset 0 1px 0 rgb(255 255 255 / 0.07);
   --header-line: rgb(255 255 255 / 0.1);
+  --header-fill: rgb(18 36 59 / 0.78);
   --frost-shadow: 0 12px 32px rgb(0 0 0 / 0.4), 0 1px 2px rgb(0 0 0 / 0.3);
   --frost-shadow-small: 0 4px 14px rgb(0 0 0 / 0.35), 0 1px 2px rgb(0 0 0 / 0.25);
   --frost-shadow-overlay: 0 20px 52px rgb(0 0 0 / 0.6), 0 2px 8px rgb(0 0 0 / 0.3);
@@ -155,6 +158,7 @@ body {
     --frost-border: rgb(255 255 255 / 0.1);
     --frost-highlight: inset 0 1px 0 rgb(255 255 255 / 0.07);
     --header-line: rgb(255 255 255 / 0.1);
+    --header-fill: rgb(18 36 59 / 0.78);
     --frost-shadow: 0 12px 32px rgb(0 0 0 / 0.4), 0 1px 2px rgb(0 0 0 / 0.3);
     --frost-shadow-small: 0 4px 14px rgb(0 0 0 / 0.35), 0 1px 2px rgb(0 0 0 / 0.25);
     --frost-shadow-overlay: 0 20px 52px rgb(0 0 0 / 0.6), 0 2px 8px rgb(0 0 0 / 0.3);
@@ -212,6 +216,7 @@ body::before {
  */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :root:root:root {
+    --header-fill: var(--color-surface);
     --frost-fill: var(--color-surface);
     --frost-fill-thick: var(--color-surface);
     --frost-fill-clear: var(--color-surface);
@@ -222,6 +227,7 @@ body::before {
 
 @media (prefers-reduced-transparency: reduce) {
   :root:root:root {
+    --header-fill: var(--color-surface);
     --frost-fill: var(--color-surface);
     --frost-fill-thick: var(--color-surface);
     --frost-fill-clear: var(--color-surface);
@@ -313,7 +319,7 @@ h1 {
   position: sticky;
   top: 0;
   z-index: 20;
-  background-color: var(--frost-fill);
+  background-color: var(--header-fill);
   border-bottom: 1px solid var(--header-line);
   box-shadow: var(--frost-highlight);
   -webkit-backdrop-filter: var(--frost-filter);
