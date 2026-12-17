@@ -154,7 +154,7 @@ A cool sky-and-ink palette warmed by a single amber spark ("ცისფერ�
 
 ## Layout
 
-A single centered column: the container is 64rem wide with 1rem side padding, and reading content inside it is capped at a 70ch measure. Main content has 2rem top and 3rem bottom padding. Card grids auto-fit columns of at least 16rem with 1rem gaps, so they collapse to one column on phones without breakpoints. The header breakpoint is 60rem: below it, the nav collapses behind a menu button and the capsule opens into a rounded panel with one pill row per link. Spacing stays on a loose 1rem rhythm; nothing is dense.
+A single centered column: the container is 64rem wide with 1rem side padding, and reading content inside it is capped at a 70ch measure. Main content has 2rem top and 3rem bottom padding. Card grids auto-fit columns of at least 16rem with 1rem gaps, so they collapse to one column on phones without breakpoints. The header breakpoint is 60rem: below it, the nav collapses behind a menu button and the header bar grows downward with one row per link. Spacing stays on a loose 1rem rhythm; nothing is dense.
 
 ## Elevation & Depth
 
@@ -194,7 +194,7 @@ Soft and approachable: bold label, comfortable 2.75rem touch height.
 - **Link button:** text-styled button (underlined, accent color) for in-text actions like reopening cookie settings.
 
 ### Icon Buttons
-Circular 2.75rem targets inside the header capsule. They are plain glyphs with no fill of their own, so there is no glass on glass. Hover shows a faint tint (`--frost-hover`) and turns the icon Sky Blue. An open theme trigger gets the bright current-page highlight. 1.1rem icons (Font Awesome Free, GitHub from Simple Icons) inherit text color. Used for GitHub, the theme toggle (sun, moon, half circle) and the mobile menu (bars ↔ ×).
+Circular 2.75rem targets in the header bar with a 1px Mist Border outline and no fill, so there is no glass on glass. Hover turns the outline and icon Sky Blue. An open theme trigger keeps the Sky Blue outline on a faint tint (`--frost-hover`). 1.1rem icons (Font Awesome Free, GitHub from Simple Icons) inherit text color. Used for GitHub, the theme toggle (sun, moon, half circle) and the mobile menu (bars ↔ ×).
 
 ### Chips (Tags)
 - **Style:** pill outline, 1px Mist Border border, 0.85rem text, no fill.
@@ -208,9 +208,9 @@ Circular 2.75rem targets inside the header capsule. They are plain glyphs with n
 - **Internal Padding:** 1.25rem; heading at Title size with no top margin.
 
 ### Navigation
-- **Header:** a floating frosted-glass capsule (regular strength, 999px), 0.75rem below the top of the viewport and inset 1rem on narrow screens. It is sticky, and a blurred fade behind it hides content scrolling through the gap. The logo (36px mark plus bold 1.2rem "AI Fluency", which links home) sits on the left, the nav and icon buttons on the right. There is no separate home link.
-- **Links:** 2.75rem-tall capsules, Slate Muted, no underline. Hover shows a faint tint and goes to ink. The current page (`aria-current="page"`) is ink and bold on a bright highlight (`--frost-lens` with the light edge and a small shadow).
-- **Mobile (<60rem):** the menu button opens the capsule into a 1.5rem-rounded panel with one capsule row per link. It closes on Escape, on link click, or when the viewport widens. Without JavaScript the nav simply stays visible.
+- **Header:** a full-width frosted-glass bar (regular strength) that stays fixed at the top while the page scrolls, like dotnetdevs.io. Content scrolling under it blurs through. It has a 1px bottom line (`--header-line`) and gains the Frost shadow once the page is scrolled (`.is-scrolled`). Inside the 64rem container: the logo (36px mark plus bold 1.2rem "AI Fluency", which links home) on the left, the nav and round icon buttons on the right. There is no separate home link.
+- **Links:** 2.75rem-tall bold tabs with a 0.75rem radius, Slate Muted, no underline. Hover shows a faint tint and goes to ink. The current page (`aria-current="page"`) is Sky Blue on a light Sky Blue tint.
+- **Mobile (<60rem):** the menu button opens the bar downward with one row per link. It closes on Escape, on link click, or when the viewport widens. Without JavaScript the nav simply stays visible.
 
 ### Consent Banner
 A floating frosted-glass panel (thick strength, 1.5rem radius) at the bottom of the viewport (max 38rem, 1rem from the edges), on the Overlay shadow, with a Title-size heading, a short paragraph and a primary/secondary capsule pair.

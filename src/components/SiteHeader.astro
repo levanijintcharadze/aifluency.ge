@@ -247,4 +247,12 @@ const isActive = (href: string) => current.startsWith(href);
   wide.addEventListener('change', (event) => {
     if (event.matches) setMenu(false);
   });
+
+  // გადახვევისას ზოლს რბილი ჩრდილი უჩნდება, რომ შიგთავსისგან გამოირჩეს.
+  function updateScrolled() {
+    header?.classList.toggle('is-scrolled', window.scrollY > 4);
+  }
+
+  updateScrolled();
+  window.addEventListener('scroll', updateScrolled, { passive: true });
 </script>

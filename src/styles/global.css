@@ -84,6 +84,10 @@ body {
   /* კიდე: ერთფეროვანი ნახევრად გამჭვირვალე თეთრი ხაზი, ზემოთ რბილი შუქით */
   --frost-border: rgb(255 255 255 / 0.8);
   --frost-highlight: inset 0 1px 0 rgb(255 255 255 / 0.6);
+  /* header-ის ქვედა ხაზი: ღია ფონზე თეთრი კიდე არ ჩანს, ამიტომ მელნის ფერისაა */
+  --header-line: rgb(15 42 77 / 0.1);
+  /* header-ის ზოლი უფრო მკვრივია, რომ ქვეშ გამავალი ტექსტი ნავიგაციას არ ეჯიბრებოდეს */
+  --header-fill: rgb(255 255 255 / 0.72);
   --frost-shadow: 0 10px 30px rgb(15 42 77 / 0.08), 0 1px 2px rgb(15 42 77 / 0.06);
   --frost-shadow-small: 0 4px 14px rgb(15 42 77 / 0.08), 0 1px 2px rgb(15 42 77 / 0.05);
   --frost-shadow-overlay: 0 18px 50px rgb(15 42 77 / 0.18), 0 2px 6px rgb(15 42 77 / 0.06);
@@ -123,6 +127,8 @@ body {
   --frost-filter-clear: blur(12px) saturate(120%);
   --frost-border: rgb(255 255 255 / 0.1);
   --frost-highlight: inset 0 1px 0 rgb(255 255 255 / 0.07);
+  --header-line: rgb(255 255 255 / 0.1);
+  --header-fill: rgb(18 36 59 / 0.78);
   --frost-shadow: 0 12px 32px rgb(0 0 0 / 0.4), 0 1px 2px rgb(0 0 0 / 0.3);
   --frost-shadow-small: 0 4px 14px rgb(0 0 0 / 0.35), 0 1px 2px rgb(0 0 0 / 0.25);
   --frost-shadow-overlay: 0 20px 52px rgb(0 0 0 / 0.6), 0 2px 8px rgb(0 0 0 / 0.3);
@@ -151,6 +157,8 @@ body {
     --frost-filter-clear: blur(12px) saturate(120%);
     --frost-border: rgb(255 255 255 / 0.1);
     --frost-highlight: inset 0 1px 0 rgb(255 255 255 / 0.07);
+    --header-line: rgb(255 255 255 / 0.1);
+    --header-fill: rgb(18 36 59 / 0.78);
     --frost-shadow: 0 12px 32px rgb(0 0 0 / 0.4), 0 1px 2px rgb(0 0 0 / 0.3);
     --frost-shadow-small: 0 4px 14px rgb(0 0 0 / 0.35), 0 1px 2px rgb(0 0 0 / 0.25);
     --frost-shadow-overlay: 0 20px 52px rgb(0 0 0 / 0.6), 0 2px 8px rgb(0 0 0 / 0.3);
@@ -178,7 +186,6 @@ body::before {
  * მინის ზედაპირები. კიდე შიდა ჩრდილით იხატება (inset ring), რომ ზომა არ შეიცვალოს
  * და ღილაკებს ცალკე border არ დასჭირდეთ.
  */
-.header-inner,
 .theme-menu,
 .consent-banner,
 .button-secondary,
@@ -190,16 +197,6 @@ body::before {
     var(--frost-shadow-small);
   -webkit-backdrop-filter: var(--frost-filter-clear);
   backdrop-filter: var(--frost-filter-clear);
-}
-
-.header-inner {
-  background-color: var(--frost-fill);
-  box-shadow:
-    inset 0 0 0 1px var(--frost-border),
-    var(--frost-highlight),
-    var(--frost-shadow);
-  -webkit-backdrop-filter: var(--frost-filter);
-  backdrop-filter: var(--frost-filter);
 }
 
 .theme-menu,
@@ -219,6 +216,7 @@ body::before {
  */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :root:root:root {
+    --header-fill: var(--color-surface);
     --frost-fill: var(--color-surface);
     --frost-fill-thick: var(--color-surface);
     --frost-fill-clear: var(--color-surface);
@@ -229,6 +227,7 @@ body::before {
 
 @media (prefers-reduced-transparency: reduce) {
   :root:root:root {
+    --header-fill: var(--color-surface);
     --frost-fill: var(--color-surface);
     --frost-fill-thick: var(--color-surface);
     --frost-fill-clear: var(--color-surface);
@@ -311,41 +310,27 @@ h1 {
   z-index: 10;
 }
 
-/* Header: მცურავი მინის კაფსულა. გარე ზოლი გამჭვირვალეა და დაჭერას ატარებს. */
+/*
+ * Header: ეკრანის მთელ სიგანეზე გაჭიმული მქრქალი ზოლი, რომელიც გადახვევისას ზემოთ რჩება
+ * (dotnetdevs.io-ის მსგავსად). ქვეშ გამავალი ტექსტი ბუნდოვანდება. გვერდის გადახვევისას
+ * ზოლს რბილი ჩრდილი უჩნდება (.is-scrolled, იხ. SiteHeader.astro).
+ */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 20;
-  padding: 0.75rem var(--space) 0;
-  pointer-events: none;
+  background-color: var(--header-fill);
+  border-bottom: 1px solid var(--header-line);
+  box-shadow: var(--frost-highlight);
+  -webkit-backdrop-filter: var(--frost-filter);
+  backdrop-filter: var(--frost-filter);
+  transition:
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
 }
 
-/* კაფსულის ზემოთ შიგთავსი ბუნდოვანდება და ფონში ქრება, რომ ეკრანის კიდეზე მოჭრილი სტრიქონები არ ჩანდეს */
-.site-header::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 -0.75rem;
-  z-index: -1;
-  background: linear-gradient(
-    180deg,
-    var(--color-bg) 0%,
-    color-mix(in srgb, var(--color-bg) 70%, transparent) 45%,
-    transparent 100%
-  );
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent);
-  mask-image: linear-gradient(180deg, #000 50%, transparent);
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .site-header::before {
-    background: var(--color-bg);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent);
-    mask-image: linear-gradient(180deg, #000 60%, transparent);
-  }
+.site-header.is-scrolled {
+  box-shadow: var(--frost-highlight), var(--frost-shadow);
 }
 
 .header-inner {
@@ -353,10 +338,8 @@ h1 {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.25rem 1rem;
-  padding: 0.375rem 0.375rem 0.375rem 0.9rem;
-  border-radius: 999px;
-  pointer-events: auto;
-  transition: border-radius 0.2s ease;
+  min-height: 4.25rem;
+  padding-block: 0.5rem;
 }
 
 .logo {
@@ -389,8 +372,9 @@ h1 {
   min-height: 2.75rem;
   padding-inline: 0.8rem;
   color: var(--color-muted);
+  font-weight: 700;
   text-decoration: none;
-  border-radius: 999px;
+  border-radius: 0.75rem;
   transition:
     background-color 0.15s ease,
     color 0.15s ease;
@@ -401,14 +385,10 @@ h1 {
   background-color: var(--frost-hover);
 }
 
-/* მიმდინარე გვერდი: ნათელი ფონი მინის შიგნით */
+/* მიმდინარე გვერდი: ცისფერი ტექსტი ღია ცისფერ ფონზე */
 .site-nav a[aria-current='page'] {
-  color: var(--color-text);
-  font-weight: 700;
-  background-color: var(--frost-lens);
-  box-shadow:
-    inset 0 0 0 1px var(--frost-border),
-    var(--frost-shadow-small);
+  color: var(--color-accent);
+  background-color: color-mix(in srgb, var(--color-accent) 12%, transparent);
 }
 
 .header-actions {
@@ -431,17 +411,19 @@ h1 {
   padding: 0;
   color: var(--color-text);
   background: transparent;
-  border: 0;
+  border: 1px solid var(--color-border);
   border-radius: 999px;
   cursor: pointer;
   transition:
     background-color 0.15s ease,
+    border-color 0.15s ease,
     color 0.15s ease;
 }
 
-/* კაფსულის შიგნით ღილაკები მარტივი ნიშნებია: hover-ზე ფონი ოდნავ მუქდება */
+/* მრგვალი ღილაკები თხელი კიდით: hover-ზე კიდე და ხატულა ცისფერდება */
 .icon-button:hover {
   color: var(--color-accent);
+  border-color: var(--color-accent);
   background-color: var(--frost-hover);
 }
 
@@ -468,10 +450,9 @@ h1 {
 }
 
 .theme-trigger[aria-expanded='true'] {
-  background-color: var(--frost-lens);
-  box-shadow:
-    inset 0 0 0 1px var(--frost-border),
-    var(--frost-shadow-small);
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+  background-color: var(--frost-hover);
 }
 
 .theme-icon {
@@ -568,7 +549,7 @@ h1 {
   display: none;
 }
 
-/* ვიწრო ეკრანები (60rem-მდე, სადაც კაფსულაში ლოგო, ხუთი ბმული და ღილაკები ერთ რიგში ვერ ეტევა): მენიუ იმალება და ღილაკით იხსნება */
+/* ვიწრო ეკრანები (60rem-მდე, სადაც ზოლში ლოგო, ხუთი ბმული და ღილაკები ერთ რიგში ვერ ეტევა): მენიუ იმალება და ღილაკით იხსნება */
 @media (max-width: 59.99rem) {
   .header-actions {
     order: 2;
@@ -589,11 +570,6 @@ h1 {
 
   .js .site-header.menu-open .site-nav {
     display: block;
-  }
-
-  /* გახსნილი მენიუ: კაფსულა მომრგვალებულ პანელად იშლება */
-  .js .site-header.menu-open .header-inner {
-    border-radius: 1.5rem;
   }
 
   .js .site-nav ul {
