@@ -1,10 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="624" viewBox="0 0 1640 624"><defs>
-<radialGradient id="b" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#1F5FBF" stop-opacity=".22"/><stop offset="1" stop-color="#1F5FBF" stop-opacity="0"/></radialGradient>
-<radialGradient id="a" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F2A93B" stop-opacity=".26"/><stop offset="1" stop-color="#F2A93B" stop-opacity="0"/></radialGradient></defs>
-<rect width="1640" height="624" fill="#F5F8FC"/>
-<ellipse cx="180" cy="80" rx="560" ry="420" fill="url(#b)"/>
-<ellipse cx="1500" cy="560" rx="520" ry="400" fill="url(#a)"/>
-<text x="820" y="150" text-anchor="middle" font-family="FiraGO" font-weight="700" font-size="112" fill="#0F2A4D">AI Fluency</text>
-<text x="820" y="220" text-anchor="middle" font-family="FiraGO" font-weight="700" font-size="44" fill="#0F2A4D">ხელოვნური ინტელექტი</text>
-<text x="820" y="276" text-anchor="middle" font-family="FiraGO" font-size="38" fill="#1F5FBF">გონივრულად, უსაფრთხოდ და პასუხისმგებლობით</text>
-<rect y="610" width="1640" height="14" fill="#1F5FBF"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1640" height="624" viewBox="0 0 1640 624"><defs><radialGradient id="gB" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#1F5FBF" stop-opacity=".42"/><stop offset="1" stop-color="#1F5FBF" stop-opacity="0"/></radialGradient>
+<radialGradient id="gA" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F2A93B" stop-opacity=".5"/><stop offset="1" stop-color="#F2A93B" stop-opacity="0"/></radialGradient>
+<radialGradient id="gL" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#82B1FF" stop-opacity=".5"/><stop offset="1" stop-color="#82B1FF" stop-opacity="0"/></radialGradient></defs><g id="bg"><rect width="1640" height="624" fill="#EEF3FA"/><ellipse cx="260" cy="80" rx="620" ry="420" fill="url(#gB)"/><ellipse cx="1460" cy="560" rx="560" ry="400" fill="url(#gA)"/><ellipse cx="900" cy="300" rx="380" ry="260" fill="url(#gL)"/><ellipse cx="560" cy="600" rx="300" ry="200" fill="url(#gA)"/></g><defs><clipPath id="p0c"><rect x="330" y="120" width="980" height="384" rx="44"/></clipPath>
+<filter id="p0b" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="28"/></filter>
+<filter id="p0s" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="27"/></filter></defs>
+<rect x="330" y="137.45454545454544" width="980" height="384" rx="44" fill="#0F2A4D" opacity=".10" filter="url(#p0s)"/>
+<g clip-path="url(#p0c)"><use href="#bg" filter="url(#p0b)"/><rect x="330" y="120" width="980" height="384" fill="#FFFFFF" opacity="0.52"/></g>
+<rect x="331" y="121" width="978" height="382" rx="43" fill="none" stroke="#FFFFFF" stroke-opacity=".85" stroke-width="2"/><g transform="translate(394 184) scale(1.25)">
+  <rect width="64" height="64" rx="16" fill="#1F5FBF"/>
+  <path transform="matrix(0.02709 0 0 -0.02709 14.639 49.214)" fill="#FFFFFF" d="M1034 444Q1034 -29 566 -29Q100 -29 100 456L133 674H447L413 451Q415 195 569 195Q717 195 717 444Q717 628 534.5 798.0Q352 968 352 1226H676Q677 1038 855.5 868.5Q1034 699 1034 444Z"/>
+  <circle cx="50" cy="15" r="5" fill="#F2A93B"/></g><text x="490" y="238" font-family="FiraGO" font-weight="700" font-size="58" fill="#0F2A4D">AI Fluency</text>
+<text x="394" y="350" font-family="FiraGO" font-weight="700" font-size="50" fill="#0F2A4D">ხელოვნური ინტელექტი ქართულად</text>
+<text x="394" y="420" font-family="FiraGO" font-size="34" fill="#1F5FBF">გონივრულად, უსაფრთხოდ და პასუხისმგებლობით</text></svg>
