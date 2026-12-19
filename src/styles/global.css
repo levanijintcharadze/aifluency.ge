@@ -615,6 +615,17 @@ main {
   display: none;
 }
 
+/* ვიწრო ეკრანზეც სათაურის ყველაზე გრძელი სიტყვა ერთ ხაზზე ეტევა. */
+@media screen and (max-width: 22rem) {
+  .home-intro {
+    padding-inline: 1rem;
+  }
+
+  .home-intro h1 {
+    font-size: 1.375rem;
+  }
+}
+
 @media screen and (min-width: 52rem) {
   .home-intro svg {
     display: block;
