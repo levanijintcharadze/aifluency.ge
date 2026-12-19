@@ -41,6 +41,7 @@
   --color-accent: var(--brand-primary);
   --color-accent-strong: var(--brand-primary-strong);
   --color-focus: var(--brand-teal);
+  --color-heading: var(--brand-primary);
   --color-highlight: var(--brand-saffron);
   --color-on-highlight: var(--brand-ink);
   --color-border: #ecdccf;
@@ -128,6 +129,7 @@ body {
   --color-accent: #ff9a7a;
   --color-accent-strong: #ffc0a8;
   --color-focus: #5fc4c0;
+  --color-heading: #ff9a7a;
   --color-border: #3d2c24;
   --frost-fill: rgb(42 30 25 / 0.55);
   --frost-fill-thick: rgb(42 30 25 / 0.86);
@@ -161,6 +163,7 @@ body {
     --color-accent: #ff9a7a;
     --color-accent-strong: #ffc0a8;
     --color-focus: #5fc4c0;
+    --color-heading: #ff9a7a;
     --color-border: #3d2c24;
     --frost-fill: rgb(42 30 25 / 0.55);
     --frost-fill-thick: rgb(42 30 25 / 0.86);
@@ -283,6 +286,16 @@ a:not([class]):hover {
 :focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;
+}
+
+/* სათაურები თიხისფერია (ფონზე 5.0:1; მუქ თემაში ღია თიხისფერი, 8.8:1) */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--color-heading);
 }
 
 h1,
@@ -1018,6 +1031,7 @@ html {
     --color-text: #000000;
     --color-muted: #444444;
     --color-accent: #000000;
+    --color-heading: #000000;
     --color-border: #999999;
   }
 

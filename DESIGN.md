@@ -117,7 +117,7 @@ Both themes are first-class. Dark mode swaps the ground to a deep warm brown, li
 A warm Georgian palette ("ქვევრი", the qvevri): terracotta clay and deep teal, warmed by a saffron spark.
 
 ### Primary
-- **Clay** (`clay`): every link, the primary button, the current nav item, the active contents entry, the brand kicker and the browser theme color. It reads at 5.0:1 on Warm Ground and 5.4:1 with white text, and differs from Deep Ink by 3.0:1. Links are never underlined; on hover a plain link darkens to **Clay Strong** (`#8f3720`, 7.2:1). Links inside running text are bold, so they don't depend on color alone. In dark mode links become a light clay (`#ff9a7a`, 8.8:1 on Night Ground). The primary button fill stays Clay in both themes.
+- **Clay** (`clay`): every heading (h1 to h6), every link, the primary button, the current nav item, the active contents entry, the brand kicker and the browser theme color. It reads at 5.0:1 on Warm Ground and 5.4:1 with white text, and differs from Deep Ink by 3.0:1. Links are never underlined; on hover a plain link darkens to **Clay Strong** (`#8f3720`, 7.2:1). Links inside running text are bold, so they don't depend on color alone. In dark mode links become a light clay (`#ff9a7a`, 8.8:1 on Night Ground). The primary button fill stays Clay in both themes.
 - **Qvevri Teal** (`qvevri-teal`): the keyboard focus ring only, so focus never blends into a Clay button. In dark mode it becomes **Night Teal** (`night-teal`).
 
 ### Tertiary
@@ -127,7 +127,7 @@ A warm Georgian palette ("ქვევრი", the qvevri): terracotta clay and 
 - **Logo Blue / Logo Amber** (`logo-blue`, `logo-amber`): the logo tile and its dot keep the original colors until the logo is redrawn. They live in `--logo-bg` and `--logo-dot` and are used nowhere else.
 
 ### Neutral
-- **Deep Ink** (`deep-ink`): headings and body text in light mode (15.2:1 on Warm Ground).
+- **Deep Ink** (`deep-ink`): body text in light mode (15.2:1 on Warm Ground).
 - **Warm Muted** (`warm-muted`): secondary text, metadata, footer, inactive nav links (6.1:1).
 - **Warm Ground** (`warm-ground`): the page background in light mode.
 - **Paper White** (`paper-white`): solid surface, used where glass falls back and as text on Clay.
@@ -137,7 +137,7 @@ A warm Georgian palette ("ქვევრი", the qvevri): terracotta clay and 
 ### Named Rules
 **The Saffron Never Speaks Rule.** Saffron is light, not language. It appears as a highlight fill and a background glow, never as text, icons, links or a button fill.
 
-**The One Clay Rule.** Clay means "you can act on this": links, buttons and the current page. Don't spend it on decoration or headings (the kicker is the single brand exception). Links carry no underline; bold weight marks them inside running text.
+**The Clay Voice Rule.** Clay is the brand's voice: headings, links, buttons and the current page. Body text stays Deep Ink, and decoration never uses Clay. Links carry no underline; bold weight marks them inside running text.
 
 ## Typography
 
