@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
 
 import { PAGES, SITE } from '../lib/site';
 
@@ -39,13 +40,14 @@ const jsonLd = {
 ---
 
 <BaseLayout title={page.title} description={page.description} ogKey="glossary" jsonLd={jsonLd}>
-  <div class="prose">
-    <h1>ტერმინთა ლექსიკონი</h1>
+  <PageIntro variant="section" title="ტერმინთა ლექსიკონი">
     <p>
       ხელოვნური ინტელექტის ძირითადი ცნებები მარტივი ახსნით. ყოველ ტერმინს ფრჩხილებში ინგლისური
       შესატყვისიც ახლავს.
     </p>
+  </PageIntro>
 
+  <div class="prose">
     <nav class="letter-index" aria-label="ანბანი">
       {groups.map((g) => <a href={`#${g.slug}`}>{g.letter}</a>)}
     </nav>

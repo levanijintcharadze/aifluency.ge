@@ -1,6 +1,6 @@
 ---
-import LogoMark from '../components/LogoMark.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
 import { PAGES, SITE } from '../lib/site';
 
 const page = PAGES.index;
@@ -48,17 +48,13 @@ const topics: { title: string; text: string; href?: string }[] = [
 ---
 
 <BaseLayout title={page.title} description={page.description} ogKey="index" jsonLd={jsonLd}>
-  <section class="home-intro">
-    <div class="prose">
-      <h1>ხელოვნური ინტელექტი გონივრულად, უსაფრთხოდ და პასუხისმგებლობით</h1>
-      <p>
-        AI Fluency საგანმანათლებლო საიტია ყველასთვის. აქ მარტივად და მაგალითებით
-        ავხსნით, როგორ მუშაობს ხელოვნური ინტელექტი, სად შეიძლება დაგეხმაროს და სად უნდა იყო
-        ფრთხილად.
-      </p>
-    </div>
-    <LogoMark size={224} />
-  </section>
+  <PageIntro variant="home" title="ხელოვნური ინტელექტი გონივრულად, უსაფრთხოდ და პასუხისმგებლობით">
+    <p>
+      AI Fluency საგანმანათლებლო საიტია ყველასთვის. აქ მარტივად და მაგალითებით
+      ავხსნით, როგორ მუშაობს ხელოვნური ინტელექტი, სად შეიძლება დაგეხმაროს და სად უნდა იყო
+      ფრთხილად.
+    </p>
+  </PageIntro>
 
   <section aria-labelledby="topics-title">
     <h2 id="topics-title">რას ვისწავლით</h2>

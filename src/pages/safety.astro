@@ -5,6 +5,7 @@
  * აგებულება 4D ჩარჩოს გვერდს მიჰყვება: მოკლე პასუხი, ცხრილი, სექციები, FAQ, წყაროები.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
 import { formatDate } from '../lib/labels';
 import { PAGES, SITE } from '../lib/site';
 import {
@@ -136,14 +137,12 @@ const jsonLd = {
       <a href="/">მთავარი</a> <span aria-hidden="true">/</span> <span aria-current="page">უსაფრთხოება</span>
     </nav>
 
-    <header class="prose">
-      <p class="kicker">უსაფრთხოება</p>
-      <h1>{page.ogTitle}</h1>
+    <PageIntro kicker="უსაფრთხოება" title={page.ogTitle}>
       <p class="meta">
         ბოლო განახლება: <time datetime={SAFETY_UPDATED.toISOString()}>{formatDate(SAFETY_UPDATED)}</time>{' '}
         · კითხვის დრო: დაახლოებით 7 წუთი
       </p>
-    </header>
+    </PageIntro>
 
     <section class="summary card" aria-labelledby="summary-short">
       <h2 id="summary-short">მოკლედ</h2>
@@ -353,16 +352,6 @@ const jsonLd = {
 
   .breadcrumbs {
     margin: 0;
-  }
-
-  .kicker {
-    margin: 0;
-    font-weight: 700;
-    color: var(--color-accent);
-  }
-
-  header h1 {
-    margin-top: 0.25rem;
   }
 
   .en {

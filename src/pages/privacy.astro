@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
 import { formatDate } from '../lib/labels';
 import { GOOGLE_TAG_ID, PAGES, SITE } from '../lib/site';
 
@@ -16,8 +17,9 @@ const toc = [
 
 <BaseLayout title={page.title} description={page.description} ogKey="privacy" toc={toc}>
   <article class="prose">
-    <h1>კონფიდენციალურობა და ქუქი-ფაილები</h1>
-    <p class="meta">ბოლო განახლება: <time datetime={updated.toISOString()}>{formatDate(updated)}</time></p>
+    <PageIntro title="კონფიდენციალურობა და ქუქი-ფაილები">
+      <p class="meta">ბოლო განახლება: <time datetime={updated.toISOString()}>{formatDate(updated)}</time></p>
+    </PageIntro>
 
     <h2 id="summary">მოკლედ</h2>
     <ul>

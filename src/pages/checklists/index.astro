@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
 import { formatDate, pillarLabels } from '../../lib/labels';
 import { PAGES } from '../../lib/site';
 
@@ -12,13 +13,12 @@ const checklists = (
 ---
 
 <BaseLayout title={page.title} description={page.description} ogKey="checklists">
-  <section class="prose">
-    <h1>ჩეკლისტები</h1>
+  <PageIntro variant="section" title="ჩეკლისტები">
     <p>
       მოკლე სიები, რომლებსაც ეკრანზე მონიშნავ ან ამობეჭდავ. გამოიყენე ისინი, სანამ ჩატბოტს რამეს მისწერ,
       მის პასუხს ენდობი, საეჭვო შეტყობინებას უპასუხებ ან AI-ის დახმარებით შექმნილ ნამუშევარს ჩააბარებ.
     </p>
-  </section>
+  </PageIntro>
 
   {
     checklists.length === 0 ? (

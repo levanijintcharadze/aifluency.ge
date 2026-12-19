@@ -1,0 +1,20 @@
+---
+import LogoMark from './LogoMark.astro';
+
+interface Props {
+  title: string;
+  kicker?: string;
+  variant?: 'home' | 'section' | 'reading';
+}
+
+const { title, kicker, variant = 'reading' } = Astro.props;
+---
+
+<div class:list={['page-intro', `page-intro-${variant}`]}>
+  <div class="prose">
+    {kicker && <p class="kicker">{kicker}</p>}
+    <h1>{title}</h1>
+    <slot />
+  </div>
+  {variant !== 'reading' && <LogoMark size={224} />}
+</div>

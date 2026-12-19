@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
 import { formatDate, pillarLabels } from '../../lib/labels';
 import { PAGES } from '../../lib/site';
 
@@ -13,18 +14,18 @@ const lessons = (
 ---
 
 <BaseLayout title={page.title} description={page.description} ogKey="lessons">
-  <section class="prose">
-    <h1>გაკვეთილის გეგმები</h1>
+  <PageIntro variant="section" title="გაკვეთილის გეგმები">
     <p>
       მზა გეგმები მათთვის, ვინც სხვებს ასწავლის: მასწავლებლებისთვის, ბიბლიოთეკარებისთვის, ტრენერებისა და
       მშობლებისთვის. თითოეულ გეგმაში ნახავ მიზნებს, საჭირო მასალებს, ნაბიჯ-ნაბიჯ მსვლელობას და ვარიანტს
       კომპიუტერის ან ინტერნეტის გარეშე.
     </p>
-    <p>
-      გეგმები ვრცელდება <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>{' '}
-      ლიცენზიით: შეგიძლია გამოიყენო, შეცვალო და გააზიარო, თუ წყაროს მიუთითებ.
-    </p>
-  </section>
+  </PageIntro>
+
+  <p class="prose meta">
+    გეგმები ვრცელდება <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>{' '}
+    ლიცენზიით: შეგიძლია გამოიყენო, შეცვალო და გააზიარო, თუ წყაროს მიუთითებ.
+  </p>
 
   {
     lessons.length === 0 ? (

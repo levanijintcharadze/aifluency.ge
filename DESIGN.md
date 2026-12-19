@@ -131,7 +131,7 @@ Ice White (#F5F8FC) is the light canvas, Deep Navy (#0F2A4D) carries the text, a
 ### Named Rules
 **Amber accents.** Keep amber on backgrounds and details. Use the theme text color for tag labels and Deep Ink over solid amber.
 
-**Blue surfaces.** The logo and home introduction share the brand blue. Use white labels on blue controls and reserve blue text for links and other actions.
+**Blue surfaces.** The logo and page introductions share the brand blue. Use white labels on blue controls and reserve blue text for links and other actions.
 
 ## Typography
 
@@ -186,9 +186,11 @@ Soft and friendly. Cards and overlays use a large 1.25rem radius, buttons a gent
 
 ## Components
 
-### Home introduction
+### Page introductions
 
-The introduction uses Royal Blue in light mode and Deep Navy in dark mode, with a white heading and Ice White copy. At 52rem and above, the Georgian letter from the logo appears in Soft Blue with its amber dot. Smaller screens keep the full width for reading.
+Use `PageIntro` once per page for its single heading. The panel is Royal Blue in light mode and Deep Navy in dark mode. Headings and links are white, with Ice White for copy and metadata. The home and section variants show the Georgian letter and amber dot from 52rem upward. Reading pages use a compact title with an amber dot and keep the breadcrumb and print controls outside the panel. Print uses plain text on white.
+
+Amber rules identify lesson overviews, guide summaries and key points. A pale blue surface highlights table headings, checked items and glossary groups. The current glossary letter uses white on Royal Blue.
 
 ### Buttons
 Soft and approachable: bold label, comfortable 2.75rem touch height.

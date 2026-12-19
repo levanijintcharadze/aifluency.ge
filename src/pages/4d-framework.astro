@@ -8,6 +8,7 @@
  * დასახელებული ავტორები და თარიღები, ხილული FAQ და მისი FAQPage, DefinedTermSet და ციტირების ფორმა.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
 import { formatDate } from '../lib/labels';
 import { PAGES, SITE } from '../lib/site';
 import {
@@ -160,14 +161,12 @@ const jsonLd = {
       <a href="/">მთავარი</a> <span aria-hidden="true">/</span> <span aria-current="page">4D ჩარჩო</span>
     </nav>
 
-    <header class="prose">
-      <p class="kicker">AI Fluency Framework</p>
-      <h1>4D ჩარჩო: ხელოვნურ ინტელექტთან მუშაობის ოთხი უნარი</h1>
+    <PageIntro kicker="AI Fluency Framework" title="4D ჩარჩო: ხელოვნურ ინტელექტთან მუშაობის ოთხი უნარი">
       <p class="meta">
         ბოლო განახლება: <time datetime={FRAMEWORK_UPDATED.toISOString()}>{formatDate(FRAMEWORK_UPDATED)}</time>{' '}
         · კითხვის დრო: დაახლოებით 8 წუთი
       </p>
-    </header>
+    </PageIntro>
 
     <section class="summary card" aria-labelledby="summary-short">
       <h2 id="summary-short">მოკლედ</h2>
@@ -427,16 +426,6 @@ const jsonLd = {
 
   .breadcrumbs {
     margin: 0;
-  }
-
-  .kicker {
-    margin: 0;
-    font-weight: 700;
-    color: var(--color-accent);
-  }
-
-  header h1 {
-    margin-top: 0.25rem;
   }
 
   .en {

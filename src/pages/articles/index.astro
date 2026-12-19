@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
 import { formatDate, pillarLabels } from '../../lib/labels';
 import { PAGES } from '../../lib/site';
 
@@ -12,7 +13,9 @@ const articles = (
 ---
 
 <BaseLayout title={page.title} description={page.description} ogKey="articles">
-  <h1>სტატიები</h1>
+  <PageIntro variant="section" title={page.title}>
+    <p>{page.description}</p>
+  </PageIntro>
 
   {
     articles.length === 0 ? (
