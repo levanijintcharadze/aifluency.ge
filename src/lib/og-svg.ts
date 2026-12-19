@@ -122,7 +122,7 @@ export function buildOgSvg(content: OgContent, metrics: OgMetrics): string {
       <feGaussianBlur stdDeviation="22"/>
     </filter>
   </defs>
-  <rect width="${W}" height="${H}" fill="#EEF3FA"/>
+  <rect width="${W}" height="${H}" fill="#F5F8FC"/>
   <ellipse cx="80" cy="40" rx="560" ry="420" fill="url(#blobBlue)"/>
   <ellipse cx="1160" cy="580" rx="520" ry="400" fill="url(#blobAmber)"/>
   <rect x="${card.x}" y="${card.y + 18}" width="${card.w}" height="${card.h}" rx="${card.r}" fill="#0F2A4D" opacity="0.1" filter="url(#cardShadow)"/>

@@ -87,7 +87,8 @@ components:
     textColor: "{colors.slate-muted}"
     typography: "{typography.body}"
   nav-link-current:
-    textColor: "{colors.deep-ink}"
+    backgroundColor: "{colors.sky-blue}"
+    textColor: "{colors.paper-white}"
 ---
 
 # Design System: AI Fluency
@@ -106,18 +107,18 @@ Both themes are first-class. Dark mode swaps the ground to night blue, lightens 
 - Frosted-glass panels (header capsule, buttons, menus, banner, cards) over soft, fixed radial blobs of blue and amber.
 - One family, FiraGO, in Regular and Bold, self-hosted with a Georgian–Latin subset.
 - Long reading text capped at 70ch on the plain ground.
-- Sky blue is the only interactive color; amber is decoration only.
+- Blue identifies actions. Amber marks details and highlights.
 - Light and dark themes are equally complete; transparency degrades to solid surfaces.
 
 ## Colors
 
-A cool sky-and-ink palette warmed by a single amber spark ("ცისფერი და ქარვა", sky and amber).
+Ice White (#F5F8FC) is the light canvas, Deep Navy (#0F2A4D) carries the text, and Royal Blue (#1F5FBF) anchors the identity. Use Golden Amber (#F2A93B) sparingly for details. Soft Blue (#82B1FF) keeps links legible in dark mode.
 
 ### Primary
 - **Sky Blue** (`sky-blue`): every link, the primary button, the focus ring, the logo tile and the browser theme color. It reads at 6.1:1 on white. In dark mode the interactive role passes to **Night Sky** (`night-sky`) so links stay legible on night blue; the primary button fill stays Sky Blue in both themes.
 
 ### Tertiary
-- **Amber Dot** (`amber-dot`): the dot on the logo's „ა“ and the warm background blob. Detail and background only. At 2.0:1 on white it can never be text or an icon on a light surface.
+- **Amber Dot** (`amber-dot`): the dot on the logo's „ა“ and the warm background glow, quote rules and tinted tag backgrounds. Detail and background only. At 2.0:1 on white it can never be text or an icon on a light surface.
 
 ### Neutral
 - **Deep Ink** (`deep-ink`): headings and body text in light mode (14.4:1 on white).
@@ -128,9 +129,9 @@ A cool sky-and-ink palette warmed by a single amber spark ("ცისფერ�
 - **Night Ground / Night Surface / Night Text / Night Muted / Night Border**: the dark-theme counterparts of ground, solid surface, text, secondary text and hairline.
 
 ### Named Rules
-**The Amber Never Speaks Rule.** Amber is light, not language. It appears as the logo dot and a background glow, never as text, icons, links or a button fill.
+**Amber accents.** Keep amber on backgrounds and details. Use the theme text color for tag labels and Deep Ink over solid amber.
 
-**The One Blue Rule.** Sky Blue means "you can act on this." Don't spend it on decoration, headings or fills that aren't interactive (the logo tile is the single brand exception).
+**Blue surfaces.** The logo and home introduction share the brand blue. Use white labels on blue controls and reserve blue text for links and other actions.
 
 ## Typography
 
@@ -185,6 +186,10 @@ Soft and friendly. Cards and overlays use a large 1.25rem radius, buttons a gent
 
 ## Components
 
+### Home introduction
+
+The introduction uses Royal Blue in light mode and Deep Navy in dark mode, with a white heading and Ice White copy. At 52rem and above, the Georgian letter from the logo appears in Soft Blue with its amber dot. Smaller screens keep the full width for reading.
+
 ### Buttons
 Soft and approachable: bold label, comfortable 2.75rem touch height.
 - **Shape:** capsule (999px), 0.5rem × 1.35rem padding, no border.
@@ -197,19 +202,19 @@ Soft and approachable: bold label, comfortable 2.75rem touch height.
 Circular 2.75rem targets in the header bar with a 1px Mist Border outline and no fill, so there is no glass on glass. Hover turns the outline and icon Sky Blue. An open theme trigger keeps the Sky Blue outline on a faint tint (`--frost-hover`). 1.1rem icons (Font Awesome Free, GitHub from Simple Icons) inherit text color. Used for GitHub, the theme toggle (sun, moon, half circle) and the mobile menu (bars ↔ ×).
 
 ### Chips (Tags)
-- **Style:** pill outline, 1px Mist Border border, 0.85rem text, no fill.
+- **Style:** 0.85rem text in the theme foreground, with amber mixed into the surface at 16% for the fill and 50% for the 1px border.
 - **Use:** the article's pillar (საფუძვლები, უსაფრთხოება, …). Not interactive.
 
 ### Cards / Containers
 - **Corner Style:** 1.25rem.
 - **Background:** frosted glass: `--panel-bg` (white at 62%, night blue in dark mode) with `blur(16px)`. Solid surface under reduced transparency.
-- **Shadow Strategy:** Panel at rest. Only link cards in a `.cards` grid lift to Panel hover with a 2px rise (0.2s ease). Summary and overview cards stay still.
+- **Shadow Strategy:** Panel at rest. Linked cards lift 2px and show an accent edge on hover or keyboard focus. Summary and overview cards stay still.
 - **Border:** 1px light frosted edge (`--frost-border`); Mist Border in the solid fallback.
 - **Internal Padding:** 1.25rem; heading at Title size with no top margin.
 
 ### Navigation
 - **Header:** a full-width frosted-glass bar (regular strength) that stays fixed at the top while the page scrolls, like dotnetdevs.io. Content scrolling under it blurs through. It has a 1px bottom line (`--header-line`) and gains the Frost shadow once the page is scrolled (`.is-scrolled`). Inside the 64rem container: the logo (36px mark plus bold 1.2rem "AI Fluency", which links home) on the left, the nav and round icon buttons on the right. There is no separate home link.
-- **Links:** 2.75rem-tall bold tabs with a 0.75rem radius, Slate Muted, no underline. Hover shows a faint tint and goes to ink. The current page (`aria-current="page"`) is Sky Blue on a light Sky Blue tint.
+- **Links:** 2.75rem-tall bold tabs with a 0.75rem radius, Slate Muted, no underline. Hover shows a faint tint and goes to ink. The current page (`aria-current="page"`) uses white on Royal Blue in both themes, matching the selected theme option.
 - **Mobile (<60rem):** the menu button opens the bar downward with one row per link. It closes on Escape, on link click, or when the viewport widens. Without JavaScript the nav simply stays visible.
 
 ### Consent Banner
