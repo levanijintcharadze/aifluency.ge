@@ -310,7 +310,7 @@ h1 {
 
 .container {
   width: 100%;
-  max-width: 64rem;
+  max-width: 73rem;
   margin-inline: auto;
   padding-inline: var(--space);
 }
@@ -356,26 +356,14 @@ main :is(p, td, blockquote) a:not([class]),
 }
 
 /*
- * Header: ეკრანის მთელ სიგანეზე გაჭიმული მქრქალი ზოლი, რომელიც გადახვევისას ზემოთ რჩება
- * (dotnetdevs.io-ის მსგავსად). ქვეშ გამავალი ტექსტი ბუნდოვანდება. გვერდის გადახვევისას
- * ზოლს რბილი ჩრდილი უჩნდება (.is-scrolled, იხ. SiteHeader.astro).
+ * Header: ზემოთ მიმაგრებული მცურავი მქრქალი კაფსულა. ზოლი თავად გამჭვირვალეა, მინა მხოლოდ
+ * კაფსულას აქვს. გადახვევისას კაფსულას რბილი ჩრდილი უჩნდება (.is-scrolled, იხ. SiteHeader.astro).
  */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 20;
-  background-color: var(--header-fill);
-  border-bottom: 1px solid var(--header-line);
-  box-shadow: var(--frost-highlight);
-  -webkit-backdrop-filter: var(--frost-filter);
-  backdrop-filter: var(--frost-filter);
-  transition:
-    box-shadow 0.2s ease,
-    background-color 0.2s ease;
-}
-
-.site-header.is-scrolled {
-  box-shadow: var(--frost-highlight), var(--frost-shadow);
+  padding-top: 0.75rem;
 }
 
 .header-inner {
@@ -384,7 +372,29 @@ main :is(p, td, blockquote) a:not([class]),
   align-items: center;
   gap: 0.25rem 1rem;
   min-height: 4.25rem;
-  padding-block: 0.5rem;
+  padding: 0.5rem 0.75rem 0.5rem 0.6rem;
+  background-color: var(--header-fill);
+  border-radius: 1.125rem;
+  box-shadow:
+    inset 0 0 0 1px var(--frost-border),
+    var(--frost-highlight),
+    var(--frost-shadow-small);
+  -webkit-backdrop-filter: var(--frost-filter);
+  backdrop-filter: var(--frost-filter);
+  transition: box-shadow 0.2s ease;
+}
+
+/* .container-ის შიდა დაშორება კაფსულის გარეთ რჩება: კაფსულა გვერდის კონტენტს უსწორდება */
+.site-header > .header-inner {
+  width: calc(100% - 2 * var(--space));
+  max-width: calc(73rem - 2 * var(--space));
+}
+
+.site-header.is-scrolled .header-inner {
+  box-shadow:
+    inset 0 0 0 1px var(--frost-border),
+    var(--frost-highlight),
+    var(--frost-shadow);
 }
 
 .logo {
@@ -416,7 +426,7 @@ main :is(p, td, blockquote) a:not([class]),
   align-items: center;
   min-height: 2.75rem;
   padding-inline: 0.8rem;
-  color: var(--color-muted);
+  color: var(--color-text);
   font-weight: 700;
   text-decoration: none;
   border-radius: 0.75rem;
@@ -439,7 +449,22 @@ main :is(p, td, blockquote) a:not([class]),
 .header-actions {
   order: 3;
   display: flex;
+  align-items: center;
   gap: 0.4rem;
+}
+
+/* header-ის მთავარი ღილაკი („დაიწყე“): ბმულების შემდეგ, ხატულების წინ */
+.header-cta {
+  min-height: 2.75rem;
+  margin-right: 0.35rem;
+  padding-inline: 1rem;
+  border-radius: 0.65rem;
+}
+
+@media (max-width: 29.99rem) {
+  .header-cta {
+    display: none;
+  }
 }
 
 /* ღილაკები JavaScript-ს საჭიროებს, ამიტომ მის გარეშე არ ჩანს (ბმულები რჩება) */
@@ -723,7 +748,7 @@ main {
   font: inherit;
   font-weight: 700;
   border: 0;
-  border-radius: 999px;
+  border-radius: 0.75rem;
   cursor: pointer;
   transition:
     transform 0.15s ease,
