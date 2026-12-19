@@ -461,8 +461,9 @@ main :is(p, td, blockquote) a:not([class]),
   border-radius: 0.65rem;
 }
 
+/* ვიწრო ტელეფონზე ღილაკი ზოლში აღარ ეტევა (იგივე ბმული გვერდზეც არის) */
 @media (max-width: 29.99rem) {
-  .header-cta {
+  .header-actions .header-cta {
     display: none;
   }
 }
