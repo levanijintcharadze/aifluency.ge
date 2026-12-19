@@ -21,14 +21,14 @@
 :root {
   --font-sans: 'FiraGO', 'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', system-ui, sans-serif;
 
-  /* ბრენდის ფერები (პალიტრა „ქვევრი“: თიხა, ფირუზი და ზაფრანა) */
-  --brand-primary: #b5482a; /* მთავარი (თიხა): ბმულები, ღილაკები, ბრენდი. ფონზე 5.0:1, მელანთან 3.0:1 */
-  --brand-primary-strong: #8f3720; /* ბმული hover-ზე. ფონზე 7.2:1 */
-  --brand-teal: #0e5e63; /* მეორადი (ფირუზი): კლავიატურის ფოკუსის ჩარჩო. ფონზე 7.0:1 */
-  --brand-ink: #2b1d17; /* მელანი: სათაურები და ტექსტი. ფონზე 15.2:1 */
-  --brand-saffron: #e9a23b; /* აქცენტი (ზაფრანა): მხოლოდ ფონად/დეტალად, ტექსტად არა. მელანი მასზე 7.5:1 */
-  --brand-ground: #fff6ee; /* ფონი */
-  --brand-muted: #6b5a50; /* მეორადი ტექსტი. ფონზე 6.1:1 */
+  /* ბრენდის ფერები (პალიტრა „საფერავი“: ღვინისფერი, ვაზის მწვანე და ოქროსფერი) */
+  --brand-primary: #7e1f3a; /* მთავარი (ღვინისფერი): სათაურები, ბმულები, ღილაკები, ბრენდი. ფონზე 9.1:1 */
+  --brand-primary-strong: #5e1429; /* ბმული hover-ზე. ფონზე 12.1:1 */
+  --brand-secondary: #2f6b4f; /* მეორადი (ვაზის მწვანე): კლავიატურის ფოკუსის ჩარჩო. ფონზე 5.8:1 */
+  --brand-ink: #2a1418; /* მელანი: ტექსტი. ფონზე 16.0:1 */
+  --brand-accent: #e3a62f; /* აქცენტი (ოქროსფერი): მხოლოდ ფონად/დეტალად, ტექსტად არა. მელანი მასზე 8.1:1 */
+  --brand-ground: #fbf5ef; /* ფონი */
+  --brand-muted: #6e5558; /* მეორადი ტექსტი. ფონზე 6.3:1 */
 
   /* ლოგო ჯერჯერობით ძველი ფერებით რჩება (ცისფერი და ქარვა) */
   --logo-bg: #1f5fbf;
@@ -40,11 +40,11 @@
   --color-muted: var(--brand-muted);
   --color-accent: var(--brand-primary);
   --color-accent-strong: var(--brand-primary-strong);
-  --color-focus: var(--brand-teal);
+  --color-focus: var(--brand-secondary);
   --color-heading: var(--brand-primary);
-  --color-highlight: var(--brand-saffron);
+  --color-highlight: var(--brand-accent);
   --color-on-highlight: var(--brand-ink);
-  --color-border: #ecdccf;
+  --color-border: #ecdfd8;
 
   --radius: 1.25rem;
   --space: 1rem;
@@ -86,7 +86,7 @@ body {
   --frost-fill-clear: rgb(255 255 255 / 0.45);
   /* არჩეული პუნქტის ნათელი ფონი მინის შიგნით */
   --frost-lens: rgb(255 255 255 / 0.85);
-  --frost-hover: rgb(43 29 23 / 0.06);
+  --frost-hover: rgb(42 20 24 / 0.06);
   /* მქრქალი მინა: ძლიერი ბუნდოვნება, თითქმის უცვლელი ფერი, სიკაშკაშის აწევის გარეშე */
   --frost-filter: blur(20px) saturate(140%);
   --frost-filter-clear: blur(12px) saturate(130%);
@@ -94,22 +94,22 @@ body {
   --frost-border: rgb(255 255 255 / 0.8);
   --frost-highlight: inset 0 1px 0 rgb(255 255 255 / 0.6);
   /* header-ის ქვედა ხაზი: ღია ფონზე თეთრი კიდე არ ჩანს, ამიტომ მელნის ფერისაა */
-  --header-line: rgb(43 29 23 / 0.1);
+  --header-line: rgb(42 20 24 / 0.1);
   /* header-ის ზოლი უფრო მკვრივია, რომ ქვეშ გამავალი ტექსტი ნავიგაციას არ ეჯიბრებოდეს */
   --header-fill: rgb(255 255 255 / 0.72);
-  --frost-shadow: 0 10px 30px rgb(43 29 23 / 0.08), 0 1px 2px rgb(43 29 23 / 0.06);
-  --frost-shadow-small: 0 4px 14px rgb(43 29 23 / 0.08), 0 1px 2px rgb(43 29 23 / 0.05);
-  --frost-shadow-overlay: 0 18px 50px rgb(43 29 23 / 0.18), 0 2px 6px rgb(43 29 23 / 0.06);
+  --frost-shadow: 0 10px 30px rgb(42 20 24 / 0.08), 0 1px 2px rgb(42 20 24 / 0.06);
+  --frost-shadow-small: 0 4px 14px rgb(42 20 24 / 0.08), 0 1px 2px rgb(42 20 24 / 0.05);
+  --frost-shadow-overlay: 0 18px 50px rgb(42 20 24 / 0.18), 0 2px 6px rgb(42 20 24 / 0.06);
 
   /* ბარათები: მქრქალი მინის პანელები, კითხვისთვის საკმარისად მკვრივი ფონით */
   --panel-bg: rgb(255 255 255 / 0.62);
   --panel-filter: blur(16px) saturate(130%);
-  --panel-shadow: 0 1px 2px rgb(43 29 23 / 0.05), 0 8px 24px -10px rgb(43 29 23 / 0.12);
-  --panel-shadow-hover: 0 16px 36px -12px rgb(43 29 23 / 0.24);
+  --panel-shadow: 0 1px 2px rgb(42 20 24 / 0.05), 0 8px 24px -10px rgb(42 20 24 / 0.12);
+  --panel-shadow-hover: 0 16px 36px -12px rgb(42 20 24 / 0.24);
 
-  --blob-primary: rgb(181 72 42 / 0.18);
-  --blob-saffron: rgb(233 162 59 / 0.22);
-  --blob-teal: rgb(14 94 99 / 0.12);
+  --blob-primary: rgb(126 31 58 / 0.14);
+  --blob-accent: rgb(227 166 47 / 0.2);
+  --blob-secondary: rgb(47 107 79 / 0.12);
 }
 
 /*
@@ -122,17 +122,17 @@ body {
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --color-bg: #1c1411;
-  --color-surface: #2a1e19;
-  --color-text: #f6ece4;
-  --color-muted: #c4b2a6;
-  --color-accent: #ff9a7a;
-  --color-accent-strong: #ffc0a8;
-  --color-focus: #5fc4c0;
-  --color-heading: #ff9a7a;
-  --color-border: #3d2c24;
-  --frost-fill: rgb(42 30 25 / 0.55);
-  --frost-fill-thick: rgb(42 30 25 / 0.86);
+  --color-bg: #1a1012;
+  --color-surface: #2a1a1e;
+  --color-text: #f6ebec;
+  --color-muted: #c7b0b5;
+  --color-accent: #f08fa8;
+  --color-accent-strong: #ffc2d1;
+  --color-focus: #7fcca3;
+  --color-heading: #f08fa8;
+  --color-border: #3e2a2f;
+  --frost-fill: rgb(42 26 30 / 0.55);
+  --frost-fill-thick: rgb(42 26 30 / 0.86);
   --frost-fill-clear: rgb(255 255 255 / 0.06);
   --frost-lens: rgb(255 255 255 / 0.13);
   --frost-hover: rgb(255 255 255 / 0.07);
@@ -141,32 +141,32 @@ body {
   --frost-border: rgb(255 255 255 / 0.1);
   --frost-highlight: inset 0 1px 0 rgb(255 255 255 / 0.07);
   --header-line: rgb(255 255 255 / 0.1);
-  --header-fill: rgb(42 30 25 / 0.78);
+  --header-fill: rgb(42 26 30 / 0.78);
   --frost-shadow: 0 12px 32px rgb(0 0 0 / 0.4), 0 1px 2px rgb(0 0 0 / 0.3);
   --frost-shadow-small: 0 4px 14px rgb(0 0 0 / 0.35), 0 1px 2px rgb(0 0 0 / 0.25);
   --frost-shadow-overlay: 0 20px 52px rgb(0 0 0 / 0.6), 0 2px 8px rgb(0 0 0 / 0.3);
-  --panel-bg: rgb(42 30 25 / 0.6);
+  --panel-bg: rgb(42 26 30 / 0.6);
   --panel-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 8px 24px -10px rgb(0 0 0 / 0.45);
   --panel-shadow-hover: 0 16px 36px -12px rgb(0 0 0 / 0.6);
-  --blob-primary: rgb(181 72 42 / 0.3);
-  --blob-saffron: rgb(233 162 59 / 0.12);
-  --blob-teal: rgb(95 196 192 / 0.1);
+  --blob-primary: rgb(240 143 168 / 0.16);
+  --blob-accent: rgb(227 166 47 / 0.1);
+  --blob-secondary: rgb(127 204 163 / 0.08);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
-    --color-bg: #1c1411;
-    --color-surface: #2a1e19;
-    --color-text: #f6ece4;
-    --color-muted: #c4b2a6;
-    --color-accent: #ff9a7a;
-    --color-accent-strong: #ffc0a8;
-    --color-focus: #5fc4c0;
-    --color-heading: #ff9a7a;
-    --color-border: #3d2c24;
-    --frost-fill: rgb(42 30 25 / 0.55);
-    --frost-fill-thick: rgb(42 30 25 / 0.86);
+    --color-bg: #1a1012;
+    --color-surface: #2a1a1e;
+    --color-text: #f6ebec;
+    --color-muted: #c7b0b5;
+    --color-accent: #f08fa8;
+    --color-accent-strong: #ffc2d1;
+    --color-focus: #7fcca3;
+    --color-heading: #f08fa8;
+    --color-border: #3e2a2f;
+    --frost-fill: rgb(42 26 30 / 0.55);
+    --frost-fill-thick: rgb(42 26 30 / 0.86);
     --frost-fill-clear: rgb(255 255 255 / 0.06);
     --frost-lens: rgb(255 255 255 / 0.13);
     --frost-hover: rgb(255 255 255 / 0.07);
@@ -175,16 +175,16 @@ body {
     --frost-border: rgb(255 255 255 / 0.1);
     --frost-highlight: inset 0 1px 0 rgb(255 255 255 / 0.07);
     --header-line: rgb(255 255 255 / 0.1);
-    --header-fill: rgb(42 30 25 / 0.78);
+    --header-fill: rgb(42 26 30 / 0.78);
     --frost-shadow: 0 12px 32px rgb(0 0 0 / 0.4), 0 1px 2px rgb(0 0 0 / 0.3);
     --frost-shadow-small: 0 4px 14px rgb(0 0 0 / 0.35), 0 1px 2px rgb(0 0 0 / 0.25);
     --frost-shadow-overlay: 0 20px 52px rgb(0 0 0 / 0.6), 0 2px 8px rgb(0 0 0 / 0.3);
-    --panel-bg: rgb(42 30 25 / 0.6);
+    --panel-bg: rgb(42 26 30 / 0.6);
     --panel-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 8px 24px -10px rgb(0 0 0 / 0.45);
     --panel-shadow-hover: 0 16px 36px -12px rgb(0 0 0 / 0.6);
-    --blob-primary: rgb(181 72 42 / 0.3);
-    --blob-saffron: rgb(233 162 59 / 0.12);
-    --blob-teal: rgb(95 196 192 / 0.1);
+    --blob-primary: rgb(240 143 168 / 0.16);
+    --blob-accent: rgb(227 166 47 / 0.1);
+    --blob-secondary: rgb(127 204 163 / 0.08);
   }
 }
 
@@ -196,8 +196,8 @@ body::before {
   pointer-events: none;
   background:
     radial-gradient(40rem 30rem at 8% 0%, var(--blob-primary), transparent 70%),
-    radial-gradient(32rem 26rem at 95% 35%, var(--blob-saffron), transparent 70%),
-    radial-gradient(36rem 28rem at 30% 100%, var(--blob-teal), transparent 70%);
+    radial-gradient(32rem 26rem at 95% 35%, var(--blob-accent), transparent 70%),
+    radial-gradient(36rem 28rem at 30% 100%, var(--blob-secondary), transparent 70%);
 }
 
 /*
@@ -268,8 +268,7 @@ svg {
 }
 
 /*
- * ბმულები ხაზგასმის გარეშე. ღია თემაში თიხისფერი ტექსტის ფერიდან 3:1-ით განსხვავდება;
- * მუქ თემაში ეს სხვაობა ნაკლებია, ამიტომ ტექსტის შიგნით ბმულები მუქია (იხ. .prose a),
+ * ბმულები ხაზგასმის გარეშე. ღია თემაში ღვინისფერი ტექსტის მუქი ფერისგან ცოტათი განსხვავდება, ამიტომ ტექსტის შიგნით ბმულები მუქია (იხ. .prose a),
  * რომ მხოლოდ ფერზე არ იყოს დამოკიდებული.
  */
 a {
@@ -288,7 +287,7 @@ a:not([class]):hover {
   outline-offset: 2px;
 }
 
-/* სათაურები თიხისფერია (ფონზე 5.0:1; მუქ თემაში ღია თიხისფერი, 8.8:1) */
+/* სათაურები ღვინისფერია (ფონზე 9.1:1; მუქ თემაში ღია ვარდისფერ-ღვინისფერი, 8.2:1) */
 h1,
 h2,
 h3,
@@ -440,7 +439,7 @@ main :is(p, td, blockquote) a:not([class]),
   background-color: var(--frost-hover);
 }
 
-/* მიმდინარე გვერდი: თიხისფერი ტექსტი ღია თიხისფერ ფონზე */
+/* მიმდინარე გვერდი: ღვინისფერი ტექსტი ღია ღვინისფერ ფონზე */
 .site-nav a[aria-current='page'] {
   color: var(--color-accent);
   background-color: color-mix(in srgb, var(--color-accent) 6%, transparent);
@@ -491,7 +490,7 @@ main :is(p, td, blockquote) a:not([class]),
     color 0.15s ease;
 }
 
-/* მრგვალი ღილაკები თხელი კიდით: hover-ზე კიდე და ხატულა თიხისფერდება */
+/* მრგვალი ღილაკები თხელი კიდით: hover-ზე კიდე და ხატულა ღვინისფერდება */
 .icon-button:hover {
   color: var(--color-accent);
   border-color: var(--color-accent);
@@ -756,13 +755,13 @@ main {
     filter 0.15s ease;
 }
 
-/* მთავარი ღილაკი: ერთფეროვანი თიხისფერი, რბილი ჩრდილით, ანარეკლის გარეშე */
+/* მთავარი ღილაკი: ერთფეროვანი ღვინისფერი, რბილი ჩრდილით, ანარეკლის გარეშე */
 .button-primary {
   color: #ffffff;
   background-color: var(--brand-primary);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.18),
-    0 6px 16px -6px rgb(181 72 42 / 0.5);
+    0 6px 16px -6px rgb(126 31 58 / 0.5);
 }
 
 .button-secondary {

@@ -52,9 +52,9 @@ const topics: { tag: string; title: string; text: string; href?: string }[] = [
 
 // მარჯვენა პანელი: მზა ჩეკლისტები, საიდანაც სწრაფად შეიძლება დაწყება
 const quickStart = [
-  { label: 'AI-ის პასუხის შემოწმება', href: '/checklists/ai-pasuxis-shemowmeba/', tone: 'clay' },
-  { label: 'პირადი მონაცემები ჩატბოტში', href: '/checklists/chatbotshi-piradi-monacemebi/', tone: 'teal' },
-  { label: 'საეჭვო შეტყობინება ან ზარი', href: '/checklists/saechvo-shetyobineba-an-zari/', tone: 'saffron' },
+  { label: 'AI-ის პასუხის შემოწმება', href: '/checklists/ai-pasuxis-shemowmeba/', tone: 'primary' },
+  { label: 'პირადი მონაცემები ჩატბოტში', href: '/checklists/chatbotshi-piradi-monacemebi/', tone: 'secondary' },
+  { label: 'საეჭვო შეტყობინება ან ზარი', href: '/checklists/saechvo-shetyobineba-an-zari/', tone: 'accent' },
 ];
 ---
 
@@ -152,7 +152,7 @@ const quickStart = [
     font-size: 0.9rem;
     font-weight: 700;
     color: var(--brand-ink);
-    background: var(--brand-saffron);
+    background: var(--brand-accent);
     border-radius: 999px;
   }
 
@@ -185,7 +185,7 @@ const quickStart = [
     padding-inline: 1.4rem;
   }
 
-  /* მეორადი ღილაკი: ფირუზისფერი კონტური */
+  /* მეორადი ღილაკი: მწვანე კონტური */
   .button-outline {
     color: var(--color-focus);
     background: transparent;
@@ -266,16 +266,16 @@ const quickStart = [
     border-radius: 0.3rem;
   }
 
-  .quick-dot-clay {
+  .quick-dot-primary {
     background: var(--brand-primary);
   }
 
-  .quick-dot-teal {
-    background: var(--brand-teal);
+  .quick-dot-secondary {
+    background: var(--brand-secondary);
   }
 
-  .quick-dot-saffron {
-    background: var(--brand-saffron);
+  .quick-dot-accent {
+    background: var(--brand-accent);
   }
 
   .quick-pair {
@@ -289,7 +289,7 @@ const quickStart = [
     font-size: 0.95rem;
   }
 
-  /* ბარათები: ფირუზისფერი იარლიყი, სათაური, აღწერა და ბმული */
+  /* ბარათები: მწვანე იარლიყი, სათაური, აღწერა და ბმული */
   .topics {
     margin-top: 2.5rem;
   }
@@ -338,15 +338,15 @@ const quickStart = [
     font-size: 0.85rem;
     font-weight: 700;
     color: var(--brand-ink);
-    background: var(--brand-saffron);
+    background: var(--brand-accent);
     border-radius: 999px;
   }
 
-  /* შეხსენება: მუქი ზოლი ზაფრანისფერი ნიშნით (მუქ თემაში ზედაპირის ფერისაა) */
+  /* შეხსენება: მუქი ზოლი ოქროსფერი ნიშნით (მუქ თემაში ზედაპირის ფერისაა) */
   .reminder {
     --reminder-bg: var(--brand-ink);
     --reminder-text: #ffffff;
-    --reminder-link: #ffc0a8;
+    --reminder-link: #ffc2d1;
 
     display: flex;
     align-items: center;
@@ -359,13 +359,13 @@ const quickStart = [
   }
 
   :global(:root[data-theme='dark']) .reminder {
-    --reminder-bg: #3a2a22;
+    --reminder-bg: #3a242a;
     --reminder-text: var(--color-text);
   }
 
   @media (prefers-color-scheme: dark) {
     :global(:root:not([data-theme])) .reminder {
-      --reminder-bg: #3a2a22;
+      --reminder-bg: #3a242a;
       --reminder-text: var(--color-text);
     }
   }
@@ -384,7 +384,7 @@ const quickStart = [
     height: 2rem;
     font-weight: 700;
     color: var(--brand-ink);
-    background: var(--brand-saffron);
+    background: var(--brand-accent);
     border-radius: 50%;
   }
 
