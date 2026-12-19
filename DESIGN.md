@@ -101,15 +101,15 @@ components:
 
 AI Fluency looks out onto a complicated subject through clear glass: calm, honest, nothing hidden. The page is a soft morning ground lit by diffuse pools of light, clay, saffron and a little teal, that drift behind everything. Over that light sits frosted glass: soft, blurred, slightly translucent white panels with a plain light edge. The header capsule, buttons, the theme menu, the glossary letters, the consent banner and cards are all frosted. Long reading text sits on the plain ground, in one Georgian sans, at a comfortable measure.
 
-The system is low-density and quiet. There is one typeface (FiraGO), two weights, two interactive colors (clay for actions, teal for links), and one warm accent that never carries text. Capsule shapes and generous rounding make it soft and approachable for readers who aren't technical. The frosted glass is the signature: quiet and matte, with no shine, coloured rims or refraction.
+The system is low-density and quiet. There is one typeface (FiraGO), two weights, one interactive color (clay), a teal focus ring, and one warm accent that never carries text. Capsule shapes and generous rounding make it soft and approachable for readers who aren't technical. The frosted glass is the signature: quiet and matte, with no shine, coloured rims or refraction.
 
-Both themes are first-class. Dark mode swaps the ground to a deep warm brown, lightens the link teal, and darkens the glass. It's a full counterpart, not an inverted afterthought.
+Both themes are first-class. Dark mode swaps the ground to a deep warm brown, lightens the link clay, and darkens the glass. It's a full counterpart, not an inverted afterthought.
 
 **Key Characteristics:**
 - Frosted-glass panels (header capsule, buttons, menus, banner, cards) over soft, fixed radial blobs of clay, saffron and teal.
 - One family, FiraGO, in Regular and Bold, self-hosted with a Georgian–Latin subset.
 - Long reading text capped at 70ch on the plain ground.
-- Clay marks actions (buttons), teal marks links and focus; saffron is decoration only.
+- Clay is the interactive color (links and buttons, no underlines); teal is the focus ring; saffron is decoration only.
 - Light and dark themes are equally complete; transparency degrades to solid surfaces.
 
 ## Colors
@@ -117,8 +117,8 @@ Both themes are first-class. Dark mode swaps the ground to a deep warm brown, li
 A warm Georgian palette ("ქვევრი", the qvevri): terracotta clay and deep teal, warmed by a saffron spark.
 
 ### Primary
-- **Clay** (`clay`): the primary button, the brand kicker on share images and the browser theme color. It reads at 5.4:1 with white text and 5.0:1 on Warm Ground. The primary button fill stays Clay in both themes.
-- **Qvevri Teal** (`qvevri-teal`): every link, the focus ring, the current nav item and the active contents entry. It reads at 7.0:1 on Warm Ground. In dark mode this role passes to **Night Teal** (`night-teal`), 8.8:1 on Night Ground.
+- **Clay** (`clay`): every link, the primary button, the current nav item, the active contents entry, the brand kicker and the browser theme color. It reads at 5.0:1 on Warm Ground and 5.4:1 with white text, and differs from Deep Ink by 3.0:1. Links are never underlined; on hover a plain link darkens to **Clay Strong** (`#8f3720`, 7.2:1). Links inside running text are bold, so they don't depend on color alone. In dark mode links become a light clay (`#ff9a7a`, 8.8:1 on Night Ground). The primary button fill stays Clay in both themes.
+- **Qvevri Teal** (`qvevri-teal`): the keyboard focus ring only, so focus never blends into a Clay button. In dark mode it becomes **Night Teal** (`night-teal`).
 
 ### Tertiary
 - **Saffron** (`saffron`): highlights and the warm background blob. Detail and background only. It can never be text or an icon on a light surface; Deep Ink on Saffron reads at 7.5:1.
@@ -137,7 +137,7 @@ A warm Georgian palette ("ქვევრი", the qvevri): terracotta clay and 
 ### Named Rules
 **The Saffron Never Speaks Rule.** Saffron is light, not language. It appears as a highlight fill and a background glow, never as text, icons, links or a button fill.
 
-**The Two Hands Rule.** Clay means "do this" (buttons); Teal means "go there" (links, focus, current page). Don't spend either on decoration or headings.
+**The One Clay Rule.** Clay means "you can act on this": links, buttons and the current page. Don't spend it on decoration or headings (the kicker is the single brand exception). Links carry no underline; bold weight marks them inside running text.
 
 ## Typography
 
@@ -197,11 +197,11 @@ Soft and approachable: bold label, comfortable 2.75rem touch height.
 - **Shape:** capsule (999px), 0.5rem × 1.35rem padding, no border.
 - **Primary:** a flat Clay fill with a faint top highlight and a soft Clay shadow below. No sheen. White bold text stays above 5:1.
 - **Secondary:** clear frosted glass with the light edge and ink text.
-- **Hover:** brightness 1.06. **Press:** scale 0.97 (0.15s). **Focus:** the global 3px Teal outline at 2px offset.
+- **Hover:** brightness 1.06. **Press:** scale 0.97 (0.15s). **Focus:** the global 3px Qvevri Teal outline at 2px offset.
 - **Link button:** text-styled button (underlined, accent color) for in-text actions like reopening cookie settings.
 
 ### Icon Buttons
-Circular 2.75rem targets in the header bar with a 1px Sand Border outline and no fill, so there is no glass on glass. Hover turns the outline and icon Teal. An open theme trigger keeps the Teal outline on a faint tint (`--frost-hover`). 1.1rem icons (Font Awesome Free, GitHub from Simple Icons) inherit text color. Used for GitHub, the theme toggle (sun, moon, half circle) and the mobile menu (bars ↔ ×).
+Circular 2.75rem targets in the header bar with a 1px Sand Border outline and no fill, so there is no glass on glass. Hover turns the outline and icon Clay. An open theme trigger keeps the Teal outline on a faint tint (`--frost-hover`). 1.1rem icons (Font Awesome Free, GitHub from Simple Icons) inherit text color. Used for GitHub, the theme toggle (sun, moon, half circle) and the mobile menu (bars ↔ ×).
 
 ### Chips (Tags)
 - **Style:** pill outline, 1px Sand Border border, 0.85rem text, no fill.
@@ -216,7 +216,7 @@ Circular 2.75rem targets in the header bar with a 1px Sand Border outline and no
 
 ### Navigation
 - **Header:** a full-width frosted-glass bar (regular strength) that stays fixed at the top while the page scrolls, like dotnetdevs.io. Content scrolling under it blurs through. It has a 1px bottom line (`--header-line`) and gains the Frost shadow once the page is scrolled (`.is-scrolled`). Inside the 64rem container: the logo (36px mark plus bold 1.2rem "AI Fluency", which links home) on the left, the nav and round icon buttons on the right. There is no separate home link.
-- **Links:** 2.75rem-tall bold tabs with a 0.75rem radius, Warm Muted, no underline. Hover shows a faint tint and goes to ink. The current page (`aria-current="page"`) is Teal on a light Teal tint.
+- **Links:** 2.75rem-tall bold tabs with a 0.75rem radius, Warm Muted, no underline. Hover shows a faint tint and goes to ink. The current page (`aria-current="page"`) is Clay on a light Clay tint.
 - **Mobile (<60rem):** the menu button opens the bar downward with one row per link. It closes on Escape, on link click, or when the viewport widens. Without JavaScript the nav simply stays visible.
 
 ### Consent Banner
@@ -229,7 +229,7 @@ Terms are grouped by their first Georgian letter. A row of round clear frosted l
 Above the article title: a "სტატიები" link, a muted slash, and the pillar as a tag chip. The meta line under the title carries the updated date and, when sources exist, a link down to them with their count.
 
 ### On This Page
-On pages with two or more sections (articles, about, privacy), a contents list sits in a 12rem column to the right of the reading column. It is shown only at 64rem and wider; narrower screens get no contents list and no sidebar. Entries are 0.9rem Warm Muted on a 1px border spine; the section being read turns Teal and bold, with a 2px Teal segment on the spine. It is plain, not glass, so reading text never sits beside a floating surface.
+On pages with two or more sections (articles, about, privacy), a contents list sits in a 12rem column to the right of the reading column. It is shown only at 64rem and wider; narrower screens get no contents list and no sidebar. Entries are 0.9rem Warm Muted on a 1px border spine; the section being read turns Clay and bold, with a 2px Clay segment on the spine. It is plain, not glass, so reading text never sits beside a floating surface.
 
 ## Do's and Don'ts
 

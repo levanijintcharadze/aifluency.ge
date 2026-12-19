@@ -22,8 +22,9 @@
   --font-sans: 'FiraGO', 'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', system-ui, sans-serif;
 
   /* ბრენდის ფერები (პალიტრა „ქვევრი“: თიხა, ფირუზი და ზაფრანა) */
-  --brand-primary: #b5482a; /* მთავარი (თიხა): ღილაკები, ბრენდი. თეთრზე 5.4:1 */
-  --brand-teal: #0e5e63; /* მეორადი (ფირუზი): ბმულები, ფოკუსი, აქტიური პუნქტი. ფონზე 7.0:1 */
+  --brand-primary: #b5482a; /* მთავარი (თიხა): ბმულები, ღილაკები, ბრენდი. ფონზე 5.0:1, მელანთან 3.0:1 */
+  --brand-primary-strong: #8f3720; /* ბმული hover-ზე. ფონზე 7.2:1 */
+  --brand-teal: #0e5e63; /* მეორადი (ფირუზი): კლავიატურის ფოკუსის ჩარჩო. ფონზე 7.0:1 */
   --brand-ink: #2b1d17; /* მელანი: სათაურები და ტექსტი. ფონზე 15.2:1 */
   --brand-saffron: #e9a23b; /* აქცენტი (ზაფრანა): მხოლოდ ფონად/დეტალად, ტექსტად არა. მელანი მასზე 7.5:1 */
   --brand-ground: #fff6ee; /* ფონი */
@@ -37,7 +38,9 @@
   --color-surface: #ffffff;
   --color-text: var(--brand-ink);
   --color-muted: var(--brand-muted);
-  --color-accent: var(--brand-teal);
+  --color-accent: var(--brand-primary);
+  --color-accent-strong: var(--brand-primary-strong);
+  --color-focus: var(--brand-teal);
   --color-highlight: var(--brand-saffron);
   --color-on-highlight: var(--brand-ink);
   --color-border: #ecdccf;
@@ -122,7 +125,9 @@ body {
   --color-surface: #2a1e19;
   --color-text: #f6ece4;
   --color-muted: #c4b2a6;
-  --color-accent: #5fc4c0;
+  --color-accent: #ff9a7a;
+  --color-accent-strong: #ffc0a8;
+  --color-focus: #5fc4c0;
   --color-border: #3d2c24;
   --frost-fill: rgb(42 30 25 / 0.55);
   --frost-fill-thick: rgb(42 30 25 / 0.86);
@@ -153,7 +158,9 @@ body {
     --color-surface: #2a1e19;
     --color-text: #f6ece4;
     --color-muted: #c4b2a6;
-    --color-accent: #5fc4c0;
+    --color-accent: #ff9a7a;
+    --color-accent-strong: #ffc0a8;
+    --color-focus: #5fc4c0;
     --color-border: #3d2c24;
     --frost-fill: rgb(42 30 25 / 0.55);
     --frost-fill-thick: rgb(42 30 25 / 0.86);
@@ -257,13 +264,24 @@ svg {
   height: auto;
 }
 
+/*
+ * ბმულები ხაზგასმის გარეშე. ღია თემაში თიხისფერი ტექსტის ფერიდან 3:1-ით განსხვავდება;
+ * მუქ თემაში ეს სხვაობა ნაკლებია, ამიტომ ტექსტის შიგნით ბმულები მუქია (იხ. .prose a),
+ * რომ მხოლოდ ფერზე არ იყოს დამოკიდებული.
+ */
 a {
   color: var(--color-accent);
-  text-underline-offset: 0.2em;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+/* მხოლოდ ჩვეულებრივი ბმულები: კლასიანი ბმულები (ღილაკები, ბარათები, მენიუ) თავის ფერს ინარჩუნებენ */
+a:not([class]):hover {
+  color: var(--color-accent-strong);
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-accent);
+  outline: 3px solid var(--color-focus);
   outline-offset: 2px;
 }
 
@@ -286,6 +304,12 @@ h1 {
 
 .prose {
   max-width: var(--measure);
+}
+
+/* ტექსტის შიგნით ბმული მუქია: ხაზგასმის გარეშეც ფერის გარდა ნიშანი აქვს */
+main :is(p, td, blockquote) a:not([class]),
+.prose li a:not([class]) {
+  font-weight: 700;
 }
 
 /* სტატიებში ციტატის ბლოკი: მაგალითად, მზა პრომპტი */
@@ -393,10 +417,10 @@ h1 {
   background-color: var(--frost-hover);
 }
 
-/* მიმდინარე გვერდი: ცისფერი ტექსტი ღია ცისფერ ფონზე */
+/* მიმდინარე გვერდი: თიხისფერი ტექსტი ღია თიხისფერ ფონზე */
 .site-nav a[aria-current='page'] {
   color: var(--color-accent);
-  background-color: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  background-color: color-mix(in srgb, var(--color-accent) 6%, transparent);
 }
 
 .header-actions {
@@ -428,7 +452,7 @@ h1 {
     color 0.15s ease;
 }
 
-/* მრგვალი ღილაკები თხელი კიდით: hover-ზე კიდე და ხატულა ცისფერდება */
+/* მრგვალი ღილაკები თხელი კიდით: hover-ზე კიდე და ხატულა თიხისფერდება */
 .icon-button:hover {
   color: var(--color-accent);
   border-color: var(--color-accent);
@@ -544,7 +568,7 @@ h1 {
 }
 
 .theme-menu button[aria-checked='true']:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
 
@@ -693,7 +717,7 @@ main {
     filter 0.15s ease;
 }
 
-/* მთავარი ღილაკი: ერთფეროვანი ცისფერი, რბილი ჩრდილით, ანარეკლის გარეშე */
+/* მთავარი ღილაკი: ერთფეროვანი თიხისფერი, რბილი ჩრდილით, ანარეკლის გარეშე */
 .button-primary {
   color: #ffffff;
   background-color: var(--brand-primary);
@@ -718,8 +742,7 @@ main {
   padding: 0;
   font: inherit;
   color: var(--color-accent);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+  text-decoration: none;
   background: none;
   border: 0;
   cursor: pointer;
