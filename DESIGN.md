@@ -1,20 +1,23 @@
 ---
 name: AI Fluency
-description: Calm, sourced Georgian explanations of AI, on soft frosted-glass panels over sky-and-amber light.
+description: Calm, sourced Georgian explanations of AI, on soft frosted-glass panels over warm clay-and-saffron light.
 colors:
-  sky-blue: "#1f5fbf"
-  deep-ink: "#0f2a4d"
-  amber-dot: "#f2a93b"
-  morning-ground: "#f5f8fc"
-  slate-muted: "#5a6578"
+  clay: "#b5482a"
+  qvevri-teal: "#0e5e63"
+  saffron: "#e9a23b"
+  deep-ink: "#2b1d17"
+  warm-ground: "#fff6ee"
+  warm-muted: "#6b5a50"
   paper-white: "#ffffff"
-  mist-border: "#dde3ec"
-  night-ground: "#0b1a2e"
-  night-surface: "#12243b"
-  night-text: "#e8eef6"
-  night-muted: "#a7b3c4"
-  night-sky: "#82b1ff"
-  night-border: "#24395a"
+  sand-border: "#ecdccf"
+  night-ground: "#1c1411"
+  night-surface: "#2a1e19"
+  night-text: "#f6ece4"
+  night-muted: "#c4b2a6"
+  night-teal: "#5fc4c0"
+  night-border: "#3d2c24"
+  logo-blue: "#1f5fbf"
+  logo-amber: "#f2a93b"
 typography:
   display:
     fontFamily: "FiraGO, 'Noto Sans Georgian', 'BPG Arial', Sylfaen, system-ui, sans-serif"
@@ -57,7 +60,7 @@ spacing:
   container: "64rem"
 components:
   button-primary:
-    backgroundColor: "{colors.sky-blue}"
+    backgroundColor: "{colors.clay}"
     textColor: "{colors.paper-white}"
     typography: "{typography.body}"
     rounded: "{rounded.button}"
@@ -96,41 +99,45 @@ components:
 
 **Creative North Star: "The Clear Window"**
 
-AI Fluency looks out onto a complicated subject through clear glass: calm, honest, nothing hidden. The page is a soft morning ground lit by two diffuse pools of light, sky blue and amber, that drift behind everything. Over that light sits frosted glass: soft, blurred, slightly translucent white panels with a plain light edge. The header capsule, buttons, the theme menu, the glossary letters, the consent banner and cards are all frosted. Long reading text sits on the plain ground, in one Georgian sans, at a comfortable measure.
+AI Fluency looks out onto a complicated subject through clear glass: calm, honest, nothing hidden. The page is a soft morning ground lit by diffuse pools of light, clay, saffron and a little teal, that drift behind everything. Over that light sits frosted glass: soft, blurred, slightly translucent white panels with a plain light edge. The header capsule, buttons, the theme menu, the glossary letters, the consent banner and cards are all frosted. Long reading text sits on the plain ground, in one Georgian sans, at a comfortable measure.
 
-The system is low-density and quiet. There is one typeface (FiraGO), two weights, one interactive color, and one warm accent that never carries text. Capsule shapes and generous rounding make it soft and approachable for readers who aren't technical. The frosted glass is the signature: quiet and matte, with no shine, coloured rims or refraction.
+The system is low-density and quiet. There is one typeface (FiraGO), two weights, two interactive colors (clay for actions, teal for links), and one warm accent that never carries text. Capsule shapes and generous rounding make it soft and approachable for readers who aren't technical. The frosted glass is the signature: quiet and matte, with no shine, coloured rims or refraction.
 
-Both themes are first-class. Dark mode swaps the ground to night blue, lightens the interactive blue, and darkens the glass. It's a full counterpart, not an inverted afterthought.
+Both themes are first-class. Dark mode swaps the ground to a deep warm brown, lightens the link teal, and darkens the glass. It's a full counterpart, not an inverted afterthought.
 
 **Key Characteristics:**
-- Frosted-glass panels (header capsule, buttons, menus, banner, cards) over soft, fixed radial blobs of blue and amber.
+- Frosted-glass panels (header capsule, buttons, menus, banner, cards) over soft, fixed radial blobs of clay, saffron and teal.
 - One family, FiraGO, in Regular and Bold, self-hosted with a Georgian–Latin subset.
 - Long reading text capped at 70ch on the plain ground.
-- Sky blue is the only interactive color; amber is decoration only.
+- Clay marks actions (buttons), teal marks links and focus; saffron is decoration only.
 - Light and dark themes are equally complete; transparency degrades to solid surfaces.
 
 ## Colors
 
-A cool sky-and-ink palette warmed by a single amber spark ("ცისფერი და ქარვა", sky and amber).
+A warm Georgian palette ("ქვევრი", the qvevri): terracotta clay and deep teal, warmed by a saffron spark.
 
 ### Primary
-- **Sky Blue** (`sky-blue`): every link, the primary button, the focus ring, the logo tile and the browser theme color. It reads at 6.1:1 on white. In dark mode the interactive role passes to **Night Sky** (`night-sky`) so links stay legible on night blue; the primary button fill stays Sky Blue in both themes.
+- **Clay** (`clay`): the primary button, the brand kicker on share images and the browser theme color. It reads at 5.4:1 with white text and 5.0:1 on Warm Ground. The primary button fill stays Clay in both themes.
+- **Qvevri Teal** (`qvevri-teal`): every link, the focus ring, the current nav item and the active contents entry. It reads at 7.0:1 on Warm Ground. In dark mode this role passes to **Night Teal** (`night-teal`), 8.8:1 on Night Ground.
 
 ### Tertiary
-- **Amber Dot** (`amber-dot`): the dot on the logo's „ა“ and the warm background blob. Detail and background only. At 2.0:1 on white it can never be text or an icon on a light surface.
+- **Saffron** (`saffron`): highlights and the warm background blob. Detail and background only. It can never be text or an icon on a light surface; Deep Ink on Saffron reads at 7.5:1.
+
+### Logo (for now)
+- **Logo Blue / Logo Amber** (`logo-blue`, `logo-amber`): the logo tile and its dot keep the original colors until the logo is redrawn. They live in `--logo-bg` and `--logo-dot` and are used nowhere else.
 
 ### Neutral
-- **Deep Ink** (`deep-ink`): headings and body text in light mode (14.4:1 on white).
-- **Slate Muted** (`slate-muted`): secondary text, metadata, footer, inactive nav links (5.5:1).
-- **Morning Ground** (`morning-ground`): the page background in light mode.
-- **Paper White** (`paper-white`): solid surface, used where glass falls back and as text on Sky Blue.
-- **Mist Border** (`mist-border`): hairlines for the footer rule, tags, card edges and table rows, and the glass rim when glass falls back to a solid surface.
+- **Deep Ink** (`deep-ink`): headings and body text in light mode (15.2:1 on Warm Ground).
+- **Warm Muted** (`warm-muted`): secondary text, metadata, footer, inactive nav links (6.1:1).
+- **Warm Ground** (`warm-ground`): the page background in light mode.
+- **Paper White** (`paper-white`): solid surface, used where glass falls back and as text on Clay.
+- **Sand Border** (`sand-border`): hairlines for the footer rule, tags, card edges and table rows, and the glass rim when glass falls back to a solid surface.
 - **Night Ground / Night Surface / Night Text / Night Muted / Night Border**: the dark-theme counterparts of ground, solid surface, text, secondary text and hairline.
 
 ### Named Rules
-**The Amber Never Speaks Rule.** Amber is light, not language. It appears as the logo dot and a background glow, never as text, icons, links or a button fill.
+**The Saffron Never Speaks Rule.** Saffron is light, not language. It appears as a highlight fill and a background glow, never as text, icons, links or a button fill.
 
-**The One Blue Rule.** Sky Blue means "you can act on this." Don't spend it on decoration, headings or fills that aren't interactive (the logo tile is the single brand exception).
+**The Two Hands Rule.** Clay means "do this" (buttons); Teal means "go there" (links, focus, current page). Don't spend either on decoration or headings.
 
 ## Typography
 
@@ -144,13 +151,13 @@ A cool sky-and-ink palette warmed by a single amber spark ("ცისფერ�
 - **Headline** (700, browser h2 default ≈1.5em, 1.3): section titles inside pages and articles.
 - **Title** (700, 1.15rem, 1.3): card headings and glossary terms.
 - **Body** (400, 1.0625rem, 1.7): all reading text, capped at 70ch. The generous leading accommodates Georgian ascenders and descenders.
-- **Label** (400, 0.95rem): metadata (updated dates), footer and table text, in Slate Muted.
+- **Label** (400, 0.95rem): metadata (updated dates), footer and table text, in Warm Muted.
 - **Tag** (400, 0.85rem): pillar chips.
 
 ### Named Rules
 **The Two Weights Rule.** Only 400 and 700 are loaded. Don't specify 500, 600 or italics; the browser would synthesize them.
 
-**The Bold Is Enough Rule.** Georgian has no case, so emphasis never uses uppercase or letter-spacing. Use weight or Slate Muted for contrast.
+**The Bold Is Enough Rule.** Georgian has no case, so emphasis never uses uppercase or letter-spacing. Use weight or Warm Muted for contrast.
 
 ## Layout
 
@@ -160,24 +167,24 @@ A single centered column: the container is 64rem wide with 1rem side padding, an
 
 Depth comes from one material, frosted glass. Every frosted surface has the same recipe, in `--frost-*` custom properties:
 
-- **Fill:** a translucent white (night blue in dark mode) in one of three strengths. *Regular* (`--frost-fill`, white at 55%) for the header capsule. *Thick* (`--frost-fill-thick`, 82%) for overlays that sit over reading text: the theme menu and consent banner. *Clear* (`--frost-fill-clear`, 45%) for controls on the ground: secondary buttons and glossary letters.
+- **Fill:** a translucent white (deep warm brown in dark mode) in one of three strengths. *Regular* (`--frost-fill`, white at 55%) for the header capsule. *Thick* (`--frost-fill-thick`, 82%) for overlays that sit over reading text: the theme menu and consent banner. *Clear* (`--frost-fill-clear`, 45%) for controls on the ground: secondary buttons and glossary letters.
 - **Backdrop:** a strong, matte blur with almost no colour boost: `blur(20px) saturate(140%)` for regular and thick, `blur(12px) saturate(130%)` for clear. No brightness lift.
 - **Edge:** one plain 1px light line (`--frost-border`, white at 80%), drawn as an inset ring so it never changes a control's size, plus a faint top highlight (`--frost-highlight`). No gradient rim, no sheen, no refraction.
 - **Shadow:** soft and diffuse, so the panel floats without a hard edge.
 
-Behind the glass, three fixed radial blobs (two Sky Blue, one Amber) give the blur something to catch. A blurred fade behind the header strip dissolves content before it reaches the top of the viewport. Cards are frosted panels too (`--panel-bg`, white at 62%, `blur(16px)`), dense enough that their text reads the same as on the ground.
+Behind the glass, three fixed radial blobs (Clay, Saffron and a faint Teal) give the blur something to catch. A blurred fade behind the header strip dissolves content before it reaches the top of the viewport. Cards are frosted panels too (`--panel-bg`, white at 62%, `blur(16px)`), dense enough that their text reads the same as on the ground.
 
 ### Shadow Vocabulary
 - **Frost** (`--frost-shadow`: `0 10px 30px rgb(15 42 77 / 0.08), 0 1px 2px rgb(15 42 77 / 0.06)`): the header capsule.
 - **Frost small** (`--frost-shadow-small`): clear controls, the current-page highlight, the open theme trigger.
 - **Overlay** (`--frost-shadow-overlay`: `0 18px 50px rgb(15 42 77 / 0.18), …`): the theme menu and consent banner, the highest layer.
 - **Panel** (`--panel-shadow`, lifting to `--panel-shadow-hover` with a 2px rise): cards. Only cards in a `.cards` grid, which are links, lift on hover.
-- Dark theme swaps the ink tint for black and the white fill for night blue.
+- Dark theme swaps the ink tint for black and the white fill for deep warm brown.
 
 ### Named Rules
 **The Matte Glass Rule.** Glass here is frosted, never liquid: one flat translucent fill, a strong blur, a plain light edge. No sheen, gradient rims, lens highlights or displacement effects. Don't stack glass on glass: controls inside the header capsule are plain glyphs.
 
-**The Clear Fallback Rule.** Every frosted surface must fall back to a solid surface under `prefers-reduced-transparency: reduce` or without `backdrop-filter` support. The fallback works through the tokens: the fills become `--color-surface`, the blur goes away, and the edge becomes a plain Mist Border hairline. Under reduced transparency the blobs are hidden too. Text contrast must be identical either way.
+**The Clear Fallback Rule.** Every frosted surface must fall back to a solid surface under `prefers-reduced-transparency: reduce` or without `backdrop-filter` support. The fallback works through the tokens: the fills become `--color-surface`, the blur goes away, and the edge becomes a plain Sand Border hairline. Under reduced transparency the blobs are hidden too. Text contrast must be identical either way.
 
 ## Shapes
 
@@ -188,41 +195,41 @@ Soft and friendly. Cards and overlays use a large 1.25rem radius, buttons a gent
 ### Buttons
 Soft and approachable: bold label, comfortable 2.75rem touch height.
 - **Shape:** capsule (999px), 0.5rem × 1.35rem padding, no border.
-- **Primary:** a flat Sky Blue fill with a faint top highlight and a soft Sky Blue shadow below. No sheen. White bold text stays above 5:1.
+- **Primary:** a flat Clay fill with a faint top highlight and a soft Clay shadow below. No sheen. White bold text stays above 5:1.
 - **Secondary:** clear frosted glass with the light edge and ink text.
-- **Hover:** brightness 1.06. **Press:** scale 0.97 (0.15s). **Focus:** the global 3px Sky Blue outline at 2px offset.
+- **Hover:** brightness 1.06. **Press:** scale 0.97 (0.15s). **Focus:** the global 3px Teal outline at 2px offset.
 - **Link button:** text-styled button (underlined, accent color) for in-text actions like reopening cookie settings.
 
 ### Icon Buttons
-Circular 2.75rem targets in the header bar with a 1px Mist Border outline and no fill, so there is no glass on glass. Hover turns the outline and icon Sky Blue. An open theme trigger keeps the Sky Blue outline on a faint tint (`--frost-hover`). 1.1rem icons (Font Awesome Free, GitHub from Simple Icons) inherit text color. Used for GitHub, the theme toggle (sun, moon, half circle) and the mobile menu (bars ↔ ×).
+Circular 2.75rem targets in the header bar with a 1px Sand Border outline and no fill, so there is no glass on glass. Hover turns the outline and icon Teal. An open theme trigger keeps the Teal outline on a faint tint (`--frost-hover`). 1.1rem icons (Font Awesome Free, GitHub from Simple Icons) inherit text color. Used for GitHub, the theme toggle (sun, moon, half circle) and the mobile menu (bars ↔ ×).
 
 ### Chips (Tags)
-- **Style:** pill outline, 1px Mist Border border, 0.85rem text, no fill.
+- **Style:** pill outline, 1px Sand Border border, 0.85rem text, no fill.
 - **Use:** the article's pillar (საფუძვლები, უსაფრთხოება, …). Not interactive.
 
 ### Cards / Containers
 - **Corner Style:** 1.25rem.
-- **Background:** frosted glass: `--panel-bg` (white at 62%, night blue in dark mode) with `blur(16px)`. Solid surface under reduced transparency.
+- **Background:** frosted glass: `--panel-bg` (white at 62%, deep warm brown in dark mode) with `blur(16px)`. Solid surface under reduced transparency.
 - **Shadow Strategy:** Panel at rest. Only link cards in a `.cards` grid lift to Panel hover with a 2px rise (0.2s ease). Summary and overview cards stay still.
-- **Border:** 1px light frosted edge (`--frost-border`); Mist Border in the solid fallback.
+- **Border:** 1px light frosted edge (`--frost-border`); Sand Border in the solid fallback.
 - **Internal Padding:** 1.25rem; heading at Title size with no top margin.
 
 ### Navigation
 - **Header:** a full-width frosted-glass bar (regular strength) that stays fixed at the top while the page scrolls, like dotnetdevs.io. Content scrolling under it blurs through. It has a 1px bottom line (`--header-line`) and gains the Frost shadow once the page is scrolled (`.is-scrolled`). Inside the 64rem container: the logo (36px mark plus bold 1.2rem "AI Fluency", which links home) on the left, the nav and round icon buttons on the right. There is no separate home link.
-- **Links:** 2.75rem-tall bold tabs with a 0.75rem radius, Slate Muted, no underline. Hover shows a faint tint and goes to ink. The current page (`aria-current="page"`) is Sky Blue on a light Sky Blue tint.
+- **Links:** 2.75rem-tall bold tabs with a 0.75rem radius, Warm Muted, no underline. Hover shows a faint tint and goes to ink. The current page (`aria-current="page"`) is Teal on a light Teal tint.
 - **Mobile (<60rem):** the menu button opens the bar downward with one row per link. It closes on Escape, on link click, or when the viewport widens. Without JavaScript the nav simply stays visible.
 
 ### Consent Banner
 A floating frosted-glass panel (thick strength, 1.5rem radius) at the bottom of the viewport (max 38rem, 1rem from the edges), on the Overlay shadow, with a Title-size heading, a short paragraph and a primary/secondary capsule pair.
 
 ### Glossary List
-Terms are grouped by their first Georgian letter. A row of round clear frosted letter buttons (2.75rem, pill, with the light edge) jumps to each group. Each group opens with the letter as a heading over a hairline. Within a group, a definition list: a bold term, its English equivalent in parentheses at regular weight in Slate Muted, then the definition. An optional note follows in smaller muted text.
+Terms are grouped by their first Georgian letter. A row of round clear frosted letter buttons (2.75rem, pill, with the light edge) jumps to each group. Each group opens with the letter as a heading over a hairline. Within a group, a definition list: a bold term, its English equivalent in parentheses at regular weight in Warm Muted, then the definition. An optional note follows in smaller muted text.
 
 ### Article Breadcrumb
 Above the article title: a "სტატიები" link, a muted slash, and the pillar as a tag chip. The meta line under the title carries the updated date and, when sources exist, a link down to them with their count.
 
 ### On This Page
-On pages with two or more sections (articles, about, privacy), a contents list sits in a 12rem column to the right of the reading column. It is shown only at 64rem and wider; narrower screens get no contents list and no sidebar. Entries are 0.9rem Slate Muted on a 1px border spine; the section being read turns Sky Blue and bold, with a 2px Sky Blue segment on the spine. It is plain, not glass, so reading text never sits beside a floating surface.
+On pages with two or more sections (articles, about, privacy), a contents list sits in a 12rem column to the right of the reading column. It is shown only at 64rem and wider; narrower screens get no contents list and no sidebar. Entries are 0.9rem Warm Muted on a 1px border spine; the section being read turns Teal and bold, with a 2px Teal segment on the spine. It is plain, not glass, so reading text never sits beside a floating surface.
 
 ## Do's and Don'ts
 
@@ -235,7 +242,7 @@ On pages with two or more sections (articles, about, privacy), a contents list s
 - **Do** check every new color pairing in both light and dark themes.
 
 ### Don't:
-- **Don't** use Amber for text, icons, links or button fills.
+- **Don't** use Saffron for text, icons, links or button fills.
 - **Don't** use liquid-glass effects (sheen, gradient rims, refraction) or stack glass on glass (controls inside the capsule are plain glyphs).
 - **Don't** introduce a second typeface or weights other than 400 and 700.
 - **Don't** use uppercase or letter-spacing for emphasis.
