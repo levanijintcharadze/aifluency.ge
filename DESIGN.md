@@ -1,21 +1,23 @@
 ---
 name: AI Fluency
-description: Calm, sourced Georgian explanations of AI, on soft frosted-glass panels over warm clay-and-saffron light.
+description: Calm, sourced Georgian explanations of AI, on soft frosted-glass panels over warm wine-and-gold light.
 colors:
-  clay: "#b5482a"
-  qvevri-teal: "#0e5e63"
-  saffron: "#e9a23b"
-  deep-ink: "#2b1d17"
-  warm-ground: "#fff6ee"
-  warm-muted: "#6b5a50"
+  wine: "#7e1f3a"
+  wine-strong: "#5e1429"
+  vine-green: "#2f6b4f"
+  gold: "#e3a62f"
+  deep-ink: "#2a1418"
+  warm-ground: "#fbf5ef"
+  warm-muted: "#6e5558"
   paper-white: "#ffffff"
-  sand-border: "#ecdccf"
-  night-ground: "#1c1411"
-  night-surface: "#2a1e19"
-  night-text: "#f6ece4"
-  night-muted: "#c4b2a6"
-  night-teal: "#5fc4c0"
-  night-border: "#3d2c24"
+  sand-border: "#ecdfd8"
+  night-ground: "#1a1012"
+  night-surface: "#2a1a1e"
+  night-text: "#f6ebec"
+  night-muted: "#c7b0b5"
+  night-rose: "#f08fa8"
+  night-green: "#7fcca3"
+  night-border: "#3e2a2f"
   logo-blue: "#1f5fbf"
   logo-amber: "#f2a93b"
 typography:
@@ -60,7 +62,7 @@ spacing:
   container: "64rem"
 components:
   button-primary:
-    backgroundColor: "{colors.clay}"
+    backgroundColor: "{colors.wine}"
     textColor: "{colors.paper-white}"
     typography: "{typography.body}"
     rounded: "{rounded.button}"
@@ -99,45 +101,47 @@ components:
 
 **Creative North Star: "The Clear Window"**
 
-AI Fluency looks out onto a complicated subject through clear glass: calm, honest, nothing hidden. The page is a soft morning ground lit by diffuse pools of light, clay, saffron and a little teal, that drift behind everything. Over that light sits frosted glass: soft, blurred, slightly translucent white panels with a plain light edge. The header capsule, buttons, the theme menu, the glossary letters, the consent banner and cards are all frosted. Long reading text sits on the plain ground, in one Georgian sans, at a comfortable measure.
+AI Fluency looks out onto a complicated subject through clear glass: calm, honest, nothing hidden. The page is a soft morning ground lit by diffuse pools of light, wine, gold and a little vine green, that drift behind everything. Over that light sits frosted glass: soft, blurred, slightly translucent white panels with a plain light edge. The header capsule, buttons, the theme menu, the glossary letters, the consent banner and cards are all frosted. Long reading text sits on the plain ground, in one Georgian sans, at a comfortable measure.
 
-The system is low-density and quiet. There is one typeface (FiraGO), two weights, one interactive color (clay), a teal focus ring, and one warm accent that never carries text. Capsule shapes and generous rounding make it soft and approachable for readers who aren't technical. The frosted glass is the signature: quiet and matte, with no shine, coloured rims or refraction.
+The system is low-density and quiet. There is one typeface (FiraGO), two weights, one interactive color (wine), a vine-green focus ring, and one warm accent that never carries text. Capsule shapes and generous rounding make it soft and approachable for readers who aren't technical. The frosted glass is the signature: quiet and matte, with no shine, coloured rims or refraction.
 
-Both themes are first-class. Dark mode swaps the ground to a deep warm brown, lightens the link clay, and darkens the glass. It's a full counterpart, not an inverted afterthought.
+Both themes are first-class. Dark mode swaps the ground to a deep warm brown, turns links and headings rose, and darkens the glass. It's a full counterpart, not an inverted afterthought.
 
 **Key Characteristics:**
-- Frosted-glass panels (header capsule, buttons, menus, banner, cards) over soft, fixed radial blobs of clay, saffron and teal.
+- Frosted-glass panels (header capsule, buttons, menus, banner, cards) over soft, fixed radial blobs of wine, gold and vine green.
 - One family, FiraGO, in Regular and Bold, self-hosted with a Georgian–Latin subset.
 - Long reading text capped at 70ch on the plain ground.
-- Clay is the interactive color (links and buttons, no underlines); teal is the focus ring; saffron is decoration only.
+- Wine is the interactive color (links and buttons, no underlines); vine green is the focus ring; gold is decoration only.
 - Light and dark themes are equally complete; transparency degrades to solid surfaces.
 
 ## Colors
 
-A warm Georgian palette ("ქვევრი", the qvevri): terracotta clay and deep teal, warmed by a saffron spark.
+A deep Georgian wine palette ("საფერავი", Saperavi): wine red with vine green, warmed by a gold spark.
 
 ### Primary
-- **Clay** (`clay`): every heading (h1 to h6), every link, the primary button, the current nav item, the active contents entry, the brand kicker and the browser theme color. It reads at 5.0:1 on Warm Ground and 5.4:1 with white text, and differs from Deep Ink by 3.0:1. Links are never underlined; on hover a plain link darkens to **Clay Strong** (`#8f3720`, 7.2:1). Links inside running text are bold, so they don't depend on color alone. In dark mode links become a light clay (`#ff9a7a`, 8.8:1 on Night Ground). The primary button fill stays Clay in both themes.
-- **Qvevri Teal** (`qvevri-teal`): the keyboard focus ring only, so focus never blends into a Clay button. In dark mode it becomes **Night Teal** (`night-teal`).
+- **Wine** (`wine`): every heading (h1 to h6), every link, the primary button, the current nav item, the active contents entry and the browser theme color. It reads at 9.1:1 on Warm Ground and 9.8:1 with white text. Links are never underlined; on hover a plain link darkens to **Wine Strong** (`wine-strong`). Wine is close to Deep Ink (1.8:1), so links inside running text are bold and never rely on color alone. In dark mode headings and links become **Night Rose** (`night-rose`, 8.2:1 on Night Ground). The primary button fill stays Wine in both themes.
+
+### Secondary
+- **Vine Green** (`vine-green`): the keyboard focus ring, the outline button and card tags (5.8:1 on Warm Ground). In dark mode it becomes **Night Green** (`night-green`).
 
 ### Tertiary
-- **Saffron** (`saffron`): highlights and the warm background blob. Detail and background only. It can never be text or an icon on a light surface; Deep Ink on Saffron reads at 7.5:1.
+- **Gold** (`gold`): the label pill, the "soon" tag, the reminder icon and the warm background blob. Detail and background only, never text; Deep Ink on Gold reads at 8.1:1.
 
 ### Logo (for now)
 - **Logo Blue / Logo Amber** (`logo-blue`, `logo-amber`): the logo tile and its dot keep the original colors until the logo is redrawn. They live in `--logo-bg` and `--logo-dot` and are used nowhere else.
 
 ### Neutral
-- **Deep Ink** (`deep-ink`): body text in light mode (15.2:1 on Warm Ground).
-- **Warm Muted** (`warm-muted`): secondary text, metadata, footer, inactive nav links (6.1:1).
+- **Deep Ink** (`deep-ink`): body text in light mode (16.0:1 on Warm Ground).
+- **Warm Muted** (`warm-muted`): secondary text, metadata, footer (6.3:1).
 - **Warm Ground** (`warm-ground`): the page background in light mode.
-- **Paper White** (`paper-white`): solid surface, used where glass falls back and as text on Clay.
-- **Sand Border** (`sand-border`): hairlines for the footer rule, tags, card edges and table rows, and the glass rim when glass falls back to a solid surface.
+- **Paper White** (`paper-white`): solid surface, used where glass falls back and as text on Wine.
+- **Sand Border** (`sand-border`): hairlines and the glass rim when glass falls back to a solid surface.
 - **Night Ground / Night Surface / Night Text / Night Muted / Night Border**: the dark-theme counterparts of ground, solid surface, text, secondary text and hairline.
 
 ### Named Rules
-**The Saffron Never Speaks Rule.** Saffron is light, not language. It appears as a highlight fill and a background glow, never as text, icons, links or a button fill.
+**The Gold Never Speaks Rule.** Gold is light, not language. It appears as a highlight fill and a background glow, never as text, icons, links or a button fill.
 
-**The Clay Voice Rule.** Clay is the brand's voice: headings, links, buttons and the current page. Body text stays Deep Ink, and decoration never uses Clay. Links carry no underline; bold weight marks them inside running text.
+**The Wine Voice Rule.** Wine is the brand's voice: headings, links, buttons and the current page. Body text stays Deep Ink, and decoration never uses Wine. Links carry no underline; bold weight marks them inside running text.
 
 ## Typography
 
@@ -172,7 +176,7 @@ Depth comes from one material, frosted glass. Every frosted surface has the same
 - **Edge:** one plain 1px light line (`--frost-border`, white at 80%), drawn as an inset ring so it never changes a control's size, plus a faint top highlight (`--frost-highlight`). No gradient rim, no sheen, no refraction.
 - **Shadow:** soft and diffuse, so the panel floats without a hard edge.
 
-Behind the glass, three fixed radial blobs (Clay, Saffron and a faint Teal) give the blur something to catch. A blurred fade behind the header strip dissolves content before it reaches the top of the viewport. Cards are frosted panels too (`--panel-bg`, white at 62%, `blur(16px)`), dense enough that their text reads the same as on the ground.
+Behind the glass, three fixed radial blobs (Wine, Gold and a faint Vine Green) give the blur something to catch. A blurred fade behind the header strip dissolves content before it reaches the top of the viewport. Cards are frosted panels too (`--panel-bg`, white at 62%, `blur(16px)`), dense enough that their text reads the same as on the ground.
 
 ### Shadow Vocabulary
 - **Frost** (`--frost-shadow`: `0 10px 30px rgb(15 42 77 / 0.08), 0 1px 2px rgb(15 42 77 / 0.06)`): the header capsule.
@@ -195,13 +199,13 @@ Soft and friendly. Cards and overlays use a large 1.25rem radius, buttons a gent
 ### Buttons
 Soft and approachable: bold label, comfortable 2.75rem touch height.
 - **Shape:** capsule (999px), 0.5rem × 1.35rem padding, no border.
-- **Primary:** a flat Clay fill with a faint top highlight and a soft Clay shadow below. No sheen. White bold text stays above 5:1.
+- **Primary:** a flat Wine fill with a faint top highlight and a soft Wine shadow below. No sheen. White bold text stays above 5:1.
 - **Secondary:** clear frosted glass with the light edge and ink text.
-- **Hover:** brightness 1.06. **Press:** scale 0.97 (0.15s). **Focus:** the global 3px Qvevri Teal outline at 2px offset.
+- **Hover:** brightness 1.06. **Press:** scale 0.97 (0.15s). **Focus:** the global 3px Vine Green outline at 2px offset.
 - **Link button:** text-styled button (underlined, accent color) for in-text actions like reopening cookie settings.
 
 ### Icon Buttons
-Circular 2.75rem targets in the header bar with a 1px Sand Border outline and no fill, so there is no glass on glass. Hover turns the outline and icon Clay. An open theme trigger keeps the Teal outline on a faint tint (`--frost-hover`). 1.1rem icons (Font Awesome Free, GitHub from Simple Icons) inherit text color. Used for GitHub, the theme toggle (sun, moon, half circle) and the mobile menu (bars ↔ ×).
+Circular 2.75rem targets in the header bar with a 1px Sand Border outline and no fill, so there is no glass on glass. Hover turns the outline and icon Wine. An open theme trigger keeps the Vine Green outline on a faint tint (`--frost-hover`). 1.1rem icons (Font Awesome Free, GitHub from Simple Icons) inherit text color. Used for GitHub, the theme toggle (sun, moon, half circle) and the mobile menu (bars ↔ ×).
 
 ### Chips (Tags)
 - **Style:** pill outline, 1px Sand Border border, 0.85rem text, no fill.
@@ -216,7 +220,7 @@ Circular 2.75rem targets in the header bar with a 1px Sand Border outline and no
 
 ### Navigation
 - **Header:** a full-width frosted-glass bar (regular strength) that stays fixed at the top while the page scrolls, like dotnetdevs.io. Content scrolling under it blurs through. It has a 1px bottom line (`--header-line`) and gains the Frost shadow once the page is scrolled (`.is-scrolled`). Inside the 64rem container: the logo (36px mark plus bold 1.2rem "AI Fluency", which links home) on the left, the nav and round icon buttons on the right. There is no separate home link.
-- **Links:** 2.75rem-tall bold tabs with a 0.75rem radius, Warm Muted, no underline. Hover shows a faint tint and goes to ink. The current page (`aria-current="page"`) is Clay on a light Clay tint.
+- **Links:** 2.75rem-tall bold tabs with a 0.75rem radius, Warm Muted, no underline. Hover shows a faint tint and goes to ink. The current page (`aria-current="page"`) is Wine on a light Wine tint.
 - **Mobile (<60rem):** the menu button opens the bar downward with one row per link. It closes on Escape, on link click, or when the viewport widens. Without JavaScript the nav simply stays visible.
 
 ### Consent Banner
@@ -229,7 +233,7 @@ Terms are grouped by their first Georgian letter. A row of round clear frosted l
 Above the article title: a "სტატიები" link, a muted slash, and the pillar as a tag chip. The meta line under the title carries the updated date and, when sources exist, a link down to them with their count.
 
 ### On This Page
-On pages with two or more sections (articles, about, privacy), a contents list sits in a 12rem column to the right of the reading column. It is shown only at 64rem and wider; narrower screens get no contents list and no sidebar. Entries are 0.9rem Warm Muted on a 1px border spine; the section being read turns Clay and bold, with a 2px Clay segment on the spine. It is plain, not glass, so reading text never sits beside a floating surface.
+On pages with two or more sections (articles, about, privacy), a contents list sits in a 12rem column to the right of the reading column. It is shown only at 64rem and wider; narrower screens get no contents list and no sidebar. Entries are 0.9rem Warm Muted on a 1px border spine; the section being read turns Wine and bold, with a 2px Wine segment on the spine. It is plain, not glass, so reading text never sits beside a floating surface.
 
 ## Do's and Don'ts
 
@@ -242,7 +246,7 @@ On pages with two or more sections (articles, about, privacy), a contents list s
 - **Do** check every new color pairing in both light and dark themes.
 
 ### Don't:
-- **Don't** use Saffron for text, icons, links or button fills.
+- **Don't** use Gold for text, icons, links or button fills.
 - **Don't** use liquid-glass effects (sheen, gradient rims, refraction) or stack glass on glass (controls inside the capsule are plain glyphs).
 - **Don't** introduce a second typeface or weights other than 400 and 700.
 - **Don't** use uppercase or letter-spacing for emphasis.

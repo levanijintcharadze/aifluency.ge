@@ -452,21 +452,6 @@ main :is(p, td, blockquote) a:not([class]),
   gap: 0.4rem;
 }
 
-/* header-ის მთავარი ღილაკი („დაიწყე“): ბმულების შემდეგ, ხატულების წინ */
-.header-cta {
-  min-height: 2.75rem;
-  margin-right: 0.35rem;
-  padding-inline: 1rem;
-  border-radius: 0.65rem;
-}
-
-/* ვიწრო ტელეფონზე ღილაკი ზოლში აღარ ეტევა (იგივე ბმული გვერდზეც არის) */
-@media (max-width: 29.99rem) {
-  .header-actions .header-cta {
-    display: none;
-  }
-}
-
 /* ღილაკები JavaScript-ს საჭიროებს, ამიტომ მის გარეშე არ ჩანს (ბმულები რჩება) */
 :root:not(.js) .header-actions button {
   display: none;
@@ -619,8 +604,8 @@ main :is(p, td, blockquote) a:not([class]),
   display: none;
 }
 
-/* ვიწრო ეკრანები (68rem-მდე, სადაც ზოლში ლოგო, ხუთი ბმული, „დაიწყე“ და ღილაკები ერთ რიგში ვერ ეტევა): მენიუ იმალება და ღილაკით იხსნება */
-@media (max-width: 67.99rem) {
+/* ვიწრო ეკრანები (60rem-მდე, სადაც ზოლში ლოგო, ხუთი ბმული და ღილაკები ერთ რიგში ვერ ეტევა): მენიუ იმალება და ღილაკით იხსნება */
+@media (max-width: 59.99rem) {
   .header-actions {
     order: 2;
   }
