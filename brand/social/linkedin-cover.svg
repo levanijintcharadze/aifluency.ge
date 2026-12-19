@@ -1,12 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1128" height="191" viewBox="0 0 1128 191"><defs><radialGradient id="gB" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#1F5FBF" stop-opacity=".42"/><stop offset="1" stop-color="#1F5FBF" stop-opacity="0"/></radialGradient>
-<radialGradient id="gA" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F2A93B" stop-opacity=".5"/><stop offset="1" stop-color="#F2A93B" stop-opacity="0"/></radialGradient>
-<radialGradient id="gL" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#82B1FF" stop-opacity=".5"/><stop offset="1" stop-color="#82B1FF" stop-opacity="0"/></radialGradient></defs><g id="bg"><rect width="1128" height="191" fill="#EEF3FA"/><ellipse cx="180" cy="20" rx="460" ry="220" fill="url(#gB)"/><ellipse cx="1040" cy="190" rx="400" ry="200" fill="url(#gA)"/><ellipse cx="700" cy="100" rx="260" ry="140" fill="url(#gL)"/></g><defs><clipPath id="p1c"><rect x="372" y="30" width="720" height="131" rx="28"/></clipPath>
-<filter id="p1b" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="0"/></filter>
-<filter id="p1s" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter></defs>
-<rect x="372" y="35.95454545454545" width="720" height="131" rx="28" fill="#0F2A4D" opacity=".10" filter="url(#p1s)"/>
-<g clip-path="url(#p1c)"><rect x="372" y="30" width="720" height="131" fill="#FFFFFF" opacity="0.6"/></g>
-<rect x="373" y="31" width="718" height="129" rx="27" fill="none" stroke="#FFFFFF" stroke-opacity=".85" stroke-width="2"/><g transform="translate(406 64) scale(1)">
-  <rect width="64" height="64" rx="16" fill="#1F5FBF"/>
-  <path transform="matrix(0.02709 0 0 -0.02709 14.639 49.214)" fill="#FFFFFF" d="M1034 444Q1034 -29 566 -29Q100 -29 100 456L133 674H447L413 451Q415 195 569 195Q717 195 717 444Q717 628 534.5 798.0Q352 968 352 1226H676Q677 1038 855.5 868.5Q1034 699 1034 444Z"/>
-  <circle cx="50" cy="15" r="5" fill="#F2A93B"/></g><text x="492" y="96" font-family="FiraGO" font-weight="700" font-size="40" fill="#0F2A4D">AI Fluency</text>
-<text x="492" y="134" font-family="FiraGO" font-size="22" fill="#1F5FBF">გონივრულად, უსაფრთხოდ და პასუხისმგებლობით</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1128" height="191" viewBox="0 0 1128 191"><defs><filter id="fb" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="70.5"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0"/></filter></defs>
+<rect width="1128" height="191" fill="#EEF3FA"/>
+<g filter="url(#fb)"><ellipse cx="140" cy="40" rx="300" ry="160" fill="#4A80D6" opacity="0.55"/><ellipse cx="560" cy="20" rx="220" ry="90" fill="#82B1FF" opacity="0.4"/><ellipse cx="1020" cy="170" rx="300" ry="140" fill="#F5BC65" opacity="0.6"/><ellipse cx="820" cy="190" rx="200" ry="80" fill="#82B1FF" opacity="0.3"/></g>
+<rect width="1128" height="191" fill="#FFFFFF" opacity="0.28"/>
+<rect width="1128" height="191" filter="url(#grain)"/><g transform="translate(420 60) scale(1.05)"><rect width="64" height="64" rx="16" fill="#1F5FBF"/><path transform="matrix(0.02709 0 0 -0.02709 14.639 49.214)" fill="#FFFFFF" d="M1034 444Q1034 -29 566 -29Q100 -29 100 456L133 674H447L413 451Q415 195 569 195Q717 195 717 444Q717 628 534.5 798.0Q352 968 352 1226H676Q677 1038 855.5 868.5Q1034 699 1034 444Z"/><circle cx="50" cy="15" r="5" fill="#F2A93B"/></g><text x="510" y="100" font-family="FiraGO" font-weight="700" font-size="40" fill="#0F2A4D">AI Fluency</text>
+<text x="510" y="138" font-family="FiraGO" font-size="22" fill="#1F5FBF">გონივრულად, უსაფრთხოდ და პასუხისმგებლობით</text></svg>
