@@ -47,27 +47,196 @@ const topics: { title: string; text: string; href?: string }[] = [
 ---
 
 <BaseLayout title={page.title} description={page.description} ogKey="index" jsonLd={jsonLd}>
-  <section class="prose">
-    <h1>ხელოვნური ინტელექტი გონივრულად, უსაფრთხოდ და პასუხისმგებლობით</h1>
-    <p>
-      AI Fluency საგანმანათლებლო საიტია ყველასთვის. აქ მარტივად და მაგალითებით
-      ავხსნით, როგორ მუშაობს ხელოვნური ინტელექტი, სად შეიძლება დაგეხმაროს და სად უნდა იყო
-      ფრთხილად.
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="hero-badge">ხელოვნური ინტელექტი ყველასთვის</p>
+    <h1 id="hero-title">AI მარტივად, <span class="hero-accent">უსაფრთხოდ</span> და პასუხისმგებლობით</h1>
+    <p class="hero-lead">
+      გაიგე, როგორ მუშაობს ჩატბოტი, როგორ შეამოწმო მისი პასუხები და როგორ დაიცვა პირადი
+      მონაცემები.
     </p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="/basics/">დაიწყე სწავლა</a>
+      <a class="button button-outline" href="/glossary/">ლექსიკონი</a>
+    </div>
   </section>
 
-  <section aria-labelledby="topics-title">
+  <section class="topics" aria-labelledby="topics-title">
     <h2 id="topics-title">რას ვისწავლით</h2>
-    <ul class="cards">
+    <ul class="cards topic-cards">
       {
         topics.map((t) => (
-          <li class="card">
-            <h3>{t.href ? <a href={t.href}>{t.title}</a> : t.title}</h3>
+          <li class="card topic-card">
+            <h3>{t.title}</h3>
             <p>{t.text}</p>
+            {t.href ? (
+              <a class="topic-link" href={t.href} aria-label={`წაიკითხე: ${t.title}`}>
+                წაიკითხე
+              </a>
+            ) : (
+              <span class="topic-soon">მალე</span>
+            )}
           </li>
         ))
       }
     </ul>
     <p><a href="/articles/">სტატიების ნახვა →</a></p>
   </section>
+
+  <aside class="reminder" aria-label="შეხსენება">
+    <span class="reminder-icon" aria-hidden="true">!</span>
+    <p>
+      გახსოვდეს: ჩატბოტს ნუ გაუზიარებ პაროლს, მისამართს ან ტელეფონის ნომერს.
+      <a class="reminder-link" href="/safety/">უსაფრთხოების წესები</a>
+    </p>
+  </aside>
 </BaseLayout>
+
+<style>
+  /* მთავარი გვერდი: ზაფრანისფერი ნიშანი, დიდი სათაური, ორი ღილაკი, თემების ბარათები და შეხსენება */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+    max-width: 44rem;
+    padding-block: 1.5rem 1rem;
+  }
+
+  .hero-badge {
+    margin: 0;
+    padding: 0.3rem 0.85rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--brand-ink);
+    background: var(--brand-saffron);
+    border-radius: 999px;
+  }
+
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(2rem, 5.5vw, 3.1rem);
+    line-height: 1.2;
+    color: var(--color-text);
+  }
+
+  .hero-accent {
+    color: var(--color-heading);
+  }
+
+  .hero-lead {
+    margin: 0;
+    max-width: 36rem;
+    font-size: 1.15rem;
+    line-height: 1.65;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  /* მეორადი ღილაკი: ფირუზისფერი კონტური */
+  .button-outline {
+    color: var(--color-focus);
+    background: transparent;
+    box-shadow: inset 0 0 0 2px var(--color-focus);
+  }
+
+  .topics {
+    margin-top: 2.5rem;
+  }
+
+  .topic-cards {
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  }
+
+  .topic-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .topic-card h3,
+  .topic-card p {
+    margin: 0;
+  }
+
+  .topic-card p {
+    flex: 1;
+  }
+
+  .topic-link {
+    align-self: flex-start;
+    font-weight: 700;
+  }
+
+  .topic-link::after {
+    content: ' →';
+  }
+
+  .topic-soon {
+    align-self: flex-start;
+    padding: 0.1rem 0.7rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--brand-ink);
+    background: var(--brand-saffron);
+    border-radius: 999px;
+  }
+
+  /* შეხსენება: მუქი ზოლი ზაფრანისფერი ნიშნით (მუქ თემაში ზედაპირის ფერისაა) */
+  .reminder {
+    --reminder-bg: var(--brand-ink);
+    --reminder-text: #ffffff;
+    --reminder-link: #ffc0a8;
+
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-top: 2.5rem;
+    padding: 1rem 1.25rem;
+    color: var(--reminder-text);
+    background: var(--reminder-bg);
+    border-radius: var(--radius);
+  }
+
+  :global(:root[data-theme='dark']) .reminder {
+    --reminder-bg: #3a2a22;
+    --reminder-text: var(--color-text);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme])) .reminder {
+      --reminder-bg: #3a2a22;
+      --reminder-text: var(--color-text);
+    }
+  }
+
+  .reminder p {
+    margin: 0;
+  }
+
+  .reminder-icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    font-weight: 700;
+    color: var(--brand-ink);
+    background: var(--brand-saffron);
+    border-radius: 50%;
+  }
+
+  .reminder-link {
+    margin-left: 0.35rem;
+    font-weight: 700;
+    color: var(--reminder-link);
+  }
+
+  .reminder-link:hover {
+    color: #ffffff;
+  }
+</style>
