@@ -21,21 +21,30 @@
 :root {
   --font-sans: 'FiraGO', 'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', system-ui, sans-serif;
 
-  /* ბრენდის ფერები (პალიტრა „ცისფერი და ქარვა“) */
-  --brand-primary: #1f5fbf; /* მთავარი: ბმულები, ღილაკები. თეთრზე 6.1:1 */
-  --brand-ink: #0f2a4d; /* მელანი: სათაურები და ტექსტი. 14.4:1 */
-  --brand-amber: #f2a93b; /* აქცენტი: მხოლოდ ფონად/დეტალად, ტექსტად არა (თეთრზე 2.0:1) */
-  --brand-ground: #f5f8fc; /* ფონი */
-  --brand-muted: #5a6578; /* მეორადი ტექსტი. 5.5:1 */
+  /* ბრენდის ფერები (პალიტრა „საფერავი“: ღვინისფერი, ვაზის მწვანე და ოქროსფერი) */
+  --brand-primary: #7e1f3a; /* მთავარი (ღვინისფერი): მხოლოდ ბმულები და ღილაკები. ფონზე 9.1:1 */
+  --brand-primary-strong: #5e1429; /* ბმული hover-ზე. ფონზე 12.1:1 */
+  --brand-secondary: #2f6b4f; /* მეორადი (ვაზის მწვანე): კლავიატურის ფოკუსის ჩარჩო. ფონზე 5.8:1 */
+  --brand-ink: #2a1418; /* მელანი: ტექსტი. ფონზე 16.0:1 */
+  --brand-accent: #e3a62f; /* აქცენტი (ოქროსფერი): მხოლოდ ფონად/დეტალად, ტექსტად არა. მელანი მასზე 8.1:1 */
+  --brand-ground: #fbf5ef; /* ფონი */
+  --brand-muted: #6e5558; /* მეორადი ტექსტი. ფონზე 6.3:1 */
+
+  /* ლოგო ჯერჯერობით ძველი ფერებით რჩება (ცისფერი და ქარვა) */
+  --logo-bg: #1f5fbf;
+  --logo-dot: #f2a93b;
 
   --color-bg: var(--brand-ground);
   --color-surface: #ffffff;
   --color-text: var(--brand-ink);
   --color-muted: var(--brand-muted);
   --color-accent: var(--brand-primary);
-  --color-highlight: var(--brand-amber);
+  --color-accent-strong: var(--brand-primary-strong);
+  --color-focus: var(--brand-secondary);
+  --color-heading: var(--color-text);
+  --color-highlight: var(--brand-accent);
   --color-on-highlight: var(--brand-ink);
-  --color-border: #dde3ec;
+  --color-border: #ecdfd8;
 
   --radius: 1.25rem;
   --space: 1rem;
@@ -77,7 +86,7 @@ body {
   --frost-fill-clear: rgb(255 255 255 / 0.45);
   /* არჩეული პუნქტის ნათელი ფონი მინის შიგნით */
   --frost-lens: rgb(255 255 255 / 0.85);
-  --frost-hover: rgb(15 42 77 / 0.06);
+  --frost-hover: rgb(42 20 24 / 0.06);
   /* მქრქალი მინა: ძლიერი ბუნდოვნება, თითქმის უცვლელი ფერი, სიკაშკაშის აწევის გარეშე */
   --frost-filter: blur(20px) saturate(140%);
   --frost-filter-clear: blur(12px) saturate(130%);
@@ -85,21 +94,22 @@ body {
   --frost-border: rgb(255 255 255 / 0.8);
   --frost-highlight: inset 0 1px 0 rgb(255 255 255 / 0.6);
   /* header-ის ქვედა ხაზი: ღია ფონზე თეთრი კიდე არ ჩანს, ამიტომ მელნის ფერისაა */
-  --header-line: rgb(15 42 77 / 0.1);
+  --header-line: rgb(42 20 24 / 0.1);
   /* header-ის ზოლი უფრო მკვრივია, რომ ქვეშ გამავალი ტექსტი ნავიგაციას არ ეჯიბრებოდეს */
   --header-fill: rgb(255 255 255 / 0.72);
-  --frost-shadow: 0 10px 30px rgb(15 42 77 / 0.08), 0 1px 2px rgb(15 42 77 / 0.06);
-  --frost-shadow-small: 0 4px 14px rgb(15 42 77 / 0.08), 0 1px 2px rgb(15 42 77 / 0.05);
-  --frost-shadow-overlay: 0 18px 50px rgb(15 42 77 / 0.18), 0 2px 6px rgb(15 42 77 / 0.06);
+  --frost-shadow: 0 10px 30px rgb(42 20 24 / 0.08), 0 1px 2px rgb(42 20 24 / 0.06);
+  --frost-shadow-small: 0 4px 14px rgb(42 20 24 / 0.08), 0 1px 2px rgb(42 20 24 / 0.05);
+  --frost-shadow-overlay: 0 18px 50px rgb(42 20 24 / 0.18), 0 2px 6px rgb(42 20 24 / 0.06);
 
   /* ბარათები: მქრქალი მინის პანელები, კითხვისთვის საკმარისად მკვრივი ფონით */
   --panel-bg: rgb(255 255 255 / 0.62);
   --panel-filter: blur(16px) saturate(130%);
-  --panel-shadow: 0 1px 2px rgb(15 42 77 / 0.05), 0 8px 24px -10px rgb(15 42 77 / 0.12);
-  --panel-shadow-hover: 0 16px 36px -12px rgb(15 42 77 / 0.24);
+  --panel-shadow: 0 1px 2px rgb(42 20 24 / 0.05), 0 8px 24px -10px rgb(42 20 24 / 0.12);
+  --panel-shadow-hover: 0 16px 36px -12px rgb(42 20 24 / 0.24);
 
-  --blob-blue: rgb(31 95 191 / 0.22);
-  --blob-amber: rgb(242 169 59 / 0.2);
+  --blob-primary: rgb(126 31 58 / 0.14);
+  --blob-accent: rgb(227 166 47 / 0.2);
+  --blob-secondary: rgb(47 107 79 / 0.12);
 }
 
 /*
@@ -112,14 +122,17 @@ body {
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --color-bg: #0b1a2e;
-  --color-surface: #12243b;
-  --color-text: #e8eef6;
-  --color-muted: #a7b3c4;
-  --color-accent: #82b1ff;
-  --color-border: #24395a;
-  --frost-fill: rgb(18 36 59 / 0.55);
-  --frost-fill-thick: rgb(18 36 59 / 0.86);
+  --color-bg: #1a1012;
+  --color-surface: #2a1a1e;
+  --color-text: #f6ebec;
+  --color-muted: #c7b0b5;
+  --color-accent: #f08fa8;
+  --color-accent-strong: #ffc2d1;
+  --color-focus: #7fcca3;
+  --color-heading: var(--color-text);
+  --color-border: #3e2a2f;
+  --frost-fill: rgb(42 26 30 / 0.55);
+  --frost-fill-thick: rgb(42 26 30 / 0.86);
   --frost-fill-clear: rgb(255 255 255 / 0.06);
   --frost-lens: rgb(255 255 255 / 0.13);
   --frost-hover: rgb(255 255 255 / 0.07);
@@ -128,28 +141,32 @@ body {
   --frost-border: rgb(255 255 255 / 0.1);
   --frost-highlight: inset 0 1px 0 rgb(255 255 255 / 0.07);
   --header-line: rgb(255 255 255 / 0.1);
-  --header-fill: rgb(18 36 59 / 0.78);
+  --header-fill: rgb(42 26 30 / 0.78);
   --frost-shadow: 0 12px 32px rgb(0 0 0 / 0.4), 0 1px 2px rgb(0 0 0 / 0.3);
   --frost-shadow-small: 0 4px 14px rgb(0 0 0 / 0.35), 0 1px 2px rgb(0 0 0 / 0.25);
   --frost-shadow-overlay: 0 20px 52px rgb(0 0 0 / 0.6), 0 2px 8px rgb(0 0 0 / 0.3);
-  --panel-bg: rgb(18 36 59 / 0.6);
+  --panel-bg: rgb(42 26 30 / 0.6);
   --panel-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 8px 24px -10px rgb(0 0 0 / 0.45);
   --panel-shadow-hover: 0 16px 36px -12px rgb(0 0 0 / 0.6);
-  --blob-blue: rgb(31 95 191 / 0.35);
-  --blob-amber: rgb(242 169 59 / 0.14);
+  --blob-primary: rgb(240 143 168 / 0.16);
+  --blob-accent: rgb(227 166 47 / 0.1);
+  --blob-secondary: rgb(127 204 163 / 0.08);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
-    --color-bg: #0b1a2e;
-    --color-surface: #12243b;
-    --color-text: #e8eef6;
-    --color-muted: #a7b3c4;
-    --color-accent: #82b1ff;
-    --color-border: #24395a;
-    --frost-fill: rgb(18 36 59 / 0.55);
-    --frost-fill-thick: rgb(18 36 59 / 0.86);
+    --color-bg: #1a1012;
+    --color-surface: #2a1a1e;
+    --color-text: #f6ebec;
+    --color-muted: #c7b0b5;
+    --color-accent: #f08fa8;
+    --color-accent-strong: #ffc2d1;
+    --color-focus: #7fcca3;
+    --color-heading: var(--color-text);
+    --color-border: #3e2a2f;
+    --frost-fill: rgb(42 26 30 / 0.55);
+    --frost-fill-thick: rgb(42 26 30 / 0.86);
     --frost-fill-clear: rgb(255 255 255 / 0.06);
     --frost-lens: rgb(255 255 255 / 0.13);
     --frost-hover: rgb(255 255 255 / 0.07);
@@ -158,15 +175,16 @@ body {
     --frost-border: rgb(255 255 255 / 0.1);
     --frost-highlight: inset 0 1px 0 rgb(255 255 255 / 0.07);
     --header-line: rgb(255 255 255 / 0.1);
-    --header-fill: rgb(18 36 59 / 0.78);
+    --header-fill: rgb(42 26 30 / 0.78);
     --frost-shadow: 0 12px 32px rgb(0 0 0 / 0.4), 0 1px 2px rgb(0 0 0 / 0.3);
     --frost-shadow-small: 0 4px 14px rgb(0 0 0 / 0.35), 0 1px 2px rgb(0 0 0 / 0.25);
     --frost-shadow-overlay: 0 20px 52px rgb(0 0 0 / 0.6), 0 2px 8px rgb(0 0 0 / 0.3);
-    --panel-bg: rgb(18 36 59 / 0.6);
+    --panel-bg: rgb(42 26 30 / 0.6);
     --panel-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 8px 24px -10px rgb(0 0 0 / 0.45);
     --panel-shadow-hover: 0 16px 36px -12px rgb(0 0 0 / 0.6);
-    --blob-blue: rgb(31 95 191 / 0.35);
-    --blob-amber: rgb(242 169 59 / 0.14);
+    --blob-primary: rgb(240 143 168 / 0.16);
+    --blob-accent: rgb(227 166 47 / 0.1);
+    --blob-secondary: rgb(127 204 163 / 0.08);
   }
 }
 
@@ -177,9 +195,9 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(40rem 30rem at 8% 0%, var(--blob-blue), transparent 70%),
-    radial-gradient(32rem 26rem at 95% 35%, var(--blob-amber), transparent 70%),
-    radial-gradient(36rem 28rem at 30% 100%, var(--blob-blue), transparent 70%);
+    radial-gradient(40rem 30rem at 8% 0%, var(--blob-primary), transparent 70%),
+    radial-gradient(32rem 26rem at 95% 35%, var(--blob-accent), transparent 70%),
+    radial-gradient(36rem 28rem at 30% 100%, var(--blob-secondary), transparent 70%);
 }
 
 /*
@@ -249,14 +267,34 @@ svg {
   height: auto;
 }
 
+/*
+ * ბმულები ხაზგასმის გარეშე. ღია თემაში ღვინისფერი ტექსტის მუქი ფერისგან ცოტათი განსხვავდება, ამიტომ ტექსტის შიგნით ბმულები მუქია (იხ. .prose a),
+ * რომ მხოლოდ ფერზე არ იყოს დამოკიდებული.
+ */
 a {
   color: var(--color-accent);
-  text-underline-offset: 0.2em;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+/* მხოლოდ ჩვეულებრივი ბმულები: კლასიანი ბმულები (ღილაკები, ბარათები, მენიუ) თავის ფერს ინარჩუნებენ */
+a:not([class]):hover {
+  color: var(--color-accent-strong);
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-accent);
+  outline: 3px solid var(--color-focus);
   outline-offset: 2px;
+}
+
+/* სათაურები ტექსტის ფერისაა: ღვინისფერი მხოლოდ ბმულებს (და მათ ღილაკებს) ეკუთვნის */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--color-heading);
 }
 
 h1,
@@ -271,13 +309,19 @@ h1 {
 
 .container {
   width: 100%;
-  max-width: 64rem;
+  max-width: 73rem;
   margin-inline: auto;
   padding-inline: var(--space);
 }
 
 .prose {
   max-width: var(--measure);
+}
+
+/* ტექსტის შიგნით ბმული მუქია: ხაზგასმის გარეშეც ფერის გარდა ნიშანი აქვს */
+main :is(p, td, blockquote) a:not([class]),
+.prose li a:not([class]) {
+  font-weight: 700;
 }
 
 /* სტატიებში ციტატის ბლოკი: მაგალითად, მზა პრომპტი */
@@ -311,26 +355,14 @@ h1 {
 }
 
 /*
- * Header: ეკრანის მთელ სიგანეზე გაჭიმული მქრქალი ზოლი, რომელიც გადახვევისას ზემოთ რჩება
- * (dotnetdevs.io-ის მსგავსად). ქვეშ გამავალი ტექსტი ბუნდოვანდება. გვერდის გადახვევისას
- * ზოლს რბილი ჩრდილი უჩნდება (.is-scrolled, იხ. SiteHeader.astro).
+ * Header: ზემოთ მიმაგრებული მცურავი მქრქალი კაფსულა. ზოლი თავად გამჭვირვალეა, მინა მხოლოდ
+ * კაფსულას აქვს. გადახვევისას კაფსულას რბილი ჩრდილი უჩნდება (.is-scrolled, იხ. SiteHeader.astro).
  */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 20;
-  background-color: var(--header-fill);
-  border-bottom: 1px solid var(--header-line);
-  box-shadow: var(--frost-highlight);
-  -webkit-backdrop-filter: var(--frost-filter);
-  backdrop-filter: var(--frost-filter);
-  transition:
-    box-shadow 0.2s ease,
-    background-color 0.2s ease;
-}
-
-.site-header.is-scrolled {
-  box-shadow: var(--frost-highlight), var(--frost-shadow);
+  padding-top: 0.75rem;
 }
 
 .header-inner {
@@ -339,7 +371,29 @@ h1 {
   align-items: center;
   gap: 0.25rem 1rem;
   min-height: 4.25rem;
-  padding-block: 0.5rem;
+  padding: 0.5rem 0.75rem 0.5rem 0.6rem;
+  background-color: var(--header-fill);
+  border-radius: 1.125rem;
+  box-shadow:
+    inset 0 0 0 1px var(--frost-border),
+    var(--frost-highlight),
+    var(--frost-shadow-small);
+  -webkit-backdrop-filter: var(--frost-filter);
+  backdrop-filter: var(--frost-filter);
+  transition: box-shadow 0.2s ease;
+}
+
+/* .container-ის შიდა დაშორება კაფსულის გარეთ რჩება: კაფსულა გვერდის კონტენტს უსწორდება */
+.site-header > .header-inner {
+  width: calc(100% - 2 * var(--space));
+  max-width: calc(73rem - 2 * var(--space));
+}
+
+.site-header.is-scrolled .header-inner {
+  box-shadow:
+    inset 0 0 0 1px var(--frost-border),
+    var(--frost-highlight),
+    var(--frost-shadow);
 }
 
 .logo {
@@ -371,7 +425,7 @@ h1 {
   align-items: center;
   min-height: 2.75rem;
   padding-inline: 0.8rem;
-  color: var(--color-muted);
+  color: var(--color-text);
   font-weight: 700;
   text-decoration: none;
   border-radius: 0.75rem;
@@ -385,15 +439,16 @@ h1 {
   background-color: var(--frost-hover);
 }
 
-/* მიმდინარე გვერდი: ცისფერი ტექსტი ღია ცისფერ ფონზე */
+/* მიმდინარე გვერდი: ღვინისფერი ტექსტი ღია ღვინისფერ ფონზე */
 .site-nav a[aria-current='page'] {
   color: var(--color-accent);
-  background-color: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  background-color: color-mix(in srgb, var(--color-accent) 6%, transparent);
 }
 
 .header-actions {
   order: 3;
   display: flex;
+  align-items: center;
   gap: 0.4rem;
 }
 
@@ -420,7 +475,7 @@ h1 {
     color 0.15s ease;
 }
 
-/* მრგვალი ღილაკები თხელი კიდით: hover-ზე კიდე და ხატულა ცისფერდება */
+/* მრგვალი ღილაკები თხელი კიდით: hover-ზე კიდე და ხატულა ღვინისფერდება */
 .icon-button:hover {
   color: var(--color-accent);
   border-color: var(--color-accent);
@@ -536,7 +591,7 @@ h1 {
 }
 
 .theme-menu button[aria-checked='true']:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
 
@@ -678,20 +733,20 @@ main {
   font: inherit;
   font-weight: 700;
   border: 0;
-  border-radius: 999px;
+  border-radius: 0.75rem;
   cursor: pointer;
   transition:
     transform 0.15s ease,
     filter 0.15s ease;
 }
 
-/* მთავარი ღილაკი: ერთფეროვანი ცისფერი, რბილი ჩრდილით, ანარეკლის გარეშე */
+/* მთავარი ღილაკი: ერთფეროვანი ღვინისფერი, რბილი ჩრდილით, ანარეკლის გარეშე */
 .button-primary {
   color: #ffffff;
   background-color: var(--brand-primary);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.18),
-    0 6px 16px -6px rgb(31 95 191 / 0.5);
+    0 6px 16px -6px rgb(126 31 58 / 0.5);
 }
 
 .button-secondary {
@@ -710,8 +765,7 @@ main {
   padding: 0;
   font: inherit;
   color: var(--color-accent);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+  text-decoration: none;
   background: none;
   border: 0;
   cursor: pointer;
@@ -950,7 +1004,7 @@ html {
   width: 1.25rem;
   height: 1.25rem;
   margin: 0.2em 0 0;
-  accent-color: var(--color-accent);
+  accent-color: var(--color-text);
   cursor: pointer;
 }
 
@@ -987,6 +1041,7 @@ html {
     --color-text: #000000;
     --color-muted: #444444;
     --color-accent: #000000;
+    --color-heading: #000000;
     --color-border: #999999;
   }
 

@@ -110,32 +110,32 @@ export function buildOgSvg(content: OgContent, metrics: OgMetrics): string {
   const card = { x: 40, y: 40, w: W - 80, h: H - 80, r: 40 };
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
   <defs>
-    <radialGradient id="blobBlue" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#1F5FBF" stop-opacity="0.42"/>
-      <stop offset="1" stop-color="#1F5FBF" stop-opacity="0"/>
+    <radialGradient id="blobPrimary" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7E1F3A" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#7E1F3A" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="blobAmber" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#F2A93B" stop-opacity="0.5"/>
-      <stop offset="1" stop-color="#F2A93B" stop-opacity="0"/>
+    <radialGradient id="blobSaffron" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#E3A62F" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#E3A62F" stop-opacity="0"/>
     </radialGradient>
     <filter id="cardShadow" x="-20%" y="-20%" width="140%" height="140%">
       <feGaussianBlur stdDeviation="22"/>
     </filter>
   </defs>
-  <rect width="${W}" height="${H}" fill="#EEF3FA"/>
-  <ellipse cx="80" cy="40" rx="560" ry="420" fill="url(#blobBlue)"/>
-  <ellipse cx="1160" cy="580" rx="520" ry="400" fill="url(#blobAmber)"/>
-  <rect x="${card.x}" y="${card.y + 18}" width="${card.w}" height="${card.h}" rx="${card.r}" fill="#0F2A4D" opacity="0.1" filter="url(#cardShadow)"/>
+  <rect width="${W}" height="${H}" fill="#F8EEEA"/>
+  <ellipse cx="80" cy="40" rx="560" ry="420" fill="url(#blobPrimary)"/>
+  <ellipse cx="1160" cy="580" rx="520" ry="400" fill="url(#blobSaffron)"/>
+  <rect x="${card.x}" y="${card.y + 18}" width="${card.w}" height="${card.h}" rx="${card.r}" fill="#2A1418" opacity="0.1" filter="url(#cardShadow)"/>
   <rect x="${card.x}" y="${card.y}" width="${card.w}" height="${card.h}" rx="${card.r}" fill="#FFFFFF" fill-opacity="0.6" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="2"/>
   <g transform="translate(${PAD} 72) scale(1)">
     <rect width="64" height="64" rx="16" fill="#1F5FBF"/>
     <path transform="${LOGO_TRANSFORM}" fill="#FFFFFF" d="${LOGO_PATH}"/>
     <circle cx="50" cy="15" r="5" fill="#F2A93B"/>
   </g>
-  <text x="${PAD + 84}" y="116" font-family="FiraGO" font-weight="700" font-size="34" fill="#0F2A4D">AI Fluency</text>
-  <text x="${PAD}" y="${titleTop - title.size - 18}" font-family="FiraGO" font-weight="700" font-size="26" fill="#1F5FBF">${escapeXml(content.kicker)}</text>
-  <text font-family="FiraGO" font-weight="700" font-size="${title.size}" fill="#0F2A4D">${titleText}</text>
-  <text font-family="FiraGO" font-weight="400" font-size="${descSize}" fill="#5A6578">${descText}</text>
-  <text x="${PAD}" y="556" font-family="FiraGO" font-weight="400" font-size="26" fill="#5A6578">aifluency.ge</text>
+  <text x="${PAD + 84}" y="116" font-family="FiraGO" font-weight="700" font-size="34" fill="#2A1418">AI Fluency</text>
+  <text x="${PAD}" y="${titleTop - title.size - 18}" font-family="FiraGO" font-weight="700" font-size="26" fill="#6E5558">${escapeXml(content.kicker)}</text>
+  <text font-family="FiraGO" font-weight="700" font-size="${title.size}" fill="#2A1418">${titleText}</text>
+  <text font-family="FiraGO" font-weight="400" font-size="${descSize}" fill="#6E5558">${descText}</text>
+  <text x="${PAD}" y="556" font-family="FiraGO" font-weight="400" font-size="26" fill="#6E5558">aifluency.ge</text>
 </svg>`;
 }

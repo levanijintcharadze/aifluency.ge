@@ -18,56 +18,254 @@ const jsonLd = {
   },
 };
 
-const topics: { title: string; text: string; href?: string }[] = [
+const topics: { tag: string; title: string; text: string; href?: string }[] = [
   {
-    title: 'საფუძვლები',
+    tag: 'საფუძვლები',
+    title: 'როგორ მუშაობს ჩატბოტი და რატომ ცდება?',
     text: 'რა არის ხელოვნური ინტელექტი, როგორ მუშაობს ჩატბოტი და რატომ ცდება ის ზოგჯერ.',
     href: '/basics/',
   },
   {
-    title: 'უსაფრთხოება',
+    tag: 'უსაფრთხოება',
+    title: 'როგორ დავიცვა თავი AI თაღლითობისგან?',
     text: 'პირადი მონაცემების დაცვა, დიპფეიკების ამოცნობა და ხმის კლონირებით თაღლითობა.',
     href: '/safety/',
   },
   {
-    title: 'პასუხისმგებლიანი გამოყენება',
+    tag: 'პასუხისმგებლობა',
+    title: 'როგორ გამოვიყენო AI პატიოსნად?',
     text: 'ფაქტების გადამოწმება, კეთილსინდისიერება, მიკერძოება და საავტორო უფლებები.',
     href: '/responsible-use/',
   },
   {
-    title: 'პრაქტიკა',
+    tag: 'პრაქტიკა',
+    title: 'მზა პრომპტები ყოველდღიური საქმეებისთვის',
     text: 'მზა ქართული პრომპტები სწავლისთვის, მუშაობისთვის და ყოველდღიური საქმეებისთვის.',
   },
   {
-    title: '4D ჩარჩო',
-    text: 'AI-თან მუშაობის ოთხი უნარი: დელეგირება, აღწერა, განსჯა და პასუხისმგებლობა.',
+    tag: '4D ჩარჩო',
+    title: 'AI-თან მუშაობის ოთხი უნარი',
+    text: 'დელეგირება, აღწერა, განსჯა და პასუხისმგებლობა: როგორ ვიმუშაოთ AI-თან გონივრულად.',
     href: '/4d-framework/',
   },
 ];
+
 ---
 
 <BaseLayout title={page.title} description={page.description} ogKey="index" jsonLd={jsonLd}>
-  <section class="prose">
-    <h1>ხელოვნური ინტელექტი გონივრულად, უსაფრთხოდ და პასუხისმგებლობით</h1>
-    <p>
-      AI Fluency საგანმანათლებლო საიტია ყველასთვის. აქ მარტივად და მაგალითებით
-      ავხსნით, როგორ მუშაობს ხელოვნური ინტელექტი, სად შეიძლება დაგეხმაროს და სად უნდა იყო
-      ფრთხილად.
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="hero-badge">ხელოვნური ინტელექტი ყველასთვის</p>
+    <h1 id="hero-title">AI მარტივად, უსაფრთხოდ და პასუხისმგებლობით</h1>
+    <p class="hero-lead">
+      გაიგე, როგორ მუშაობს ჩატბოტი, როგორ შეამოწმო მისი პასუხები და როგორ დაიცვა პირადი
+      მონაცემები.
     </p>
+    <div class="hero-actions">
+      <a class="button button-primary hero-button" href="/basics/">დაიწყე სწავლა</a>
+      <a class="button button-outline hero-button" href="/glossary/">ლექსიკონი</a>
+    </div>
   </section>
 
-  <section aria-labelledby="topics-title">
-    <h2 id="topics-title">რას ვისწავლით</h2>
-    <ul class="cards">
+  <section class="topics" aria-labelledby="topics-title">
+    <h2 id="topics-title" class="visually-hidden">რას ვისწავლით</h2>
+    <ul class="cards topic-cards">
       {
         topics.map((t) => (
-          <li class="card">
-            <h3>{t.href ? <a href={t.href}>{t.title}</a> : t.title}</h3>
+          <li class="card topic-card">
+            <span class="topic-tag">{t.tag}</span>
+            <h3>{t.title}</h3>
             <p>{t.text}</p>
+            {t.href ? (
+              <a class="topic-link" href={t.href} aria-label={`წაიკითხე: ${t.tag}`}>
+                წაიკითხე
+              </a>
+            ) : (
+              <span class="topic-soon">მალე</span>
+            )}
           </li>
         ))
       }
     </ul>
-    <p><a href="/articles/">სტატიების ნახვა →</a></p>
   </section>
+
+  <aside class="reminder" aria-label="შეხსენება">
+    <span class="reminder-icon" aria-hidden="true">!</span>
+    <p>
+      გახსოვდეს: ჩატბოტს ნუ გაუზიარებ პაროლს, მისამართს ან ტელეფონის ნომერს.
+      <a class="reminder-link" href="/safety/">უსაფრთხოების წესები</a>
+    </p>
+  </aside>
 </BaseLayout>
+
+<style>
+  /* მთავარი გვერდი: სათაური და ღილაკები, ქვემოთ ბარათები და შეხსენება */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+    max-width: 44rem;
+    padding-top: 1.75rem;
+  }
+
+  .hero-badge {
+    margin: 0;
+    padding: 0.3rem 0.85rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--brand-ink);
+    background: var(--brand-accent);
+    border-radius: 999px;
+  }
+
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3.1rem);
+    line-height: 1.2;
+    color: var(--color-text);
+  }
+
+  .hero-lead {
+    margin: 0;
+    max-width: 36rem;
+    font-size: 1.15rem;
+    line-height: 1.65;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .hero-button {
+    min-height: 3.1rem;
+    padding-inline: 1.4rem;
+  }
+
+  /* მეორადი ღილაკი: მწვანე კონტური */
+  .button-outline {
+    color: var(--color-focus);
+    background: transparent;
+    box-shadow: inset 0 0 0 2px var(--color-focus);
+  }
+
+  /* ბარათები: მწვანე იარლიყი, სათაური, აღწერა და ბმული */
+  .topics {
+    margin-top: 2.5rem;
+  }
+
+  .topic-cards {
+    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    gap: 1.25rem;
+  }
+
+  .topic-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.4rem;
+  }
+
+  .topic-card h3,
+  .topic-card p {
+    margin: 0;
+  }
+
+  .topic-card h3 {
+    font-size: 1.2rem;
+    line-height: 1.4;
+  }
+
+  .topic-card p {
+    flex: 1;
+    color: var(--color-muted);
+  }
+
+  .topic-tag {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-focus);
+  }
+
+  .topic-link {
+    align-self: flex-start;
+    font-weight: 700;
+  }
+
+  .topic-soon {
+    align-self: flex-start;
+    padding: 0.1rem 0.7rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--brand-ink);
+    background: var(--brand-accent);
+    border-radius: 999px;
+  }
+
+  /* შეხსენება: მუქი ზოლი ოქროსფერი ნიშნით (მუქ თემაში ზედაპირის ფერისაა) */
+  .reminder {
+    --reminder-bg: var(--brand-ink);
+    --reminder-text: #ffffff;
+    --reminder-link: #ffc2d1;
+
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-top: 2.5rem;
+    padding: 1rem 1.25rem;
+    color: var(--reminder-text);
+    background: var(--reminder-bg);
+    border-radius: var(--radius);
+  }
+
+  :global(:root[data-theme='dark']) .reminder {
+    --reminder-bg: #3a242a;
+    --reminder-text: var(--color-text);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme])) .reminder {
+      --reminder-bg: #3a242a;
+      --reminder-text: var(--color-text);
+    }
+  }
+
+  .reminder p {
+    margin: 0;
+    font-weight: 400;
+  }
+
+  .reminder-icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    font-weight: 700;
+    color: var(--brand-ink);
+    background: var(--brand-accent);
+    border-radius: 50%;
+  }
+
+  .reminder-link {
+    margin-left: 0.35rem;
+    font-weight: 700;
+    color: var(--reminder-link);
+  }
+
+  .reminder-link:hover {
+    color: #ffffff;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+</style>
