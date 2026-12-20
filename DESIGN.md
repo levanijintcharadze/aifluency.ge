@@ -105,7 +105,7 @@ AI Fluency looks out onto a complicated subject through clear glass: calm, hones
 
 The system is low-density and quiet. There is one typeface (FiraGO), two weights, one interactive color (wine), a vine-green focus ring, and one warm accent that never carries text. Capsule shapes and generous rounding make it soft and approachable for readers who aren't technical. The frosted glass is the signature: quiet and matte, with no shine, coloured rims or refraction.
 
-Both themes are first-class. Dark mode swaps the ground to a deep warm brown, turns links and headings rose, and darkens the glass. It's a full counterpart, not an inverted afterthought.
+Both themes are first-class. Dark mode swaps the ground to a deep warm brown, turns links rose, and darkens the glass. It's a full counterpart, not an inverted afterthought.
 
 **Key Characteristics:**
 - Frosted-glass panels (header capsule, buttons, menus, banner, cards) over soft, fixed radial blobs of wine, gold and vine green.
