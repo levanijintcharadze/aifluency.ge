@@ -2,7 +2,7 @@
 /**
  * პასუხისმგებლიანი გამოყენების გვერდი: /responsible-use/
  * შიგთავსი src/lib/responsible-use.ts-შია. იქიდან იხატება HTML-იც და Schema.org-იც.
- * აგებულება უსაფრთხოების გვერდს მიჰყვება: მოკლე პასუხი, ცხრილი, სექციები, FAQ, წყაროები.
+ * აგებულება: შესავალი, ოთხი პრინციპი, როდის არ გამოვიყენოთ AI, FAQ, წყაროები.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { formatDate } from '../lib/labels';
@@ -12,8 +12,8 @@ import {
   RESPONSIBLE_PATH,
   RESPONSIBLE_PUBLISHED,
   RESPONSIBLE_UPDATED,
-  disclosureExamples,
   faq,
+  intro,
   principles,
   sources,
   whenNot,
@@ -24,18 +24,11 @@ const site = Astro.site ?? new URL(SITE.url);
 const pageUrl = new URL(RESPONSIBLE_PATH, site).href;
 const termSetId = `${pageUrl}#principles`;
 const sourceList = Object.values(sources);
-const sourceIndex: Record<string, number> = Object.fromEntries(
-  Object.keys(sources).map((id, i) => [id, i + 1]),
-);
 
 const toc = [
-  { href: '#why', label: 'რას ნიშნავს პასუხისმგებლიანი გამოყენება?' },
-  { href: '#overview', label: 'ოთხი პრინციპი მოკლედ' },
-  ...principles.map((p) => ({ href: `#${p.id}`, label: p.name })),
-  { href: '#disclosure', label: 'მაგალითი: როგორ მივუთითო AI-ის დახმარება' },
-  { href: '#when-not', label: 'როდის არ გამოვიყენო AI?' },
+  ...principles.map((p) => ({ href: `#${p.id}`, label: p.title })),
+  { href: '#when-not', label: 'როდის ჯობია AI საერთოდ არ გამოიყენო' },
   { href: '#faq', label: 'ხშირი კითხვები' },
-  { href: '#summary', label: 'შეჯამება' },
   { href: '#sources', label: 'წყაროები და ლიცენზია' },
 ];
 // გვერდითი „ამ გვერდზე“ სია (BaseLayout) იმავე ჩამონათვალს იყენებს.
@@ -140,23 +133,10 @@ const jsonLd = {
       <h1>{page.ogTitle}</h1>
       <p class="meta">
         ბოლო განახლება: <time datetime={RESPONSIBLE_UPDATED.toISOString()}>{formatDate(RESPONSIBLE_UPDATED)}</time>{' '}
-        · კითხვის დრო: დაახლოებით 7 წუთი
+        · კითხვის დრო: დაახლოებით 6 წუთი
       </p>
+      <p class="lead" set:html={intro} />
     </header>
-
-    <section class="summary card" aria-labelledby="summary-short">
-      <h2 id="summary-short">მოკლედ</h2>
-      <p>
-        AI სწრაფად წერს, თარგმნის და ხატავს, მაგრამ შედეგზე პასუხს შენ აგებ. ამ გვერდზე ოთხი
-        პრინციპია: <a href="#fact-checking">ფაქტების გადამოწმება</a>,{' '}
-        <a href="#honesty">კეთილსინდისიერება</a>, <a href="#bias">მიკერძოება</a> და{' '}
-        <a href="#copyright">საავტორო უფლებები</a>.
-      </p>
-      <p>
-        სამი წესი უმეტეს შემთხვევაში საკმარისია: <strong>გადაამოწმე</strong>, <strong>თქვი, სად
-        დაგეხმარა AI</strong> და <strong>პატივი ეცი სხვის შრომას</strong>.
-      </p>
-    </section>
 
     <!-- ვიწრო ეკრანზე: ჩაკეცილი სია. ფართოზე იგივე სია მარცხნივ, გვერდით ჩანს. -->
     <details class="toc-inline">
@@ -168,117 +148,31 @@ const jsonLd = {
       </nav>
     </details>
 
-    <section class="prose" aria-labelledby="why">
-      <h2 id="why">რას ნიშნავს პასუხისმგებლიანი გამოყენება?</h2>
-      <p>
-        პასუხისმგებლიანი გამოყენება ნიშნავს, რომ AI-ს ხელსაწყოდ იყენებ, მაგრამ განსჯას და
-        გადაწყვეტილებას შენ იტოვებ. AI ცდება, მის პასუხებში მიკერძოება შეიძლება იყოს, და ის, რასაც
-        ქმნის, ყოველთვის თავისუფლად გამოსაყენებელი არ არის.
-      </p>
-      <p>
-        აშშ-ის სტანდარტებისა და ტექნოლოგიების ეროვნული ინსტიტუტი (NIST) გენერაციული AI-ის რისკებს
-        შორის ასახელებს მცდარი ინფორმაციის დამაჯერებლად შექმნას და მავნე მიკერძოებას.<a href="#source-1" class="ref">[1]</a>{' '}
-        იუნესკო კი განათლებაში AI-ის ისეთ გამოყენებას გვირჩევს, სადაც ადამიანი რჩება მთავარ
-        მოქმედ პირად.<a href="#source-2" class="ref">[2]</a> ეს გვერდი ამ იდეებს ყოველდღიურ
-        წესებად თარგმნის.
-      </p>
-    </section>
-
-    <section class="prose" aria-labelledby="overview">
-      <h2 id="overview">ოთხი პრინციპი მოკლედ</h2>
-      <p>ქვემოთ ცხრილში თითოეული პრინციპის არსი და მთავარი წესია.</p>
-      <div class="table-wrap">
-        <table>
-          <caption class="visually-hidden">პასუხისმგებლიანი გამოყენების ოთხი პრინციპი</caption>
-          <thead>
-            <tr>
-              <th scope="col">პრინციპი</th>
-              <th scope="col">რას ნიშნავს</th>
-              <th scope="col">მთავარი წესი</th>
-            </tr>
-          </thead>
-          <tbody>
-            {
-              principles.map((p) => (
-                <tr>
-                  <th scope="row">
-                    <a href={`#${p.id}`}>{p.name}</a>
-                    <br />
-                    <span class="en">{p.en}</span>
-                  </th>
-                  <td>{p.definition}</td>
-                  <td>{p.rule}</td>
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
-      </div>
-    </section>
-
     {
       principles.map((p, i) => (
         <section class="competency prose" aria-labelledby={p.id}>
           <h2 id={p.id}>
             <span class="badge" aria-hidden="true">{i + 1}</span>
-            {p.name} <span class="en">({p.en})</span>
+            {p.title}
           </h2>
-          <p class="lead">{p.definition}</p>
-          <p class="question">მთავარი წესი: {p.rule}</p>
-
-          <h3>რა უნდა ვიცოდე</h3>
-          <dl class="subs">
-            {p.points.map((s) => (
-              <>
-                <dt>{s.name}</dt>
-                <dd>{s.text}</dd>
-              </>
-            ))}
-          </dl>
-
-          {p.glossary && (
-            <p class="meta">
-              ტერმინის განმარტება ნახეთ <a href={`/glossary/#${p.glossary}`}>ლექსიკონში</a>.
-            </p>
+          {p.paragraphs.map((html) => <p set:html={html} />)}
+          {p.list && (
+            <>
+              <p set:html={p.list.intro} />
+              <ul class={p.list.quotes ? 'examples' : undefined}>
+                {p.list.items.map((text) =>
+                  p.list?.quotes ? <li><em>„{text}“</em></li> : <li>{text}</li>,
+                )}
+              </ul>
+            </>
           )}
-
-          <h3>მაგალითი</h3>
-          <p>{p.example}</p>
-
-          <h3>შეამოწმე თავი</h3>
-          <ul class="checklist">
-            {p.checklist.map((item) => <li>{item}</li>)}
-          </ul>
-
-          <p class="meta">
-            წყარო:{' '}
-            {p.sourceIds.map((id, j) => (
-              <>
-                {j > 0 && ', '}
-                <a href={`#source-${sourceIndex[id]}`}>[{sourceIndex[id]}]</a>
-              </>
-            ))}
-          </p>
         </section>
       ))
     }
 
-    <section class="prose" aria-labelledby="disclosure">
-      <h2 id="disclosure">მაგალითი: როგორ მივუთითო AI-ის დახმარება</h2>
-      <p>
-        მითითება მოკლე და კონკრეტული უნდა იყოს: რაში დაგეხმარა AI და რა გააკეთე თავად. რამდენიმე
-        ნიმუში, რომელიც შეგიძლია ნამუშევრის ბოლოს დაწერო:
-      </p>
-      <ul class="examples">
-        {disclosureExamples.map((text) => <li>„{text}“</li>)}
-      </ul>
-      <p class="meta">თუ სკოლას, უნივერსიტეტს ან გამომცემელს მითითების საკუთარი ფორმა აქვს, ის გამოიყენე.</p>
-    </section>
-
     <section class="prose" aria-labelledby="when-not">
-      <h2 id="when-not">როდის არ გამოვიყენო AI?</h2>
-      <p>პასუხისმგებლობა იმის ცოდნაცაა, როდის ჯობია AI საერთოდ არ გამოიყენო.</p>
-      <ul class="steps">
+      <h2 id="when-not">როდის ჯობია AI საერთოდ არ გამოიყენო</h2>
+      <ul>
         {
           whenNot.map((s) => (
             <li>
@@ -302,16 +196,6 @@ const jsonLd = {
           </div>
         ))
       }
-    </section>
-
-    <section class="prose" aria-labelledby="summary">
-      <h2 id="summary">შეჯამება</h2>
-      <ul class="checklist">
-        <li><strong>ფაქტები:</strong> AI-ის პასუხი სანდო წყაროში გადაამოწმე, სანამ გამოიყენებ.</li>
-        <li><strong>კეთილსინდისიერება:</strong> იცოდე წესები და თქვი, სად დაგეხმარა AI.</li>
-        <li><strong>მიკერძოება:</strong> იკითხე, ვინ რჩება პასუხის მიღმა, და ადამიანებზე გადაწყვეტილება თავად მიიღე.</li>
-        <li><strong>საავტორო უფლებები:</strong> პატივი ეცი სხვის ნამუშევარს და წაიკითხე სერვისის პირობები.</li>
-      </ul>
     </section>
 
     <section class="prose sources" aria-labelledby="sources">

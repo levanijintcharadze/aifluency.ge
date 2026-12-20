@@ -2,7 +2,7 @@
 /**
  * AI-ის საფუძვლების გვერდი: /basics/
  * შიგთავსი src/lib/basics.ts-შია. იქიდან იხატება HTML-იც და Schema.org-იც.
- * აგებულება უსაფრთხოების გვერდს მიჰყვება: მოკლე პასუხი, ცხრილი, სექციები, FAQ, წყაროები.
+ * აგებულება: შესავალი, ცხრილი, ხუთი ცნება ცოცხალი ტექსტით, „რაში ენდო“, FAQ, წყაროები.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { formatDate } from '../lib/labels';
@@ -14,29 +14,22 @@ import {
   BASICS_UPDATED,
   concepts,
   faq,
-  limits,
+  intro,
   sources,
-  strengths,
+  trustRows,
 } from '../lib/basics';
-import { SAFETY_PATH } from '../lib/safety';
-import { FRAMEWORK_PATH } from '../lib/framework-4d';
 
 const page = PAGES.basics;
 const site = Astro.site ?? new URL(SITE.url);
 const pageUrl = new URL(BASICS_PATH, site).href;
 const termSetId = `${pageUrl}#concepts`;
 const sourceList = Object.values(sources);
-const sourceIndex: Record<string, number> = Object.fromEntries(
-  Object.keys(sources).map((id, i) => [id, i + 1]),
-);
 
 const toc = [
-  { href: '#why', label: 'რატომ ღირს საფუძვლების ცოდნა?' },
-  { href: '#overview', label: 'ხუთი ცნება მოკლედ' },
+  { href: '#overview', label: 'ხუთი ცნება ერთ ცხრილში' },
   ...concepts.map((c) => ({ href: `#${c.id}`, label: c.name })),
-  { href: '#can-cannot', label: 'რა შეუძლია და რა არა' },
+  { href: '#trust', label: 'რაში შეგიძლია ენდო და რაში არა' },
   { href: '#faq', label: 'ხშირი კითხვები' },
-  { href: '#summary', label: 'შეჯამება' },
   { href: '#sources', label: 'წყაროები და ლიცენზია' },
 ];
 // გვერდითი „ამ გვერდზე“ სია (BaseLayout) იმავე ჩამონათვალს იყენებს.
@@ -142,23 +135,10 @@ const jsonLd = {
       <h1>{page.ogTitle}</h1>
       <p class="meta">
         ბოლო განახლება: <time datetime={BASICS_UPDATED.toISOString()}>{formatDate(BASICS_UPDATED)}</time>{' '}
-        · კითხვის დრო: დაახლოებით 7 წუთი
+        · კითხვის დრო: დაახლოებით 6 წუთი
       </p>
+      <p class="lead">{intro}</p>
     </header>
-
-    <section class="summary card" aria-labelledby="summary-short">
-      <h2 id="summary-short">მოკლედ</h2>
-      <p>
-        <a href="#artificial-intelligence">ხელოვნური ინტელექტი</a> კომპიუტერული სისტემებია, რომლებიც{' '}
-        <a href="#machine-learning">მაგალითებზე სწავლობენ</a>. ჩატბოტი{' '}
-        <a href="#large-language-model">დიდი ენობრივი მოდელია</a>: შენს <a href="#prompt">პრომპტზე</a>{' '}
-        პასუხს სიტყვა სიტყვაზე აგებს და წინასწარ ამბობს, რა უნდა მოჰყვეს. ამიტომ ის ზოგჯერ დამაჯერებლად
-        ცდება, ანუ <a href="#hallucination">ჰალუცინაციას</a> განიცდის.
-      </p>
-      <p>
-        მთავარი წესი: <strong>AI კარგი დამხმარეა, მაგრამ მნიშვნელოვანი ფაქტი ყოველთვის გადაამოწმე</strong>.
-      </p>
-    </section>
 
     <!-- ვიწრო ეკრანზე: ჩაკეცილი სია. ფართოზე იგივე სია მარცხნივ, გვერდით ჩანს. -->
     <details class="toc-inline">
@@ -170,31 +150,16 @@ const jsonLd = {
       </nav>
     </details>
 
-    <section class="prose" aria-labelledby="why">
-      <h2 id="why">რატომ ღირს საფუძვლების ცოდნა?</h2>
-      <p>
-        მანქანის სატარებლად ძრავის აწყობა არ გჭირდება, მაგრამ უნდა იცოდე, რომ საწვავი სჭირდება და
-        მუხრუჭი ზოგჯერ ცვდება. AI-საც ასეა: პროგრამირება არ არის საჭირო, მაგრამ თუ იცი, როგორ
-        მუშაობს, უკეთ გაიგებ, სად გამოგადგება, სად შეცდება და რატომ.
-      </p>
-      <p>
-        ამ გვერდზე ხუთი ცნებაა, რომლებზეც დანარჩენი ყველაფერი დგას. ისინი გამოგადგება{' '}
-        <a href={SAFETY_PATH}>უსაფრთხოების</a> და <a href={FRAMEWORK_PATH}>4D ჩარჩოს</a> გვერდების
-        უკეთ გასაგებადაც.
-      </p>
-    </section>
-
     <section class="prose" aria-labelledby="overview">
-      <h2 id="overview">ხუთი ცნება მოკლედ</h2>
-      <p>ქვემოთ ცხრილში თითოეული ცნების არსი და მთავარი აზრია, რომელიც უნდა დაგამახსოვრდეს.</p>
+      <h2 id="overview">ხუთი ცნება ერთ ცხრილში</h2>
       <div class="table-wrap">
         <table>
           <caption class="visually-hidden">ხელოვნური ინტელექტის ხუთი ძირითადი ცნება</caption>
           <thead>
             <tr>
               <th scope="col">ცნება</th>
-              <th scope="col">რას ნიშნავს</th>
-              <th scope="col">მთავარი აზრი</th>
+              <th scope="col">რა არის მარტივად</th>
+              <th scope="col">რა დაგამახსოვრდეს</th>
             </tr>
           </thead>
           <tbody>
@@ -223,71 +188,52 @@ const jsonLd = {
             <span class="badge" aria-hidden="true">{i + 1}</span>
             {c.name} <span class="en">({c.en})</span>
           </h2>
-          <p class="lead">{c.definition}</p>
-          <p class="question">მთავარი აზრი: {c.takeaway}</p>
-
-          <h3>რა უნდა იცოდე</h3>
-          <dl class="subs">
-            {c.points.map((p) => (
-              <>
-                <dt>{p.name}</dt>
-                <dd>{p.text}</dd>
-              </>
-            ))}
-          </dl>
-
-          {c.glossary && (
-            <p class="meta">
-              ტერმინის განმარტება ნახეთ <a href={`/glossary/#${c.glossary}`}>ლექსიკონში</a>.
+          {c.paragraphs.map((html) => <p set:html={html} />)}
+          {c.list && (
+            <>
+              <p>{c.list.intro}</p>
+              <ol>
+                {c.list.items.map((html) => <li set:html={html} />)}
+              </ol>
+            </>
+          )}
+          {c.example && (
+            <p class="example">
+              <em>{c.example.label}:</em> <Fragment set:html={c.example.html} />
             </p>
           )}
-
-          <h3>მაგალითი</h3>
-          <p>{c.example}</p>
-
-          <h3>შეამოწმე თავი</h3>
-          <ul class="checklist">
-            {c.checklist.map((item) => <li>{item}</li>)}
-          </ul>
-
-          <p class="meta">
-            წყარო:{' '}
-            {c.sourceIds.map((id, j) => (
-              <>
-                {j > 0 && ', '}
-                <a href={`#source-${sourceIndex[id]}`}>[{sourceIndex[id]}]</a>
-              </>
-            ))}
-          </p>
+          {c.glossary && (
+            <p class="meta">
+              ტერმინი <a href={`/glossary/#${c.glossary}`}>ლექსიკონში</a>.
+            </p>
+          )}
         </section>
       ))
     }
 
-    <section class="prose" aria-labelledby="can-cannot">
-      <h2 id="can-cannot">რა შეუძლია და რა არა</h2>
-      <p>
-        AI-ს ბევრი რამ კარგად გამოსდის, მაგრამ არის საქმეები, სადაც მასზე მარტო დაყრდნობა არ შეიძლება.
-      </p>
-      <div class="two-col">
-        <div>
-          <h3>კარგად გამოსდის</h3>
-          <ul>
-            {strengths.map((item) => <li>{item}</li>)}
-          </ul>
-        </div>
-        <div>
-          <h3>შენი კონტროლი სჭირდება</h3>
-          <ul>
-            {limits.map((item) => <li>{item}</li>)}
-          </ul>
-        </div>
+    <section class="prose" aria-labelledby="trust">
+      <h2 id="trust">რაში შეგიძლია ენდო და რაში არა</h2>
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">რა გამოსდის AI-ს კარგად და სად სჭირდება შენი შემოწმება</caption>
+          <thead>
+            <tr>
+              <th scope="col">კარგად გამოსდის</th>
+              <th scope="col">შენი შემოწმება სჭირდება</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              trustRows.map(([good, check]) => (
+                <tr>
+                  <td>{good}</td>
+                  <td>{check}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
       </div>
-      <p class="meta">
-        ორივე სია AI Fluency-ის შეჯამებაა წყაროებზე დაყრდნობით.<a href="#source-1" class="ref">[1]</a><a
-          href="#source-2"
-          class="ref">[2]</a
-        >
-      </p>
     </section>
 
     <section class="prose" aria-labelledby="faq">
@@ -300,17 +246,6 @@ const jsonLd = {
           </div>
         ))
       }
-    </section>
-
-    <section class="prose" aria-labelledby="summary">
-      <h2 id="summary">შეჯამება</h2>
-      <ul class="checklist">
-        <li><strong>ხელოვნური ინტელექტი:</strong> ბევრი სხვადასხვა ხელსაწყოა, თითოეული თავის საქმეში.</li>
-        <li><strong>მანქანური სწავლება:</strong> AI მაგალითებზე სწავლობს და მათ ხარვეზებსაც იღებს.</li>
-        <li><strong>ენობრივი მოდელი:</strong> პასუხს შემდეგი სიტყვის პროგნოზით აგებს, ცნობარიდან კი არ კითხულობს.</li>
-        <li><strong>პრომპტი:</strong> უთხარი, ვისთვის, რისთვის და რა ფორმით გჭირდება პასუხი.</li>
-        <li><strong>ჰალუცინაცია:</strong> დამაჯერებელი პასუხი შეიძლება მოგონილი იყოს: გადაამოწმე.</li>
-      </ul>
     </section>
 
     <section class="prose sources" aria-labelledby="sources">
@@ -441,6 +376,13 @@ const jsonLd = {
 
   .lead {
     font-size: 1.1rem;
+  }
+
+  .example {
+    padding: 0.75rem 1rem;
+    border-left: 3px solid var(--color-border);
+    background: var(--color-surface);
+    border-radius: 0 0.5rem 0.5rem 0;
   }
 
   .question {

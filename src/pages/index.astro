@@ -22,30 +22,31 @@ const topics: { tag: string; title: string; text: string; href?: string }[] = [
   {
     tag: 'საფუძვლები',
     title: 'როგორ მუშაობს ჩატბოტი და რატომ ცდება?',
-    text: 'რა არის ხელოვნური ინტელექტი, როგორ მუშაობს ჩატბოტი და რატომ ცდება ის ზოგჯერ.',
+    text: 'რა ხდება ეკრანს მიღმა, როცა ჩატბოტს წერ, და რატომ იგონებს ხანდახან ფაქტებს სრული თავდაჯერებით.',
     href: '/basics/',
   },
   {
     tag: 'უსაფრთხოება',
     title: 'როგორ დავიცვა თავი AI თაღლითობისგან?',
-    text: 'პირადი მონაცემების დაცვა, დიპფეიკების ამოცნობა და ხმის კლონირებით თაღლითობა.',
+    text: 'რა არ უნდა ჩაწერო ჩატბოტში და როგორ ამოიცნო ყალბი ხმა, დიპფეიკი და თაღლითური შეტყობინება.',
     href: '/safety/',
   },
   {
-    tag: 'პასუხისმგებლობა',
+    tag: 'პასუხისმგებლიანი გამოყენება',
     title: 'როგორ გამოვიყენო AI პატიოსნად?',
-    text: 'ფაქტების გადამოწმება, კეთილსინდისიერება, მიკერძოება და საავტორო უფლებები.',
+    text: 'როგორ გადაამოწმო პასუხები, სად მიუთითო AI-ის დახმარება და რაზე არ ღირს მასზე მინდობა.',
     href: '/responsible-use/',
   },
   {
     tag: 'პრაქტიკა',
     title: 'მზა პრომპტები ყოველდღიური საქმეებისთვის',
-    text: 'მზა ქართული პრომპტები სწავლისთვის, მუშაობისთვის და ყოველდღიური საქმეებისთვის.',
+    text: 'მზა ქართული პრომპტები, რომლებსაც დღესვე გამოიყენებ წერილებისთვის, სწავლისთვის და რუტინული საქმეებისთვის.',
+    href: '/articles/mza-qartuli-promptebi/',
   },
   {
     tag: '4D ჩარჩო',
     title: 'AI-თან მუშაობის ოთხი უნარი',
-    text: 'დელეგირება, აღწერა, განსჯა და პასუხისმგებლობა: როგორ ვიმუშაოთ AI-თან გონივრულად.',
+    text: 'ოთხი მარტივი უნარი (Delegation, Description, Discernment, Diligence), რომელიც AI-სთან მუშაობას ჩვევად გიქცევს.',
     href: '/4d-framework/',
   },
 ];
@@ -55,10 +56,10 @@ const topics: { tag: string; title: string; text: string; href?: string }[] = [
 <BaseLayout title={page.title} description={page.description} ogKey="index" jsonLd={jsonLd}>
   <section class="hero" aria-labelledby="hero-title">
     <p class="hero-badge">ხელოვნური ინტელექტი ყველასთვის</p>
-    <h1 id="hero-title">AI მარტივად, უსაფრთხოდ და პასუხისმგებლობით</h1>
+    <h1 id="hero-title">ხელოვნური ინტელექტი ზედმეტი ტერმინებისა და მითების გარეშე</h1>
     <p class="hero-lead">
-      გაიგე, როგორ მუშაობს ჩატბოტი, როგორ შეამოწმო მისი პასუხები და როგორ დაიცვა პირადი
-      მონაცემები.
+      როგორ მუშაობს ჩატბოტი, რაში დაგეხმარება ყოველდღე და სად შეიძლება შეცდეს. მარტივი ქართული
+      გზამკვლევი სწავლისთვის, სამსახურისთვის და უსაფრთხოებისთვის.
     </p>
     <div class="hero-actions">
       <a class="button button-primary hero-button" href="/basics/">დაიწყე სწავლა</a>
@@ -67,7 +68,7 @@ const topics: { tag: string; title: string; text: string; href?: string }[] = [
   </section>
 
   <section class="topics" aria-labelledby="topics-title">
-    <h2 id="topics-title" class="visually-hidden">რას ვისწავლით</h2>
+    <h2 id="topics-title" class="visually-hidden">საიდან დავიწყოთ</h2>
     <ul class="cards topic-cards">
       {
         topics.map((t) => (
@@ -86,6 +87,9 @@ const topics: { tag: string; title: string; text: string; href?: string }[] = [
         ))
       }
     </ul>
+    <p class="topics-more">
+      <a class="button button-outline" href="/articles/">სტატიების ნახვა <span class="arrow" aria-hidden="true">→</span></a>
+    </p>
   </section>
 
   <aside class="reminder" aria-label="შეხსენება">
@@ -186,6 +190,14 @@ const topics: { tag: string; title: string; text: string; href?: string }[] = [
     font-size: 0.85rem;
     font-weight: 700;
     color: var(--color-focus);
+  }
+
+  .topics-more {
+    margin: 1.5rem 0 0;
+  }
+
+  .topics-more .arrow {
+    margin-left: 0.4em;
   }
 
   .topic-link {
