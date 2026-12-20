@@ -18,8 +18,6 @@ colors:
   night-rose: "#f08fa8"
   night-green: "#7fcca3"
   night-border: "#3e2a2f"
-  logo-blue: "#1f5fbf"
-  logo-amber: "#f2a93b"
 typography:
   display:
     fontFamily: "FiraGO, 'Noto Sans Georgian', 'BPG Arial', Sylfaen, system-ui, sans-serif"
@@ -127,8 +125,8 @@ A deep Georgian wine palette ("საფერავი", Saperavi): wine red wi
 ### Tertiary
 - **Gold** (`gold`): the label pill, the "soon" tag, the reminder icon and the warm background blob. Detail and background only, never text; Deep Ink on Gold reads at 8.1:1.
 
-### Logo (for now)
-- **Logo Blue / Logo Amber** (`logo-blue`, `logo-amber`): the logo tile and its dot keep the original colors until the logo is redrawn. They live in `--logo-bg` and `--logo-dot` and are used nowhere else.
+### Logo
+- The mark uses one colour, set by `--logo-color`: Saperavi Wine in light mode and Night Rose in dark mode. On a solid tile (favicon, app icon, profile picture) it is white on Wine.
 
 ### Neutral
 - **Deep Ink** (`deep-ink`): body text and every heading in light mode (16.0:1 on Warm Ground). Headings are told apart by size and weight, not color.
@@ -192,7 +190,7 @@ Behind the glass, three fixed radial blobs (Wine, Gold and a faint Vine Green) g
 
 ## Shapes
 
-Soft and friendly. Cards and overlays use a large 1.25rem radius, buttons a gentler 0.75rem, and icon buttons and tags are full pills. The logo is a rounded square (radius 25% of its side) holding a white „ა“ and an amber dot. Borders are 1px hairlines; only buttons use a 2px border. No sharp corners anywhere.
+Soft and friendly. Cards and overlays use a large 1.25rem radius, buttons a gentler 0.75rem, and icon buttons and tags are full pills. The logo is four rounded tiles, one for each skill of the 4D framework, with a four-point spark cut out of the space between them. Borders are 1px hairlines; only buttons use a 2px border. No sharp corners anywhere.
 
 ## Components
 
