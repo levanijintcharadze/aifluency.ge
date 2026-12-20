@@ -30,9 +30,8 @@
   --brand-ground: #fbf5ef; /* ფონი */
   --brand-muted: #6e5558; /* მეორადი ტექსტი. ფონზე 6.3:1 */
 
-  /* ლოგო ჯერჯერობით ძველი ფერებით რჩება (ცისფერი და ქარვა) */
-  --logo-bg: #1f5fbf;
-  --logo-dot: #f2a93b;
+  /* ლოგოს ფერი: ღია თემაში ღვინისფერი */
+  --logo-color: var(--brand-primary);
 
   --color-bg: var(--brand-ground);
   --color-surface: #ffffff;
@@ -127,6 +126,7 @@ body {
   --color-text: #f6ebec;
   --color-muted: #c7b0b5;
   --color-accent: #f08fa8;
+  --logo-color: #f08fa8;
   --color-accent-strong: #ffc2d1;
   --color-focus: #7fcca3;
   --color-heading: var(--color-text);
@@ -161,6 +161,7 @@ body {
     --color-text: #f6ebec;
     --color-muted: #c7b0b5;
     --color-accent: #f08fa8;
+    --logo-color: #f08fa8;
     --color-accent-strong: #ffc2d1;
     --color-focus: #7fcca3;
     --color-heading: var(--color-text);
