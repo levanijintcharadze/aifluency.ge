@@ -133,7 +133,7 @@ export function buildOgSvg(content: OgContent, metrics: OgMetrics): string {
     <circle cx="50" cy="15" r="5" fill="#F2A93B"/>
   </g>
   <text x="${PAD + 84}" y="116" font-family="FiraGO" font-weight="700" font-size="34" fill="#2A1418">AI Fluency</text>
-  <text x="${PAD}" y="${titleTop - title.size - 18}" font-family="FiraGO" font-weight="700" font-size="26" fill="#7E1F3A">${escapeXml(content.kicker)}</text>
+  <text x="${PAD}" y="${titleTop - title.size - 18}" font-family="FiraGO" font-weight="700" font-size="26" fill="#6E5558">${escapeXml(content.kicker)}</text>
   <text font-family="FiraGO" font-weight="700" font-size="${title.size}" fill="#2A1418">${titleText}</text>
   <text font-family="FiraGO" font-weight="400" font-size="${descSize}" fill="#6E5558">${descText}</text>
   <text x="${PAD}" y="556" font-family="FiraGO" font-weight="400" font-size="26" fill="#6E5558">aifluency.ge</text>

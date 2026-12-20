@@ -22,7 +22,7 @@
   --font-sans: 'FiraGO', 'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', system-ui, sans-serif;
 
   /* ბრენდის ფერები (პალიტრა „საფერავი“: ღვინისფერი, ვაზის მწვანე და ოქროსფერი) */
-  --brand-primary: #7e1f3a; /* მთავარი (ღვინისფერი): სათაურები, ბმულები, ღილაკები, ბრენდი. ფონზე 9.1:1 */
+  --brand-primary: #7e1f3a; /* მთავარი (ღვინისფერი): მხოლოდ ბმულები და ღილაკები. ფონზე 9.1:1 */
   --brand-primary-strong: #5e1429; /* ბმული hover-ზე. ფონზე 12.1:1 */
   --brand-secondary: #2f6b4f; /* მეორადი (ვაზის მწვანე): კლავიატურის ფოკუსის ჩარჩო. ფონზე 5.8:1 */
   --brand-ink: #2a1418; /* მელანი: ტექსტი. ფონზე 16.0:1 */
@@ -41,7 +41,7 @@
   --color-accent: var(--brand-primary);
   --color-accent-strong: var(--brand-primary-strong);
   --color-focus: var(--brand-secondary);
-  --color-heading: var(--brand-primary);
+  --color-heading: var(--color-text);
   --color-highlight: var(--brand-accent);
   --color-on-highlight: var(--brand-ink);
   --color-border: #ecdfd8;
@@ -129,7 +129,7 @@ body {
   --color-accent: #f08fa8;
   --color-accent-strong: #ffc2d1;
   --color-focus: #7fcca3;
-  --color-heading: #f08fa8;
+  --color-heading: var(--color-text);
   --color-border: #3e2a2f;
   --frost-fill: rgb(42 26 30 / 0.55);
   --frost-fill-thick: rgb(42 26 30 / 0.86);
@@ -163,7 +163,7 @@ body {
     --color-accent: #f08fa8;
     --color-accent-strong: #ffc2d1;
     --color-focus: #7fcca3;
-    --color-heading: #f08fa8;
+    --color-heading: var(--color-text);
     --color-border: #3e2a2f;
     --frost-fill: rgb(42 26 30 / 0.55);
     --frost-fill-thick: rgb(42 26 30 / 0.86);
@@ -287,7 +287,7 @@ a:not([class]):hover {
   outline-offset: 2px;
 }
 
-/* სათაურები ღვინისფერია (ფონზე 9.1:1; მუქ თემაში ღია ვარდისფერ-ღვინისფერი, 8.2:1) */
+/* სათაურები ტექსტის ფერისაა: ღვინისფერი მხოლოდ ბმულებს (და მათ ღილაკებს) ეკუთვნის */
 h1,
 h2,
 h3,
@@ -1004,7 +1004,7 @@ html {
   width: 1.25rem;
   height: 1.25rem;
   margin: 0.2em 0 0;
-  accent-color: var(--color-accent);
+  accent-color: var(--color-text);
   cursor: pointer;
 }
 

@@ -17,7 +17,7 @@
       "night-surface": {"role": "neutral", "displayName": "Night Surface (dark theme)", "canonical": "#2a1a1e"},
       "night-text": {"role": "neutral", "displayName": "Night Text (dark theme)", "canonical": "#f6ebec"},
       "night-muted": {"role": "neutral", "displayName": "Night Muted (dark theme)", "canonical": "#c7b0b5"},
-      "night-rose": {"role": "primary", "displayName": "Night Rose (dark-theme headings and links)", "canonical": "#f08fa8"},
+      "night-rose": {"role": "primary", "displayName": "Night Rose (dark-theme links)", "canonical": "#f08fa8"},
       "night-green": {"role": "secondary", "displayName": "Night Green (dark-theme focus)", "canonical": "#7fcca3"},
       "night-border": {"role": "neutral", "displayName": "Night Border (dark theme)", "canonical": "#3e2a2f"},
       "logo-blue": {"role": "tertiary", "displayName": "Logo Blue (logo tile only, for now)", "canonical": "#1f5fbf"},
@@ -96,7 +96,7 @@
   ],
   "narrative": {
     "northStar": "The Clear Window",
-    "overview": "AI Fluency looks out onto a complicated subject through clear glass: calm, honest, nothing hidden. The page is a soft warm ground lit by diffuse pools of light, wine, gold and a little vine green, that drift behind everything. A few surfaces float above it as frosted glass: the sticky header, topic and article cards, and the consent banner. Everything a reader actually reads sits on the plain ground in one calm Georgian sans, at a comfortable measure.\n\nThe system is low-density and quiet. There is one typeface (FiraGO), two weights, one interactive color (wine), a vine-green focus ring, and one warm accent that never carries text. Generous rounding and pill-shaped icon buttons make it soft and approachable for readers who aren't technical. The glass is the signature, and it stays special because there's little of it.\n\nBoth themes are first-class. Dark mode swaps the ground to a deep warm brown, turns links and headings rose, and deepens the glass. It's a full counterpart, not an inverted afterthought.",
+    "overview": "AI Fluency looks out onto a complicated subject through clear glass: calm, honest, nothing hidden. The page is a soft warm ground lit by diffuse pools of light, wine, gold and a little vine green, that drift behind everything. A few surfaces float above it as frosted glass: the sticky header, topic and article cards, and the consent banner. Everything a reader actually reads sits on the plain ground in one calm Georgian sans, at a comfortable measure.\n\nThe system is low-density and quiet. There is one typeface (FiraGO), two weights, one interactive color (wine), a vine-green focus ring, and one warm accent that never carries text. Generous rounding and pill-shaped icon buttons make it soft and approachable for readers who aren't technical. The glass is the signature, and it stays special because there's little of it.\n\nBoth themes are first-class. Dark mode swaps the ground to a deep warm brown, turns links rose, and deepens the glass. It's a full counterpart, not an inverted afterthought.",
     "keyCharacteristics": [
       "Frosted-glass header, cards and overlays over soft, fixed radial blobs of wine, gold and vine green.",
       "One family, FiraGO, in Regular and Bold, self-hosted with a Georgian–Latin subset.",

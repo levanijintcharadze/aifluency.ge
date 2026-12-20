@@ -119,7 +119,7 @@ Both themes are first-class. Dark mode swaps the ground to a deep warm brown, tu
 A deep Georgian wine palette ("საფერავი", Saperavi): wine red with vine green, warmed by a gold spark.
 
 ### Primary
-- **Wine** (`wine`): every heading (h1 to h6), every link, the primary button, the current nav item, the active contents entry and the browser theme color. It reads at 9.1:1 on Warm Ground and 9.8:1 with white text. Links are never underlined; on hover a plain link darkens to **Wine Strong** (`wine-strong`). Wine is close to Deep Ink (1.8:1), so links inside running text are bold and never rely on color alone. In dark mode headings and links become **Night Rose** (`night-rose`, 8.2:1 on Night Ground). The primary button fill stays Wine in both themes.
+- **Wine** (`wine`): links only: every link, the primary button, the current nav item, the active contents entry and the browser theme color. It reads at 9.1:1 on Warm Ground and 9.8:1 with white text. Links are never underlined; on hover a plain link darkens to **Wine Strong** (`wine-strong`). Wine is close to Deep Ink (1.8:1), so links inside running text are bold and never rely on color alone. In dark mode links become **Night Rose** (`night-rose`, 8.2:1 on Night Ground). The primary button fill stays Wine in both themes.
 
 ### Secondary
 - **Vine Green** (`vine-green`): the keyboard focus ring, the outline button and card tags (5.8:1 on Warm Ground). In dark mode it becomes **Night Green** (`night-green`).
@@ -131,7 +131,7 @@ A deep Georgian wine palette ("საფერავი", Saperavi): wine red wi
 - **Logo Blue / Logo Amber** (`logo-blue`, `logo-amber`): the logo tile and its dot keep the original colors until the logo is redrawn. They live in `--logo-bg` and `--logo-dot` and are used nowhere else.
 
 ### Neutral
-- **Deep Ink** (`deep-ink`): body text in light mode (16.0:1 on Warm Ground).
+- **Deep Ink** (`deep-ink`): body text and every heading in light mode (16.0:1 on Warm Ground). Headings are told apart by size and weight, not color.
 - **Warm Muted** (`warm-muted`): secondary text, metadata, footer (6.3:1).
 - **Warm Ground** (`warm-ground`): the page background in light mode.
 - **Paper White** (`paper-white`): solid surface, used where glass falls back and as text on Wine.
@@ -141,7 +141,7 @@ A deep Georgian wine palette ("საფერავი", Saperavi): wine red wi
 ### Named Rules
 **The Gold Never Speaks Rule.** Gold is light, not language. It appears as a highlight fill and a background glow, never as text, icons, links or a button fill.
 
-**The Wine Voice Rule.** Wine is the brand's voice: headings, links, buttons and the current page. Body text stays Deep Ink, and decoration never uses Wine. Links carry no underline; bold weight marks them inside running text.
+**The Wine Means Link Rule.** Wine marks only what you can follow or press: links, buttons and the current page. Headings, kickers and decoration stay in text or muted colors. Links carry no underline; bold weight marks them inside running text.
 
 ## Typography
 
