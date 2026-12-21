@@ -4,9 +4,11 @@
  * შიგთავსი src/lib/safety.ts-შია. იქიდან იხატება HTML-იც და Schema.org-იც.
  * აგებულება 4D ჩარჩოს გვერდს მიჰყვება: მოკლე პასუხი, ცხრილი, სექციები, FAQ, წყაროები.
  */
+import Related from '../components/Related.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { formatDate } from '../lib/labels';
-import { PAGES, SITE } from '../lib/site';
+import { faqNode, organization } from '../lib/schema';
+import { PAGES, SITE, ogImagePath } from '../lib/site';
 import {
   PERSONAL_DATA_SERVICE,
   SAFETY_LICENSE as LICENSE,
@@ -42,84 +44,57 @@ const toc = [
 // გვერდითი „ამ გვერდზე“ სია (BaseLayout) იმავე ჩამონათვალს იყენებს.
 const tocItems = toc.map((item) => ({ depth: 2, slug: item.href.slice(1), text: item.label }));
 
-const organization = {
-  '@type': 'Organization',
-  '@id': `${SITE.url}/#organization`,
-  name: SITE.name,
-  url: SITE.url,
-  logo: { '@type': 'ImageObject', url: new URL('/apple-touch-icon.png', site).href },
-};
-
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': ['Article', 'LearningResource'],
-      '@id': `${pageUrl}#article`,
-      headline: page.ogTitle,
-      name: page.title,
-      description: page.description,
-      inLanguage: 'ka',
-      url: pageUrl,
-      mainEntityOfPage: pageUrl,
-      image: new URL('/og/safety.png', site).href,
-      datePublished: SAFETY_PUBLISHED.toISOString(),
-      dateModified: SAFETY_UPDATED.toISOString(),
-      author: { '@id': organization['@id'] },
-      publisher: organization,
-      license: LICENSE.url,
-      learningResourceType: 'სახელმძღვანელო სტატია',
-      keywords: [
-        'AI უსაფრთხოება',
-        'ხელოვნური ინტელექტი',
-        'თაღლითობა',
-        ...risks.flatMap((r) => [r.name, r.en]),
-      ].join(', '),
-      about: { '@id': termSetId },
-      teaches: risks.map((r) => ({ '@id': `${pageUrl}#${r.id}` })),
-      citation: sourceList.map((s) => ({
-        '@type': 'CreativeWork',
-        name: s.title,
-        datePublished: s.date,
-        url: s.url,
-        publisher: { '@type': 'Organization', name: s.publisher },
-      })),
-    },
-    {
-      '@type': 'DefinedTermSet',
-      '@id': termSetId,
-      name: 'ხელოვნური ინტელექტის ოთხი საფრთხე',
-      inLanguage: 'ka',
-      url: pageUrl,
-      hasDefinedTerm: risks.map((r) => ({
-        '@type': 'DefinedTerm',
-        '@id': `${pageUrl}#${r.id}`,
-        name: r.name,
-        alternateName: r.en,
-        description: r.definition,
-        url: `${pageUrl}#${r.id}`,
-        inDefinedTermSet: termSetId,
-      })),
-    },
-    {
-      '@type': 'FAQPage',
-      '@id': `${pageUrl}#faq`,
-      inLanguage: 'ka',
-      mainEntity: faq.map((item) => ({
-        '@type': 'Question',
-        name: item.q,
-        acceptedAnswer: { '@type': 'Answer', text: item.a },
-      })),
-    },
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'მთავარი', item: new URL('/', site).href },
-        { '@type': 'ListItem', position: 2, name: 'უსაფრთხოება', item: pageUrl },
-      ],
-    },
-  ],
-};
+const jsonLd = [
+  {
+    '@type': ['Article', 'LearningResource'],
+    '@id': `${pageUrl}#article`,
+    headline: page.ogTitle,
+    name: page.title,
+    description: page.description,
+    inLanguage: 'ka',
+    url: pageUrl,
+    mainEntityOfPage: pageUrl,
+    image: new URL(ogImagePath('safety'), site).href,
+    datePublished: SAFETY_PUBLISHED.toISOString(),
+    dateModified: SAFETY_UPDATED.toISOString(),
+    author: organization,
+    publisher: organization,
+    license: LICENSE.url,
+    learningResourceType: 'სახელმძღვანელო სტატია',
+    keywords: [
+      'AI უსაფრთხოება',
+      'ხელოვნური ინტელექტი',
+      'თაღლითობა',
+      ...risks.flatMap((r) => [r.name, r.en]),
+    ].join(', '),
+    about: { '@id': termSetId },
+    teaches: risks.map((r) => ({ '@id': `${pageUrl}#${r.id}` })),
+    citation: sourceList.map((s) => ({
+      '@type': 'CreativeWork',
+      name: s.title,
+      datePublished: s.date,
+      url: s.url,
+      publisher: { '@type': 'Organization', name: s.publisher },
+    })),
+  },
+  {
+    '@type': 'DefinedTermSet',
+    '@id': termSetId,
+    name: 'ხელოვნური ინტელექტის ოთხი საფრთხე',
+    inLanguage: 'ka',
+    url: pageUrl,
+    hasDefinedTerm: risks.map((r) => ({
+      '@type': 'DefinedTerm',
+      '@id': `${pageUrl}#${r.id}`,
+      name: r.name,
+      alternateName: r.en,
+      description: r.definition,
+      url: `${pageUrl}#${r.id}`,
+      inDefinedTermSet: termSetId,
+    })),
+  },
+  faqNode(pageUrl, faq),
+];
 ---
 
 <BaseLayout
@@ -127,7 +102,9 @@ const jsonLd = {
   description={page.description}
   ogKey="safety"
   type="article"
+  published={SAFETY_PUBLISHED}
   modified={SAFETY_UPDATED}
+  crumbs={[{ name: 'უსაფრთხოება', path: SAFETY_PATH }]}
   jsonLd={jsonLd}
   toc={tocItems}
 >
@@ -340,6 +317,8 @@ const jsonLd = {
         </p>
       </div>
     </section>
+
+    <Related pillar="safety" />
   </article>
 </BaseLayout>
 

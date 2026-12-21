@@ -205,6 +205,12 @@ Soft and approachable: bold label, comfortable 2.75rem touch height.
 ### Icon Buttons
 Circular 2.75rem targets in the header bar with a 1px Sand Border outline and no fill, so there is no glass on glass. Hover turns the outline and icon Wine. An open theme trigger keeps the Vine Green outline on a faint tint (`--frost-hover`). 1.1rem icons (Font Awesome Free, GitHub from Simple Icons) inherit text color. Used for GitHub, the theme toggle (sun, moon, half circle) and the mobile menu (bars ↔ ×).
 
+### Text Size
+A round icon button showing a small and a large „ა“, next to the theme trigger. It opens a small solid panel (Paper White, or Night Surface in dark mode) with a decrease button, the current percentage, an increase button and a reset. Steps are 90, 100, 115, 130 and 150%. It changes the root font size, so every size in rem follows; write new sizes in rem. The header collapses to its menu by container width in rem, so larger text collapses it sooner. On phones the logo and header buttons keep their size, so the bar stays on one row, and the GitHub link stays in the footer.
+
+### Share Image
+Every page has its own 1200×630 image, built from one template: Warm Ground, the logo mark very large in Wine and cropped by the right edge, a Gold pill with the section name in Deep Ink, the title in bold Deep Ink, the description in Warm Muted when there is room, and the logo with the site address at the bottom.
+
 ### Chips (Tags)
 - **Style:** pill outline, 1px Sand Border border, 0.85rem text, no fill.
 - **Use:** the article's pillar (საფუძვლები, უსაფრთხოება, …). Not interactive.

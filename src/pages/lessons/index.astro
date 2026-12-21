@@ -2,7 +2,8 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatDate, pillarLabels } from '../../lib/labels';
-import { PAGES } from '../../lib/site';
+import { itemListNode } from '../../lib/schema';
+import { PAGES, SITE } from '../../lib/site';
 
 const page = PAGES.lessons;
 
@@ -10,9 +11,25 @@ const pillarOrder = ['basics', 'safety', 'responsible-use', 'practice', 'framewo
 const lessons = (
   await getCollection('lessons', ({ data }) => (import.meta.env.PROD ? !data.draft : true))
 ).sort((a, b) => pillarOrder.indexOf(a.data.pillar) - pillarOrder.indexOf(b.data.pillar));
+
+const updated = new Date(Math.max(...lessons.map((entry) => entry.data.updated.valueOf()), 0));
+const jsonLd = [
+  itemListNode(
+    `${SITE.url}/lessons/`,
+    lessons.map((entry) => ({ name: entry.data.title, path: `/lessons/${entry.id}/` })),
+  ),
+];
 ---
 
-<BaseLayout title={page.title} description={page.description} ogKey="lessons">
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  ogKey="lessons"
+  pageType="CollectionPage"
+  modified={lessons.length > 0 ? updated : undefined}
+  crumbs={[{ name: 'გაკვეთილის გეგმები', path: '/lessons/' }]}
+  jsonLd={jsonLd}
+>
   <section class="prose">
     <h1>გაკვეთილის გეგმები</h1>
     <p>

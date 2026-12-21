@@ -1,0 +1,86 @@
+---
+/**
+ * „ამავე თემაზე“: იმავე მიმართულების გვერდები (საფუძვლების გვერდი, სტატია, ჩეკლისტი, გაკვეთილი).
+ * სია ავტომატურად იკრიბება `pillar` ველის მიხედვით.
+ */
+import { getCollection } from 'astro:content';
+import type { pillarLabels } from '../lib/labels';
+import { PAGES } from '../lib/site';
+
+interface Props {
+  pillar: keyof typeof pillarLabels;
+}
+
+const { pillar } = Astro.props;
+const published = ({ data }: { data: { draft: boolean } }) => !data.draft;
+
+const guides: Record<string, { path: string; title: string }> = {
+  basics: { path: '/basics/', title: PAGES.basics.ogTitle },
+  safety: { path: '/safety/', title: PAGES.safety.ogTitle },
+  'responsible-use': { path: '/responsible-use/', title: PAGES.responsible.ogTitle },
+  // პრაქტიკას საკუთარი გვერდი არ აქვს: პრომპტის წერა 4D ჩარჩოს „აღწერის“ უნარია
+  practice: { path: '/4d-framework/', title: PAGES.framework.ogTitle },
+  framework: { path: '/4d-framework/', title: PAGES.framework.ogTitle },
+};
+
+const guide = guides[pillar];
+const items = [
+  { kind: 'გზამკვლევი', ...guide },
+  ...(await getCollection('articles', published))
+    .filter((e) => e.data.pillar === pillar)
+    .map((e) => ({ kind: 'სტატია', path: `/articles/${e.id}/`, title: e.data.title })),
+  ...(await getCollection('checklists', published))
+    .filter((e) => e.data.pillar === pillar)
+    .map((e) => ({ kind: 'ჩეკლისტი', path: `/checklists/${e.id}/`, title: e.data.title })),
+  ...(await getCollection('lessons', published))
+    .filter((e) => e.data.pillar === pillar)
+    .map((e) => ({ kind: 'გაკვეთილი', path: `/lessons/${e.id}/`, title: e.data.title })),
+].filter((item) => item.path !== Astro.url.pathname);
+---
+
+{
+  items.length > 0 && (
+    <nav class="related prose no-print" aria-labelledby="related-title">
+      <h2 id="related-title">ამავე თემაზე</h2>
+      <ul>
+        {items.map((item) => (
+          <li>
+            <span class="related-kind">{item.kind}</span>
+            <a href={item.path}>{item.title}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+
+<style>
+  .related {
+    margin-top: 2.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .related ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .related li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.75rem;
+    padding-block: 0.5rem;
+  }
+
+  .related-kind {
+    flex: none;
+    min-width: 6.5rem;
+    color: var(--color-muted);
+  }
+
+  .related a {
+    flex: 1 1 14rem;
+  }
+</style>

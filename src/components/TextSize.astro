@@ -1,0 +1,235 @@
+---
+/**
+ * ტექსტის ზომა: შემცირება, გაზრდა და საწყისზე დაბრუნება.
+ * იცვლება <html>-ის font-size, ამიტომ rem-ებში გაწერილი მთელი საიტი ერთად იზრდება.
+ * არჩევანი localStorage-შია (`text-size`), გვერდის დახატვამდე კი BaseLayout-ის სკრიპტი იყენებს.
+ */
+import { TEXT_SIZES } from '../lib/site';
+---
+
+<div class="text-size" data-text-size data-steps={TEXT_SIZES.join(',')}>
+  <button
+    type="button"
+    class="icon-button text-size-trigger"
+    data-text-size-trigger
+    aria-expanded="false"
+    aria-controls="text-size-panel"
+    aria-label="ტექსტის ზომა"
+    title="ტექსტის ზომა"
+  >
+    <span class="glyph-small" aria-hidden="true">ა</span><span class="glyph-large" aria-hidden="true">ა</span>
+  </button>
+  <div id="text-size-panel" class="text-size-panel" role="group" aria-label="ტექსტის ზომა" hidden>
+    <div class="text-size-row">
+      <button type="button" data-text-size-step="-1" aria-label="ტექსტის შემცირება" title="შემცირება">
+        <span class="glyph-small" aria-hidden="true">ა</span><span aria-hidden="true">−</span>
+      </button>
+      <output class="text-size-value" data-text-size-value aria-live="polite">100%</output>
+      <button type="button" data-text-size-step="1" aria-label="ტექსტის გაზრდა" title="გაზრდა">
+        <span class="glyph-large" aria-hidden="true">ა</span><span aria-hidden="true">+</span>
+      </button>
+    </div>
+    <button type="button" class="text-size-reset" data-text-size-reset>საწყისი ზომა</button>
+  </div>
+</div>
+
+<script>
+  const box = document.querySelector<HTMLElement>('[data-text-size]');
+  const trigger = box?.querySelector<HTMLButtonElement>('[data-text-size-trigger]');
+  const panel = box?.querySelector<HTMLElement>('#text-size-panel');
+  const value = box?.querySelector<HTMLElement>('[data-text-size-value]');
+  const stepButtons = box?.querySelectorAll<HTMLButtonElement>('[data-text-size-step]') ?? [];
+  const reset = box?.querySelector<HTMLButtonElement>('[data-text-size-reset]');
+  const steps = (box?.dataset.steps ?? '100').split(',').map(Number);
+
+  function stored(): number {
+    try {
+      const size = Number(localStorage.getItem('text-size'));
+      return steps.includes(size) ? size : 100;
+    } catch {
+      return 100;
+    }
+  }
+
+  let size = stored();
+
+  function apply(next: number) {
+    size = next;
+    document.documentElement.style.fontSize = size === 100 ? '' : `${size}%`;
+    if (value) value.textContent = `${size}%`;
+    // aria-disabled და არა disabled: ზღვარზე მისვლისას ფოკუსი ღილაკზე რჩება.
+    stepButtons.forEach((button) => {
+      const edge = button.dataset.textSizeStep === '1' ? steps[steps.length - 1] : steps[0];
+      button.setAttribute('aria-disabled', String(size === edge));
+    });
+    reset?.setAttribute('aria-disabled', String(size === 100));
+  }
+
+  function choose(next: number) {
+    // წასაკითხი ადგილი არ უნდა დაიკარგოს: ვიმახსოვრებთ ეკრანზე პირველ ხილულ აბზაცს.
+    const anchor = Array.from(document.querySelectorAll('main :is(h1, h2, h3, p, li, dt, dd)')).find(
+      (el) => el.getBoundingClientRect().top >= 80,
+    );
+    const before = anchor?.getBoundingClientRect().top ?? 0;
+    apply(next);
+    if (anchor && window.scrollY > 0) {
+      // ბრაუზერის საკუთარი scroll anchoring რომ არ დაემთხვეს, დროებით ვთიშავთ.
+      document.documentElement.style.overflowAnchor = 'none';
+      window.scrollBy({ top: anchor.getBoundingClientRect().top - before, behavior: 'instant' });
+      window.setTimeout(() => {
+        document.documentElement.style.overflowAnchor = '';
+      }, 200);
+    }
+    try {
+      if (next === 100) localStorage.removeItem('text-size');
+      else localStorage.setItem('text-size', String(next));
+    } catch {
+      // შენახვა ვერ მოხერხდა (მაგ. პირადი რეჟიმი): ზომა მხოლოდ ამ გვერდზე იცვლება.
+    }
+  }
+
+  function setOpen(open: boolean) {
+    if (!trigger || !panel) return;
+    trigger.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+  }
+
+  const isOpen = () => trigger?.getAttribute('aria-expanded') === 'true';
+
+  trigger?.addEventListener('click', () => setOpen(!isOpen()));
+
+  stepButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const next = steps[steps.indexOf(size) + Number(button.dataset.textSizeStep)];
+      if (next !== undefined) choose(next);
+    });
+  });
+
+  reset?.addEventListener('click', () => {
+    if (size !== 100) choose(100);
+  });
+
+  box?.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isOpen()) {
+      event.stopPropagation();
+      setOpen(false);
+      trigger?.focus();
+    }
+  });
+
+  box?.addEventListener('focusout', (event) => {
+    const next = event.relatedTarget as Node | null;
+    if (next && !box.contains(next)) setOpen(false);
+  });
+
+  document.addEventListener('click', (event) => {
+    if (isOpen() && !box?.contains(event.target as Node)) setOpen(false);
+  });
+
+  // სხვა ჩანართში შეცვლილი ზომა აქაც აისახება.
+  window.addEventListener('storage', (event) => {
+    if (event.key === 'text-size' || event.key === null) apply(stored());
+  });
+
+  apply(size);
+</script>
+
+<style>
+  .text-size-trigger[aria-expanded='true'] {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+    background-color: var(--frost-hover);
+  }
+
+  .text-size-trigger {
+    align-items: baseline;
+    gap: 1px;
+    font: inherit;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .glyph-small {
+    font-size: 0.85rem;
+  }
+
+  .glyph-large {
+    font-size: 1.25rem;
+  }
+
+  /* ღილაკის ნიშანი ხატულაა: ტექსტთან ერთად არ იზრდება */
+  .text-size-trigger .glyph-small,
+  .text-size-trigger .glyph-large {
+    line-height: 39px;
+  }
+
+  .text-size-trigger .glyph-small {
+    font-size: 14px;
+  }
+
+  .text-size-trigger .glyph-large {
+    font-size: 20px;
+  }
+
+  .text-size-panel {
+    position: absolute;
+    z-index: 30;
+    width: max-content;
+    max-width: calc(100vw - 2 * var(--space));
+    background-color: var(--color-surface);
+    padding: 0.5rem;
+    border-radius: 1.25rem;
+  }
+
+  .text-size-panel[hidden] {
+    display: none;
+  }
+
+  .text-size-row {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .text-size-panel button {
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.15rem;
+    min-width: 3.25rem;
+    min-height: 2.75rem;
+    padding: 0 0.6rem;
+    font: inherit;
+    font-weight: 700;
+    line-height: 2.75rem;
+    color: var(--color-text);
+    background: none;
+    border: 1px solid var(--color-border);
+    border-radius: 0.9rem;
+    cursor: pointer;
+  }
+
+  .text-size-panel button:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
+  .text-size-panel button[aria-disabled='true'] {
+    color: var(--color-muted);
+    border-color: transparent;
+    cursor: default;
+  }
+
+  .text-size-value {
+    min-width: 3.75rem;
+    font-weight: 700;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .text-size-panel .text-size-reset {
+    width: 100%;
+    margin-top: 0.35rem;
+    font-size: 0.95rem;
+  }
+</style>

@@ -10,6 +10,8 @@ const publishableFields = {
   title: z.string(),
   description: z.string(),
   pillar: z.enum(['basics', 'safety', 'responsible-use', 'practice', 'framework']),
+  /** პირველი გამოქვეყნების თარიღი */
+  published: z.coerce.date().optional(),
   updated: z.coerce.date(),
   sources: z
     .array(
@@ -33,7 +35,13 @@ const sourceRequired = (noun: string) => ({
 /** სტატიები: src/content/articles/*.md */
 const articles = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/articles' }),
-  schema: z.object(publishableFields).refine(hasSource, sourceRequired('სტატიას')),
+  schema: z
+    .object({
+      ...publishableFields,
+      /** ხშირი კითხვები: ჩანს სტატიის ბოლოს და FAQPage-ის მონაცემებში */
+      faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+    })
+    .refine(hasSource, sourceRequired('სტატიას')),
 });
 
 /**

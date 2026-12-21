@@ -4,20 +4,26 @@ import SiteHeader from '../components/SiteHeader.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
 import Toc, { type TocItem } from '../components/Toc.astro';
 import SocialLinks from '../components/SocialLinks.astro';
-import { GOOGLE_TAG_ID, SITE } from '../lib/site';
+import { buildGraph, type Crumb, type PageType, type SchemaNode } from '../lib/schema';
+import { GOOGLE_TAG_ID, SITE, TEXT_SIZES, ogImagePath } from '../lib/site';
 
 interface Props {
   title: string;
   description?: string;
-  /** გაზიარების სურათის სახელი: /og/<ogKey>.png. თუ არ არის, საერთო სურათი გამოიყენება. */
+  /** გაზიარების სურათის სახელი: /og/<ogKey>.png. თუ არ არის, მთავარი გვერდის სურათი გამოიყენება. */
   ogKey?: string;
   type?: 'website' | 'article';
-  /** სტატიის ბოლო განახლება */
+  /** პირველი გამოქვეყნება */
+  published?: Date;
+  /** ბოლო განახლება */
   modified?: Date;
   /** ძიების სისტემებმა გვერდი არ უნდა დააინდექსონ (404, მონახაზები) */
   noindex?: boolean;
-  /** Schema.org სტრუქტურირებული მონაცემები */
-  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  /** ნავიგაციის ბილიკი „მთავარის“ გარეშე, ბოლოს თავად გვერდი */
+  crumbs?: Crumb[];
+  pageType?: PageType;
+  /** გვერდის საკუთარი Schema.org ჩანაწერები: საერთო ნაწილს lib/schema.ts ამატებს */
+  jsonLd?: SchemaNode[];
   /** „ამ გვერდზე“ სიის სათაურები (ჩანს მხოლოდ ფართო ეკრანზე) */
   toc?: TocItem[];
 }
@@ -25,28 +31,47 @@ interface Props {
 const {
   title,
   description = SITE.description,
-  ogKey,
+  ogKey = 'index',
   type = 'website',
+  published,
   modified,
   noindex = false,
-  jsonLd,
+  crumbs = [],
+  pageType = 'WebPage',
+  jsonLd = [],
   toc = [],
 } = Astro.props;
 const hasToc = toc.filter((item) => item.depth === 2 || item.depth === 3).length > 1;
 
 const site = Astro.site ?? new URL(SITE.url);
-const pageTitle = title === SITE.name ? SITE.name : `${title} | ${SITE.name}`;
+// გრძელ სათაურს საიტის სახელი აღარ ემატება: ძიებაში ბოლო მაინც მოიჭრებოდა.
+const pageTitle =
+  title.includes(SITE.name) || title.length > 60 ? title : `${title} | ${SITE.name}`;
 const canonical = new URL(Astro.url.pathname, site);
-const ogImage = new URL(ogKey ? `/og/${ogKey}.png` : '/og.png', site);
-const structuredData = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : undefined;
+const ogImage = new URL(ogImagePath(ogKey), site);
+const structuredData = noindex
+  ? undefined
+  : JSON.stringify(
+      buildGraph({
+        url: canonical.href,
+        title,
+        description,
+        image: ogImage.href,
+        pageType,
+        crumbs,
+        published,
+        modified,
+        nodes: jsonLd,
+      }),
+    ).replace(/</g, '\\u003c');
 ---
 
 <!doctype html>
 <html lang="ka">
   <head>
     <meta charset="utf-8" />
-    <script is:inline>
-      // თემა გვერდის დახატვამდე დგინდება, რომ ეკრანი არ „აციმციმდეს“.
+    <script is:inline define:vars={{ textSizes: TEXT_SIZES }}>
+      // თემა და ტექსტის ზომა გვერდის დახატვამდე დგინდება, რომ ეკრანი არ „აციმციმდეს“.
       (function () {
         var root = document.documentElement;
         root.classList.add('js');
@@ -61,13 +86,20 @@ const structuredData = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') 
           theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         }
         root.dataset.theme = theme;
+        try {
+          var size = Number(localStorage.getItem('text-size'));
+          if (size !== 100 && textSizes.indexOf(size) !== -1) root.style.fontSize = size + '%';
+        } catch (e) {}
       })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}
+    />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
@@ -85,11 +117,13 @@ const structuredData = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') 
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={pageTitle} />
-    {modified && <meta property="article:modified_time" content={modified.toISOString()} />}
+    {type === 'article' && published && <meta property="article:published_time" content={published.toISOString()} />}
+    {type === 'article' && modified && <meta property="article:modified_time" content={modified.toISOString()} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={pageTitle} />
     {structuredData && <script is:inline type="application/ld+json" set:html={structuredData} />}
 
     <meta name="generator" content={Astro.generator} />

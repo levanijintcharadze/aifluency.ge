@@ -1,8 +1,11 @@
 ---
 import { getCollection, render } from 'astro:content';
+import Faq from '../../components/Faq.astro';
+import Related from '../../components/Related.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatDate, pillarLabels } from '../../lib/labels';
-import { SITE, articleOgKey } from '../../lib/site';
+import { LICENSE_URL, organization, faqNode } from '../../lib/schema';
+import { SITE, articleOgKey, ogImagePath } from '../../lib/site';
 
 export async function getStaticPaths() {
   const articles = await getCollection('articles', ({ data }) =>
@@ -16,34 +19,39 @@ export async function getStaticPaths() {
 
 const { article } = Astro.props;
 const { Content, headings } = await render(article);
-const { title, description, pillar, updated, sources, draft } = article.data;
+const { title, description, pillar, published, updated, sources, draft, faq } = article.data;
 
 const toc = [
   ...headings,
+  ...(faq.length > 0 ? [{ depth: 2, slug: 'faq', text: 'ხშირი კითხვები' }] : []),
   ...(sources.length > 0 ? [{ depth: 2, slug: 'sources-title', text: 'წყაროები' }] : []),
 ];
 
 const site = Astro.site ?? new URL(SITE.url);
+const pageUrl = new URL(Astro.url.pathname, site).href;
 const ogKey = articleOgKey(article.id);
-const jsonLd = {
-  '@context': 'https://schema.org',
+const mainNode = {
   '@type': 'Article',
+  '@id': `${pageUrl}#article`,
   headline: title,
   description,
   inLanguage: 'ka',
+  ...(published && { datePublished: published.toISOString() }),
   dateModified: updated.toISOString(),
-  mainEntityOfPage: new URL(Astro.url.pathname, site).href,
-  image: new URL(`/og/${ogKey}.png`, site).href,
+  mainEntityOfPage: { '@id': `${pageUrl}#webpage` },
+  image: new URL(ogImagePath(ogKey), site).href,
   articleSection: pillarLabels[pillar],
-  publisher: {
-    '@type': 'Organization',
-    name: SITE.name,
-    url: SITE.url,
-    sameAs: SITE.social.map((item) => item.url),
-    logo: { '@type': 'ImageObject', url: new URL('/apple-touch-icon.png', site).href },
-  },
+  license: LICENSE_URL,
+  isAccessibleForFree: true,
+  author: organization,
+  publisher: organization,
   citation: sources.map((source) => source.url),
 };
+const jsonLd = [mainNode, ...(faq.length > 0 ? [faqNode(pageUrl, faq)] : [])];
+const crumbs = [
+  { name: 'სტატიები', path: '/articles/' },
+  { name: title, path: Astro.url.pathname },
+];
 ---
 
 <BaseLayout
@@ -51,7 +59,9 @@ const jsonLd = {
   description={description}
   ogKey={ogKey}
   type="article"
+  published={published}
   modified={updated}
+  crumbs={crumbs}
   noindex={draft}
   jsonLd={jsonLd}
   toc={toc}
@@ -73,6 +83,8 @@ const jsonLd = {
 
     <Content />
 
+    {faq.length > 0 && <Faq items={faq} />}
+
     {
       sources.length > 0 && (
         <section aria-labelledby="sources-title">
@@ -89,5 +101,6 @@ const jsonLd = {
         </section>
       )
     }
+    <Related pillar={pillar} />
   </article>
 </BaseLayout>

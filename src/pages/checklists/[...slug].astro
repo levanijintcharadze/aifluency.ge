@@ -1,8 +1,10 @@
 ---
 import { getCollection, render } from 'astro:content';
+import Related from '../../components/Related.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatDate, pillarLabels } from '../../lib/labels';
-import { SITE, checklistOgKey } from '../../lib/site';
+import { LICENSE_URL, organization } from '../../lib/schema';
+import { SITE, checklistOgKey, ogImagePath } from '../../lib/site';
 
 export async function getStaticPaths() {
   const checklists = await getCollection('checklists', ({ data }) =>
@@ -16,7 +18,7 @@ export async function getStaticPaths() {
 
 const { checklist } = Astro.props;
 const { Content, headings } = await render(checklist);
-const { title, description, pillar, updated, sources, draft } = checklist.data;
+const { title, description, pillar, published, updated, sources, draft } = checklist.data;
 
 const toc = [
   ...headings,
@@ -24,28 +26,30 @@ const toc = [
 ];
 
 const site = Astro.site ?? new URL(SITE.url);
+const pageUrl = new URL(Astro.url.pathname, site).href;
 const ogKey = checklistOgKey(checklist.id);
-const jsonLd = {
-  '@context': 'https://schema.org',
+const mainNode = {
   '@type': 'Article',
+  '@id': `${pageUrl}#checklist`,
   headline: title,
   description,
   inLanguage: 'ka',
+  ...(published && { datePublished: published.toISOString() }),
   dateModified: updated.toISOString(),
-  mainEntityOfPage: new URL(Astro.url.pathname, site).href,
-  image: new URL(`/og/${ogKey}.png`, site).href,
+  mainEntityOfPage: { '@id': `${pageUrl}#webpage` },
+  image: new URL(ogImagePath(ogKey), site).href,
   articleSection: pillarLabels[pillar],
   genre: 'ჩეკლისტი',
-  license: 'https://creativecommons.org/licenses/by-sa/4.0/',
-  publisher: {
-    '@type': 'Organization',
-    name: SITE.name,
-    url: SITE.url,
-    sameAs: SITE.social.map((item) => item.url),
-    logo: { '@type': 'ImageObject', url: new URL('/apple-touch-icon.png', site).href },
-  },
+  license: LICENSE_URL,
+  author: organization,
+  publisher: organization,
   citation: sources.map((source) => source.url),
 };
+const jsonLd = [mainNode];
+const crumbs = [
+  { name: 'ჩეკლისტები', path: '/checklists/' },
+  { name: title, path: Astro.url.pathname },
+];
 ---
 
 <BaseLayout
@@ -53,7 +57,9 @@ const jsonLd = {
   description={description}
   ogKey={ogKey}
   type="article"
+  published={published}
   modified={updated}
+  crumbs={crumbs}
   noindex={draft}
   jsonLd={jsonLd}
   toc={toc}
@@ -67,6 +73,7 @@ const jsonLd = {
         <span class="tag">{pillarLabels[pillar]}</span>
       </p>
       <h1>{title}</h1>
+      <p class="lead">{description}</p>
       <p class="meta">
         ბოლო განახლება: <time datetime={updated.toISOString()}>{formatDate(updated)}</time>
         {sources.length > 0 && <> · <a href="#sources-title">წყაროები ({sources.length})</a></>}
@@ -99,6 +106,7 @@ const jsonLd = {
     <p class="meta print-only">
       {SITE.name} · {new URL(Astro.url.pathname, site).href} · CC BY-SA 4.0
     </p>
+    <Related pillar={pillar} />
   </article>
 </BaseLayout>
 

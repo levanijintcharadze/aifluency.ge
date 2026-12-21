@@ -11,7 +11,7 @@ const toc = [
 ];
 ---
 
-<BaseLayout title={page.title} description={page.description} ogKey="about" toc={toc}>
+<BaseLayout title={page.title} description={page.description} ogKey="about" pageType="AboutPage" crumbs={[{ name: page.title, path: '/about/' }]} toc={toc}>
   <article class="prose">
     <h1>პროექტის შესახებ</h1>
     <p>

@@ -1,23 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { PAGES, SITE } from '../lib/site';
+import { PAGES } from '../lib/site';
 
 const page = PAGES.index;
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: SITE.name,
-  url: SITE.url,
-  description: page.description,
-  inLanguage: 'ka',
-  publisher: {
-    '@type': 'Organization',
-    name: SITE.name,
-    url: SITE.url,
-    sameAs: SITE.social.map((item) => item.url),
-  },
-};
-
 const topics: { tag: string; title: string; text: string; href?: string }[] = [
   {
     tag: 'საფუძვლები',
@@ -53,7 +38,7 @@ const topics: { tag: string; title: string; text: string; href?: string }[] = [
 
 ---
 
-<BaseLayout title={page.title} description={page.description} ogKey="index" jsonLd={jsonLd}>
+<BaseLayout title={page.title} description={page.description} ogKey="index">
   <section class="hero" aria-labelledby="hero-title">
     <p class="hero-badge">ხელოვნური ინტელექტი ყველასთვის</p>
     <h1 id="hero-title">ხელოვნური ინტელექტი ზედმეტი ტერმინებისა და მითების გარეშე</h1>
@@ -124,7 +109,7 @@ const topics: { tag: string; title: string; text: string; href?: string }[] = [
 
   .hero h1 {
     margin: 0;
-    font-size: clamp(2rem, 5vw, 3.1rem);
+    font-size: min(clamp(2rem, 5vw, 3.1rem), 10vw);
     line-height: 1.2;
     color: var(--color-text);
   }
@@ -160,7 +145,7 @@ const topics: { tag: string; title: string; text: string; href?: string }[] = [
   }
 
   .topic-cards {
-    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
     gap: 1.25rem;
   }
 
@@ -244,6 +229,7 @@ const topics: { tag: string; title: string; text: string; href?: string }[] = [
   }
 
   .reminder p {
+    min-width: 0;
     margin: 0;
     font-weight: 400;
   }
