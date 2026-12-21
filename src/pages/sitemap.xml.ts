@@ -5,7 +5,7 @@ import { BASICS_PATH, BASICS_UPDATED } from '../lib/basics';
 import { RESPONSIBLE_PATH, RESPONSIBLE_UPDATED } from '../lib/responsible-use';
 import { SAFETY_PATH, SAFETY_UPDATED } from '../lib/safety';
 
-const staticPaths = ['/', '/articles/', '/checklists/', '/lessons/', '/glossary/', '/about/', '/privacy/'];
+const staticPaths = ['/', '/glossary/', '/about/', '/privacy/'];
 
 export const GET: APIRoute = async ({ site }) => {
   const base = site ?? new URL('https://aifluency.ge');
@@ -13,7 +13,16 @@ export const GET: APIRoute = async ({ site }) => {
   const checklists = await getCollection('checklists', ({ data }) => !data.draft);
   const lessons = await getCollection('lessons', ({ data }) => !data.draft);
 
+  // სიის გვერდი მაშინ იცვლება, როცა მისი ყველაზე ახალი ჩანაწერი
+  const newest = (items: { data: { updated: Date } }[]) =>
+    items.length > 0
+      ? new Date(Math.max(...items.map((item) => item.data.updated.valueOf()))).toISOString().slice(0, 10)
+      : undefined;
+
   const entries = [
+    { loc: new URL('/articles/', base).href, lastmod: newest(articles) },
+    { loc: new URL('/checklists/', base).href, lastmod: newest(checklists) },
+    { loc: new URL('/lessons/', base).href, lastmod: newest(lessons) },
     ...staticPaths.map((path) => ({ loc: new URL(path, base).href, lastmod: undefined as string | undefined })),
     { loc: new URL(BASICS_PATH, base).href, lastmod: BASICS_UPDATED.toISOString().slice(0, 10) },
     { loc: new URL(FRAMEWORK_PATH, base).href, lastmod: FRAMEWORK_UPDATED.toISOString().slice(0, 10) },

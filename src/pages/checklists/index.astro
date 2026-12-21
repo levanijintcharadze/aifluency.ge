@@ -2,16 +2,33 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatDate, pillarLabels } from '../../lib/labels';
-import { PAGES } from '../../lib/site';
+import { itemListNode } from '../../lib/schema';
+import { PAGES, SITE } from '../../lib/site';
 
 const page = PAGES.checklists;
 
 const checklists = (
   await getCollection('checklists', ({ data }) => (import.meta.env.PROD ? !data.draft : true))
 ).sort((a, b) => a.data.title.localeCompare(b.data.title, 'ka'));
+
+const updated = new Date(Math.max(...checklists.map((entry) => entry.data.updated.valueOf()), 0));
+const jsonLd = [
+  itemListNode(
+    `${SITE.url}/checklists/`,
+    checklists.map((entry) => ({ name: entry.data.title, path: `/checklists/${entry.id}/` })),
+  ),
+];
 ---
 
-<BaseLayout title={page.title} description={page.description} ogKey="checklists">
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  ogKey="checklists"
+  pageType="CollectionPage"
+  modified={checklists.length > 0 ? updated : undefined}
+  crumbs={[{ name: 'ჩეკლისტები', path: '/checklists/' }]}
+  jsonLd={jsonLd}
+>
   <section class="prose">
     <h1>ჩეკლისტები</h1>
     <p>

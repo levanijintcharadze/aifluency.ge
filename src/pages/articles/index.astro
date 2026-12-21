@@ -2,17 +2,37 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatDate, pillarLabels } from '../../lib/labels';
-import { PAGES } from '../../lib/site';
+import { itemListNode } from '../../lib/schema';
+import { PAGES, SITE } from '../../lib/site';
 
 const page = PAGES.articles;
 
 const articles = (
   await getCollection('articles', ({ data }) => (import.meta.env.PROD ? !data.draft : true))
 ).sort((a, b) => b.data.updated.valueOf() - a.data.updated.valueOf());
+
+const updated = new Date(Math.max(...articles.map((entry) => entry.data.updated.valueOf()), 0));
+const jsonLd = [
+  itemListNode(
+    `${SITE.url}/articles/`,
+    articles.map((entry) => ({ name: entry.data.title, path: `/articles/${entry.id}/` })),
+  ),
+];
 ---
 
-<BaseLayout title={page.title} description={page.description} ogKey="articles">
-  <h1>სტატიები</h1>
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  ogKey="articles"
+  pageType="CollectionPage"
+  modified={articles.length > 0 ? updated : undefined}
+  crumbs={[{ name: 'სტატიები', path: '/articles/' }]}
+  jsonLd={jsonLd}
+>
+  <section class="prose">
+    <h1>სტატიები</h1>
+    <p>{page.description}</p>
+  </section>
 
   {
     articles.length === 0 ? (

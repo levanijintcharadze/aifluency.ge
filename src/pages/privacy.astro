@@ -4,7 +4,7 @@ import { formatDate } from '../lib/labels';
 import { GOOGLE_TAG_ID, PAGES, SITE } from '../lib/site';
 
 const page = PAGES.privacy;
-const updated = new Date('2026-11-27');
+const updated = new Date('2026-12-21');
 const toc = [
   { depth: 2, slug: 'summary', text: 'მოკლედ' },
   { depth: 2, slug: 'data', text: 'რას ვაგროვებთ და რისთვის' },
@@ -14,7 +14,7 @@ const toc = [
 ];
 ---
 
-<BaseLayout title={page.title} description={page.description} ogKey="privacy" toc={toc}>
+<BaseLayout title={page.title} description={page.description} ogKey="privacy" modified={updated} crumbs={[{ name: page.title, path: '/privacy/' }]} toc={toc}>
   <article class="prose">
     <h1>კონფიდენციალურობა და ქუქი-ფაილები</h1>
     <p class="meta">ბოლო განახლება: <time datetime={updated.toISOString()}>{formatDate(updated)}</time></p>
@@ -60,7 +60,7 @@ const toc = [
       </table>
     </div>
     <p>
-      გარდა ამისა, საიტი შენს ბრაუზერში (localStorage) ინახავს ორ პარამეტრს: არჩეულ თემას (ღია ან მუქი) და ქუქი-ფაილებზე შენს პასუხს. ეს ინფორმაცია მხოლოდ შენს მოწყობილობაზე რჩება და არსად იგზავნება.
+      გარდა ამისა, საიტი შენს ბრაუზერში (localStorage) ინახავს სამ პარამეტრს: არჩეულ თემას (ღია ან მუქი), ტექსტის ზომას და ქუქი-ფაილებზე შენს პასუხს. ეს ინფორმაცია მხოლოდ შენს მოწყობილობაზე რჩება და არსად იგზავნება.
     </p>
 
     <h2 id="choice">როგორ შევცვალო არჩევანი</h2>

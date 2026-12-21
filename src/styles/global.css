@@ -46,7 +46,7 @@
   --color-border: #ecdfd8;
 
   --radius: 1.25rem;
-  --space: 1rem;
+  --space: min(1rem, 5vw);
   --measure: 70ch;
 }
 
@@ -68,6 +68,8 @@ body {
   line-height: 1.7;
   color: var(--color-text);
   background: var(--color-bg);
+  /* გადიდებული ტექსტისას გრძელი ქართული სიტყვა ეკრანს არ გასცდეს */
+  overflow-wrap: break-word;
 }
 
 /*
@@ -206,6 +208,7 @@ body::before {
  * და ღილაკებს ცალკე border არ დასჭირდეთ.
  */
 .theme-menu,
+.text-size-panel,
 .consent-banner,
 .button-secondary,
 .letter-index a {
@@ -219,6 +222,7 @@ body::before {
 }
 
 .theme-menu,
+.text-size-panel,
 .consent-banner {
   background-color: var(--frost-fill-thick);
   box-shadow:
@@ -305,7 +309,12 @@ h3 {
 }
 
 h1 {
-  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  /* 9vw: გადიდებული ტექსტისას გრძელი სიტყვა ტელეფონზეც ერთ ხაზში ეტევა */
+  font-size: min(clamp(1.6rem, 5vw, 2.4rem), 9vw);
+}
+
+h2 {
+  font-size: min(1.5em, 8vw);
 }
 
 .container {
@@ -364,6 +373,8 @@ main :is(p, td, blockquote) a:not([class]),
   top: 0;
   z-index: 20;
   padding-top: 0.75rem;
+  /* მენიუს ჩაკეცვა სიგანეს rem-ებში ზომავს, ამიტომ ტექსტის გადიდებასაც ითვალისწინებს */
+  container-type: inline-size;
 }
 
 .header-inner {
@@ -488,9 +499,15 @@ main :is(p, td, blockquote) a:not([class]),
   height: 1.1rem;
 }
 
-/* თემის არჩევა: ღია / მუქი / ავტომატური */
-.theme-picker {
+/* თემის არჩევა: ღია / მუქი / ავტომატური. ტექსტის ზომის პანელი TextSize.astro-შია. */
+.theme-picker,
+.text-size {
   position: relative;
+}
+
+.text-size-panel {
+  top: calc(100% + 0.75rem);
+  right: 0;
 }
 
 .theme-trigger {
@@ -606,7 +623,7 @@ main :is(p, td, blockquote) a:not([class]),
 }
 
 /* ვიწრო ეკრანები (60rem-მდე, სადაც ზოლში ლოგო, ხუთი ბმული და ღილაკები ერთ რიგში ვერ ეტევა): მენიუ იმალება და ღილაკით იხსნება */
-@media (max-width: 59.99rem) {
+@container (max-width: 59.99rem) {
   .header-actions {
     order: 2;
   }
@@ -641,6 +658,56 @@ main :is(p, td, blockquote) a:not([class]),
   }
 }
 
+/* ტელეფონი: GitHub-ის ბმული ფუტერში რჩება, რომ ტექსტის ზომა, თემა და მენიუ ლოგოსთან ერთ რიგში ჩაეტიოს */
+@container (max-width: 34rem) {
+  .header-repo,
+  .theme-trigger .chevron {
+    display: none;
+  }
+
+  /* ღილაკები და ლოგო აქ ტექსტთან ერთად აღარ იზრდება, რომ header ერთ რიგში დარჩეს */
+  .header-inner {
+    gap: 4px 8px;
+    padding: 8px 10px;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .header-actions .icon-button {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+
+  .header-actions .icon-button .icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .logo {
+    gap: 9px;
+    font-size: min(1.2rem, 5.4vw);
+  }
+
+  /* მენიუები header-ის მარჯვენა კიდეს უსწორდება და ეკრანს არ სცდება */
+  .text-size,
+  .theme-picker {
+    position: static;
+  }
+
+  .text-size-panel,
+  .theme-menu {
+    top: calc(100% + 8px);
+    right: var(--space);
+  }
+}
+
+.lead {
+  font-size: 1.1rem;
+}
+
 main {
   padding-block: 2rem 3rem;
 }
@@ -649,7 +716,7 @@ main {
 .cards {
   display: grid;
   gap: var(--space);
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
   padding: 0;
   list-style: none;
 }
@@ -998,6 +1065,10 @@ html {
   align-items: flex-start;
   padding: 0.4rem 0;
   cursor: pointer;
+}
+
+.checklist-page .task-list-item label > span {
+  min-width: 0;
 }
 
 .checklist-page .task-list-item input {

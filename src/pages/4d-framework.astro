@@ -7,9 +7,11 @@
  * GEO (AI-ძიებისთვის): თავში მოკლე პასუხი, თითოეული სექციის პირველ წინადადებაში განმარტება,
  * დასახელებული ავტორები და თარიღები, ხილული FAQ და მისი FAQPage, DefinedTermSet და ციტირების ფორმა.
  */
+import Related from '../components/Related.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { formatDate } from '../lib/labels';
-import { PAGES, SITE } from '../lib/site';
+import { faqNode, organization } from '../lib/schema';
+import { PAGES, SITE, ogImagePath } from '../lib/site';
 import {
   FRAMEWORK_PATH,
   FRAMEWORK_PUBLISHED,
@@ -41,109 +43,82 @@ const toc = [
 // გვერდითი „ამ გვერდზე“ სია (BaseLayout) იმავე ჩამონათვალს იყენებს.
 const tocItems = toc.map((item) => ({ depth: 2, slug: item.href.slice(1), text: item.label }));
 
-const organization = {
-  '@type': 'Organization',
-  '@id': `${SITE.url}/#organization`,
-  name: SITE.name,
-  url: SITE.url,
-  logo: { '@type': 'ImageObject', url: new URL('/apple-touch-icon.png', site).href },
-};
-
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': ['Article', 'LearningResource'],
-      '@id': `${pageUrl}#article`,
-      headline: page.ogTitle,
-      name: page.title,
-      description: page.description,
-      inLanguage: 'ka',
-      url: pageUrl,
-      mainEntityOfPage: pageUrl,
-      image: new URL('/og/framework.png', site).href,
-      datePublished: FRAMEWORK_PUBLISHED.toISOString(),
-      dateModified: FRAMEWORK_UPDATED.toISOString(),
-      author: { '@id': organization['@id'] },
-      publisher: organization,
+const jsonLd = [
+  {
+    '@type': ['Article', 'LearningResource'],
+    '@id': `${pageUrl}#article`,
+    headline: page.ogTitle,
+    name: page.title,
+    description: page.description,
+    inLanguage: 'ka',
+    url: pageUrl,
+    mainEntityOfPage: pageUrl,
+    image: new URL(ogImagePath('framework'), site).href,
+    datePublished: FRAMEWORK_PUBLISHED.toISOString(),
+    dateModified: FRAMEWORK_UPDATED.toISOString(),
+    author: organization,
+    publisher: organization,
+    license: SRC.license.url,
+    learningResourceType: 'სახელმძღვანელო სტატია',
+    educationalLevel: ['სკოლა', 'უნივერსიტეტი'],
+    audience: [
+      { '@type': 'EducationalAudience', educationalRole: 'student' },
+      { '@type': 'EducationalAudience', educationalRole: 'teacher' },
+    ],
+    keywords: [
+      '4D ჩარჩო',
+      'AI Fluency',
+      'AI Fluency Framework',
+      'ხელოვნური ინტელექტი',
+      ...competencies.flatMap((c) => [c.name, c.en]),
+    ].join(', '),
+    about: { '@id': termSetId },
+    teaches: competencies.map((c) => ({ '@id': `${pageUrl}#${c.id}` })),
+    isBasedOn: {
+      '@type': 'CreativeWork',
+      name: SRC.title,
+      version: SRC.version,
+      datePublished: SRC.published,
+      url: SRC.record,
+      sameAs: SRC.website,
       license: SRC.license.url,
-      learningResourceType: 'სახელმძღვანელო სტატია',
-      educationalLevel: ['სკოლა', 'უნივერსიტეტი'],
-      audience: [
-        { '@type': 'EducationalAudience', educationalRole: 'student' },
-        { '@type': 'EducationalAudience', educationalRole: 'teacher' },
-      ],
-      keywords: [
-        '4D ჩარჩო',
-        'AI Fluency',
-        'AI Fluency Framework',
-        'ხელოვნური ინტელექტი',
-        ...competencies.flatMap((c) => [c.name, c.en]),
-      ].join(', '),
-      about: { '@id': termSetId },
-      teaches: competencies.map((c) => ({ '@id': `${pageUrl}#${c.id}` })),
-      isBasedOn: {
-        '@type': 'CreativeWork',
-        name: SRC.title,
-        version: SRC.version,
-        datePublished: SRC.published,
-        url: SRC.record,
-        sameAs: SRC.website,
-        license: SRC.license.url,
-        author: SRC.authors.map((a) => ({
-          '@type': 'Person',
-          name: a.name,
-          affiliation: { '@type': 'CollegeOrUniversity', name: a.affiliation },
-        })),
-        publisher: { '@type': 'Organization', name: SRC.publisher },
-      },
-    },
-    {
-      '@type': 'DefinedTermSet',
-      '@id': termSetId,
-      name: '4D ჩარჩო: AI Fluency-ის ოთხი უნარი',
-      inLanguage: 'ka',
-      url: pageUrl,
-      hasDefinedTerm: [
-        ...competencies.map((c) => ({
-          '@type': 'DefinedTerm',
-          '@id': `${pageUrl}#${c.id}`,
-          name: c.name,
-          alternateName: c.en,
-          description: c.definition,
-          url: `${pageUrl}#${c.id}`,
-          inDefinedTermSet: termSetId,
-        })),
-        ...modes.map((m) => ({
-          '@type': 'DefinedTerm',
-          '@id': `${pageUrl}#${m.id}`,
-          name: m.name,
-          alternateName: m.en,
-          description: m.summary,
-          url: `${pageUrl}#${m.id}`,
-          inDefinedTermSet: termSetId,
-        })),
-      ],
-    },
-    {
-      '@type': 'FAQPage',
-      '@id': `${pageUrl}#faq`,
-      inLanguage: 'ka',
-      mainEntity: faq.map((item) => ({
-        '@type': 'Question',
-        name: item.q,
-        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      author: SRC.authors.map((a) => ({
+        '@type': 'Person',
+        name: a.name,
+        affiliation: { '@type': 'CollegeOrUniversity', name: a.affiliation },
       })),
+      publisher: { '@type': 'Organization', name: SRC.publisher },
     },
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'მთავარი', item: new URL('/', site).href },
-        { '@type': 'ListItem', position: 2, name: '4D ჩარჩო', item: pageUrl },
-      ],
-    },
-  ],
-};
+  },
+  {
+    '@type': 'DefinedTermSet',
+    '@id': termSetId,
+    name: '4D ჩარჩო: AI Fluency-ის ოთხი უნარი',
+    inLanguage: 'ka',
+    url: pageUrl,
+    hasDefinedTerm: [
+      ...competencies.map((c) => ({
+        '@type': 'DefinedTerm',
+        '@id': `${pageUrl}#${c.id}`,
+        name: c.name,
+        alternateName: c.en,
+        description: c.definition,
+        url: `${pageUrl}#${c.id}`,
+        inDefinedTermSet: termSetId,
+      })),
+      ...modes.map((m) => ({
+        '@type': 'DefinedTerm',
+        '@id': `${pageUrl}#${m.id}`,
+        name: m.name,
+        alternateName: m.en,
+        description: m.summary,
+        url: `${pageUrl}#${m.id}`,
+        inDefinedTermSet: termSetId,
+      })),
+    ],
+  },
+  faqNode(pageUrl, faq),
+];
 ---
 
 <BaseLayout
@@ -151,7 +126,9 @@ const jsonLd = {
   description={page.description}
   ogKey="framework"
   type="article"
+  published={FRAMEWORK_PUBLISHED}
   modified={FRAMEWORK_UPDATED}
+  crumbs={[{ name: '4D ჩარჩო', path: FRAMEWORK_PATH }]}
   jsonLd={jsonLd}
   toc={tocItems}
 >
@@ -414,6 +391,8 @@ const jsonLd = {
         ყველა ტერმინი ნახე <a href="/glossary/">ლექსიკონში</a>.
       </p>
     </section>
+
+    <Related pillar="framework" />
   </article>
 </BaseLayout>
 

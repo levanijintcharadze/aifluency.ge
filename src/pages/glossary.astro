@@ -18,10 +18,10 @@ const groups = letters.map((letter, i) => ({
 }));
 
 const pageUrl = new URL('/glossary/', Astro.site ?? SITE.url).href;
-const jsonLd = {
-  '@context': 'https://schema.org',
+const termSetId = `${pageUrl}#terms`;
+const jsonLd = [{
   '@type': 'DefinedTermSet',
-  '@id': pageUrl,
+  '@id': termSetId,
   name: page.title,
   description: page.description,
   url: pageUrl,
@@ -33,12 +33,12 @@ const jsonLd = {
     alternateName: entry.data.en,
     description: entry.data.definition,
     url: `${pageUrl}#${entry.id}`,
-    inDefinedTermSet: pageUrl,
+    inDefinedTermSet: termSetId,
   })),
-};
+}];
 ---
 
-<BaseLayout title={page.title} description={page.description} ogKey="glossary" jsonLd={jsonLd}>
+<BaseLayout title={page.title} description={page.description} ogKey="glossary" crumbs={[{ name: 'ლექსიკონი', path: '/glossary/' }]} jsonLd={jsonLd}>
   <div class="prose">
     <h1>ტერმინთა ლექსიკონი</h1>
     <p>

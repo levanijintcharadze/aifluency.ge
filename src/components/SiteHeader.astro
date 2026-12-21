@@ -1,5 +1,6 @@
 ---
 import LogoMark from './LogoMark.astro';
+import TextSize from './TextSize.astro';
 // ხატულები: Font Awesome Free 7.3.1 (CC BY 4.0), https://fontawesome.com
 import Bars from '../icons/bars.svg';
 import Xmark from '../icons/xmark.svg';
@@ -54,13 +55,14 @@ const isActive = (href: string) => current.startsWith(href);
 
     <div class="header-actions">
       <a
-        class="icon-button"
+        class="icon-button header-repo"
         href={SITE.repo}
         aria-label="საიტის კოდი GitHub-ზე"
         title="საიტის კოდი GitHub-ზე"
       >
         <GitHub class="icon" aria-hidden="true" />
       </a>
+      <TextSize />
       <div class="theme-picker" data-theme-picker>
         <button
           type="button"

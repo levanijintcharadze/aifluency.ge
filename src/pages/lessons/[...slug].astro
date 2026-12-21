@@ -1,8 +1,10 @@
 ---
 import { getCollection, render } from 'astro:content';
+import Related from '../../components/Related.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatDate, pillarLabels } from '../../lib/labels';
-import { SITE, lessonOgKey } from '../../lib/site';
+import { LICENSE_URL, organization } from '../../lib/schema';
+import { SITE, lessonOgKey, ogImagePath } from '../../lib/site';
 
 export async function getStaticPaths() {
   const lessons = await getCollection('lessons', ({ data }) => (import.meta.env.PROD ? !data.draft : true));
@@ -14,7 +16,7 @@ export async function getStaticPaths() {
 
 const { lesson } = Astro.props;
 const { Content, headings } = await render(lesson);
-const { title, description, pillar, audience, duration, goals, materials, updated, sources, draft } = lesson.data;
+const { title, description, pillar, audience, duration, goals, materials, published, updated, sources, draft } = lesson.data;
 
 const toc = [
   { depth: 2, slug: 'overview-title', text: 'მიმოხილვა' },
@@ -25,9 +27,9 @@ const toc = [
 const site = Astro.site ?? new URL(SITE.url);
 const pageUrl = new URL(Astro.url.pathname, site).href;
 const ogKey = lessonOgKey(lesson.id);
-const jsonLd = {
-  '@context': 'https://schema.org',
+const mainNode = {
   '@type': 'LearningResource',
+  '@id': `${pageUrl}#lesson`,
   name: title,
   description,
   inLanguage: 'ka',
@@ -37,20 +39,21 @@ const jsonLd = {
   timeRequired: `PT${duration}M`,
   teaches: goals,
   about: pillarLabels[pillar],
+  ...(published && { datePublished: published.toISOString() }),
   dateModified: updated.toISOString(),
   url: pageUrl,
-  image: new URL(`/og/${ogKey}.png`, site).href,
-  license: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  image: new URL(ogImagePath(ogKey), site).href,
+  license: LICENSE_URL,
   isAccessibleForFree: true,
-  publisher: {
-    '@type': 'Organization',
-    name: SITE.name,
-    url: SITE.url,
-    sameAs: SITE.social.map((item) => item.url),
-    logo: { '@type': 'ImageObject', url: new URL('/apple-touch-icon.png', site).href },
-  },
+  author: organization,
+  publisher: organization,
   citation: sources.map((source) => source.url),
 };
+const jsonLd = [mainNode];
+const crumbs = [
+  { name: 'გაკვეთილის გეგმები', path: '/lessons/' },
+  { name: title, path: Astro.url.pathname },
+];
 ---
 
 <BaseLayout
@@ -58,7 +61,9 @@ const jsonLd = {
   description={description}
   ogKey={ogKey}
   type="article"
+  published={published}
   modified={updated}
+  crumbs={crumbs}
   noindex={draft}
   jsonLd={jsonLd}
   toc={toc}
@@ -72,6 +77,7 @@ const jsonLd = {
         <span class="tag">{pillarLabels[pillar]}</span>
       </p>
       <h1>{title}</h1>
+      <p class="lead">{description}</p>
       <p class="meta">
         ბოლო განახლება: <time datetime={updated.toISOString()}>{formatDate(updated)}</time>
         {sources.length > 0 && <> · <a href="#sources-title">წყაროები ({sources.length})</a></>}
@@ -136,6 +142,7 @@ const jsonLd = {
       </p>
       <p class="meta print-only">{pageUrl}</p>
     </section>
+    <Related pillar={pillar} />
   </article>
 </BaseLayout>
 
@@ -177,6 +184,14 @@ const jsonLd = {
     .lesson-page :global(table th:nth-child(3)),
     .lesson-page :global(table td:nth-child(3)) {
       display: none;
+    }
+  }
+
+  /* ფართო ცხრილი თავის შიგნით გადაიხვევა და გვერდს არ აგანიერებს */
+  @media screen {
+    .lesson-page :global(table) {
+      display: block;
+      overflow-x: auto;
     }
   }
 
